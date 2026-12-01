@@ -191,3 +191,21 @@ for k, toks in MA.items():
             pts.append(c)
     if ok and len(pts) > 1: q['mapl'] = [[round(x[0], 5), round(x[1], 5)] for x in pts]; n += 1
 put('DB', db); open(p, 'w', encoding='utf-8').write(h); print('missed approaches from charts', n, 'problems', miss)
+
+# --- generic: drop duplicate procedures (same type+name), keep the newest; give unnamed STARs a name; "(AR)" spacing
+pld, _, _ = get('PLD'); chx, _, _ = get('CHX')
+STARNAME = {'RJSR': 'BONJI-RNAV'}
+for ap, L in pld.items():
+    last = {(e[0], e[1]): e for e in L}; out = []; seen = set()
+    for e in L:
+        k = (e[0], e[1])
+        if k in seen: continue
+        seen.add(k); out.append(last[k])
+    for e in out:
+        if e[0] == 'STAR' and e[1] == '' and ap in STARNAME: e[1] = STARNAME[ap]
+    pld[ap] = out
+for ap, L in chx.items():
+    for c in L:
+        if c[0] == 'STAR' and c[1] == '' and ap in STARNAME: c[1] = STARNAME[ap]
+put('PLD', pld); put('CHX', chx)
+open(p, 'w', encoding='utf-8').write(h)
