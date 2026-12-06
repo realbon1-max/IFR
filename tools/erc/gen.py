@@ -70,7 +70,7 @@ def run(layer,names,zooms,outdir):
                     t=render([ch]+[c for c in charts if c is not ch],Z,x,y,kz)
                     if t is None: continue
                     p=f'{outdir}/{layer}/{Z}/{x}';os.makedirs(p,exist_ok=True)
-                    Image.fromarray(t,'RGBA').save(f'{p}/{y}.webp','WEBP',quality=72,method=4)
+                    Image.fromarray(t,'RGBA').save(f'{p}/{y}.webp','WEBP',quality=86,method=4)
                     idx.append(key);seen.add(key);cnt+=1
         print(layer,Z,cnt,flush=True)
     return idx
