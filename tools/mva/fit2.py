@@ -40,8 +40,15 @@ def solve(E,P):
     s=np.linalg.lstsq(np.array(A),np.array(B),rcond=None)[0];return s
 def fwd(s,x,y): return s[0]*x+s[1]*y+s[2], s[1]*x-s[0]*y+s[3]
 def analyze2(f,center=None,A=None):
+    best=None
+    for mode in ('dots','lines','both'):
+        try: r=_an2(f,center,A,mode)
+        except Exception: r=None
+        if r and (best is None or (r['n'],-r['res'])>(best['n'],-best['res'])): best=r
+    return best
+def _an2(f,center,A,mode):
     pg=fitz.open(f)[0];W=spans(pg);C=coords(W)
-    if len(C)<3: return None
+    if len(C)<(2 if (A and A.get('cx') is not None and center) else 3): return None
     lat0,lon0=center if center else (np.mean([c[0] for c in C]),np.mean([c[1] for c in C]))
     E=[en(lat0,lon0,c[0],c[1]) for c in C]
     dots=[];V=[]
@@ -50,7 +57,8 @@ def analyze2(f,center=None,A=None):
         if g.get('fill') is not None and 1.2<r.width<8 and abs(r.width-r.height)<1.5: dots.append(((r.x0+r.x1)/2,(r.y0+r.y1)/2))
         for it in g['items']:
             if it[0]=='l': V+=[(it[1].x,it[1].y),(it[2].x,it[2].y)]
-    T=np.array(dots if len(dots)>=3 else V)
+    T=np.array(dots if mode=='dots' else V if mode=='lines' else dots+V)
+    if len(T)<2: return None
     s=solve(E,[c[2] for c in C])
     if A and A.get('s') and A.get('cx') is not None and center:
         # 円の中心と目盛り（NM）が分かっているときは、回転だけを探す（チャートはほぼ北が上）
@@ -72,8 +80,17 @@ def analyze2(f,center=None,A=None):
         for d,k,i in sorted(pairs):
             if k in ue or i in ut: continue
             ue.add(k);ut.add(i);P.append(tuple(T[i]));EE.append(E[k])
-        if len(P)<3: return None
-        s=solve(EE,P)
+        if len(P)<2 or (len(P)<3 and not (A and center)):
+            if rad==40: return None
+            P,EE,s=lastP,lastE,lasts;break
+        if len(P)<4 and A and center and A.get('cx') is not None:
+            # 点が少ないときは、円から求めた中心と縮尺はそのままにして、向きだけを合わせる
+            ang=[]
+            for e,p in zip(EE,P):
+                a1=math.atan2(e[0],e[1]);a2=math.atan2(p[0]-A['cx'],-(p[1]-A['cy']));ang.append(math.atan2(math.sin(a2-a1),math.cos(a2-a1)))
+            t=float(np.mean(ang));s=[A['s']*math.cos(t),A['s']*math.sin(t),A['cx'],A['cy']]
+        else: s=solve(EE,P)
+        lastP,lastE,lasts=P,EE,s
     res=[math.hypot(*(np.array(fwd(s,*e))-np.array(p))) for e,p in zip(EE,P)]
     sc=math.hypot(s[0],s[1])
     # 画像の上（-v方向）が向く真方位

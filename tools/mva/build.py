@@ -26,12 +26,24 @@ for ap,(d,f) in sorted(latest.items()):
     G=None;how=''
     try: g=analyze(f)
     except Exception: g={'err':'x'}
-    try: b=analyze2(f,(g['lat'],g['lon']) if 'lat' in g else None,g if 'cx' in g else None)
-    except Exception: b=None
-    if b and b['n']>=3 and b['res']<3:
+    var0=g.get('var') if 'err' not in g else None
+    def plaus(u):  # MVAチャートは真北か磁北が上。そのどちらかに近い向きだけを認める
+        cd=lambda x,y:abs((x-y+180)%360-180)
+        return cd(u,0)<2.5 or (var0 is not None and cd(u,var0%360)<2.5)
+    acc=lambda r,withA:bool(r) and ((r['n']>=5 and r['res']<3) or plaus(r['u'])) and ((r['n']>=3 and r['res']<3) or (withA and r['n']>=2 and r['res']<5))
+    b=None;bA=False
+    for gv in ([g,dict(g,s=g['sR'])] if g.get('sR') and abs(g['sR']-g['s'])>0.03*g['s'] else [g]):
+        try: bb_=analyze2(f,(gv['lat'],gv['lon']) if 'lat' in gv else None,gv if 'cx' in gv else None)
+        except Exception: bb_=None
+        if bb_ and (b is None or (acc(bb_,'cx' in g),bb_['n'],-bb_['res'])>(acc(b,bA),b['n'],-b['res'])): b=bb_;bA='cx' in g
+    try:
+        b2=analyze2(f,(g['lat'],g['lon']) if 'lat' in g else None,None)
+        if b2 and (b is None or (acc(b2,False),b2['n'],-b2['res'])>(acc(b,bA),b['n'],-b['res'])): b=b2;bA=False
+    except Exception: pass
+    if acc(b,bA):
         # 区域の角の座標（黒丸）で合わせられた
         G={'lat':b['lat'],'lon':b['lon'],'cx':b['cx'],'cy':b['cy'],'s':b['s'],'u':b['u'],'R':max(b['rmax'],g.get('rmax',0) if 'err' not in g else 0)};how='座標点'
-    elif 'err' not in g and g['nmatch']>=3 and g['rot'] is not None and g['nb']>=4 and g['var'] is not None:
+    elif 'err' not in g and g['nmatch']>=3 and g['rot'] is not None and g['nb']>=4 and g['var'] is not None and plaus((g['var']-g['rot'])%360):
         G={'lat':g['lat'],'lon':g['lon'],'cx':g['cx'],'cy':g['cy'],'s':g['s'],'u':(g['var']-g['rot'])%360,'R':g['rmax']};how='円と方位'
         # 検算：チャートに座標が書いてある点を置いてみて、近くに線の角があるか
         txt=doc[0].get_text();pts=re.findall(r'(\d{6}(?:\.\d+)?)N?\s*/?\s*\n?\s*(\d{7}(?:\.\d+)?)E?',txt)
@@ -45,6 +57,23 @@ for ap,(d,f) in sorted(latest.items()):
             a=math.radians(bb-G['u']);x=G['cx']+dd*G['s']*math.sin(a);y=G['cy']-dd*G['s']*math.cos(a)
             ds.append(float(np.hypot(V[:,0]-x,V[:,1]-y).min()))
         if len(ds)>=3 and np.median(ds)>8: G=None;print(ap,'検算で不一致',round(float(np.median(ds)),1))
+    if not G and 'err' not in g and g.get('s'):
+        # 別の円の中心の座標が書いてあるとき（「*：302013N/1302957E RADIUS：10NM」）、その方向から向きを決める
+        for m in re.finditer(r'(\d{6})N\s*/?\s*(\d{7})E\s*\)?\s*RADIUS\s*:?\s*(\d+(?:\.\d+)?)\s*NM',g['txt']):
+            la=int(m.group(1)[:2])+int(m.group(1)[2:4])/60+int(m.group(1)[4:])/3600;lo=int(m.group(2)[:3])+int(m.group(2)[3:5])/60+int(m.group(2)[5:])/3600
+            if abs(la-g['lat'])<1e-3 and abs(lo-g['lon'])<1e-3: continue
+            rn=float(m.group(3))
+            for ox_,oy_,orr in g['others']:
+                if abs(orr/g['s']-rn)<0.08*rn:
+                    from fit2 import en
+                    ev=en(g['lat'],g['lon'],la,lo);a1=math.atan2(ev[0],ev[1]);a2=math.atan2(ox_-g['cx'],-(oy_-g['cy']))
+                    dpx=math.hypot(ox_-g['cx'],oy_-g['cy']);dnm=math.hypot(*ev)
+                    if abs(dpx/g['s']-dnm)<max(0.6,0.06*dnm):
+                        t=math.degrees(math.atan2(math.sin(a2-a1),math.cos(a2-a1)));G={'lat':g['lat'],'lon':g['lon'],'cx':g['cx'],'cy':g['cy'],'s':g['s'],'u':(-t)%360,'R':g['rmax']};how='別の円の中心'
+        if not G:
+            # 円だけで区域の線がないチャートは、向きに意味がないので北を上にして重ねる
+            pg0=doc[0];lines_in=sum(1 for gg in pg0.get_drawings() for it in gg['items'] if it[0]=='l' and math.hypot((it[1].x+it[2].x)/2-g['cx'],(it[1].y+it[2].y)/2-g['cy'])<g['rmax']*0.98 and math.hypot(it[1].x-it[2].x,it[1].y-it[2].y)>8)
+            if lines_in<=2 and not g['others']: G={'lat':g['lat'],'lon':g['lon'],'cx':g['cx'],'cy':g['cy'],'s':g['s'],'u':0.0,'R':g['rmax']};how='円だけ'
     if G:
         K=3;R=G['R']*1.08+6;cx,cy=G['cx'],G['cy']
         clip=fitz.Rect(cx-R,cy-R,cx+R,cy+R)&doc[0].rect
@@ -80,7 +109,7 @@ for ap,(d,f) in sorted(latest.items()):
         img=Image.new('RGBA',A_.size,(0,0,0,0));img.paste(Image.new('RGBA',A_.size,(0,0,0,200)),(0,0),halo)
         img.paste(Image.new('RGBA',A_.size,(255,224,74,255)),(0,0),A_)
         on=f'MVAO_{h}.webp';img.save(f'{repo}/charts/{ap}/{on}','WEBP',quality=85)
-        e['o']={'f':on,'c':[round(G['lat'],6),round(G['lon'],6)],'x':round(ox,1),'y':round(oy,1),'s':round(G['s']*K,4),'u':round(G['u'],2),'w':img.width,'h':img.height,'m':how}
+        e['o']={'f':on,'c':[round(G['lat'],6),round(G['lon'],6)],'x':round(ox,1),'y':round(oy,1),'s':round(G['s']*K,4),'u':round(G['u'],2),'w':img.width,'h':img.height,'m':how,'r':round(float(b['res']),2) if how=='座標点' else None,'k':int(b['n']) if how=='座標点' else None}
         if notes: e['o']['n']=notes
     out[ap]=e;print(ap,d,('overlay:'+e['o']['m']+(' 注記'+str(e['o'].get('n')) if e['o'].get('n') else '')) if 'o' in e else '-',flush=True)
 json.dump(out,open(f'{repo}/tools/mva/mva.json','w'),separators=(',',':'))

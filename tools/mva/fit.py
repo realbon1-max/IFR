@@ -1,4 +1,4 @@
-import fitz,glob,re,math,json,sys,numpy as np,warnings;warnings.filterwarnings('ignore')
+import fitz,glob,re,math,json,sys,os,numpy as np,warnings;warnings.filterwarnings('ignore')
 def bez_pts(it):
     if it[0]=='c': return [it[1],it[2],it[3],it[4]]
     if it[0]=='l': return [it[1],it[2]]
@@ -13,6 +13,7 @@ def dms(s,neg):
     s=s.strip();m=re.match(r'(\d+?)(\d{2})(\d{2}(?:\.\d+)?)$',s)
     d,mi,se=m.groups();return int(d)+int(mi)/60+float(se)/3600
 def dec(t):
+    t=t.replace('&(17(5','CENTER').replace('5$\'$5','RADAR')
     # 丸数字が「䷵䢢」のような字になっているPDFがある（䷵=①, ䷶=②…）
     t=''.join(chr(0x2460+ord(c)-0x4DF5) if 0x4DF5<=ord(c)<=0x4E08 else c for c in t).replace('䢢','')
     # 一部のPDFは数字や記号がずれた文字コードで入っている（'0'が\x13、'°'がÛ など）。元に戻す
@@ -21,18 +22,27 @@ def dec(t):
 def analyze(f):
     pg=fitz.open(f)[0]
     # 語ごとに取ると制御文字（ずれた数字）が落ちるので、文字の塊（span）単位で取る
-    W=[]
+    W=[];LN=[]
     for b in pg.get_text('dict')['blocks']:
         for l in b.get('lines',[]):
             for sp in l['spans']:
                 t=dec(sp['text']).strip()
                 if t:
                     for tok in t.split(): W.append(list(sp['bbox'])+[tok])
-    txt=' '.join(w[4] for w in W)
-    m=re.search(r'CENTER\D{0,40}?(\d{6}(?:\.\d+)?)\s*N\s*/\s*(\d{7}(?:\.\d+)?)\s*E',txt,re.S) or (re.search(r'CENTER',txt) and re.search(r'(\d{6}(?:\.\d+)?)\s*N\s*/\s*(\d{7}(?:\.\d+)?)\s*E',txt))
-    if not m: return {'err':'no center text'}
-    lat=dms(m.group(1),0);lon=dms(m.group(2),0)
+            LN.append(''.join(dec(sp['text']) for sp in l['spans']))
+    # 行ごとにつなげた文（斜体で数字が分かれていることがある）
+    txt=' | '.join(LN)
+    m=re.search(r'CENTER\D{0,40}?(\d{6}(?:\.\d+)?)\s*N\s*/?\s*(\d{7}(?:\.\d+)?)\s*E',txt,re.S) or (re.search(r'CENTER',txt) and re.search(r'(\d{6}(?:\.\d+)?)\s*N\s*/\s*(\d{7}(?:\.\d+)?)\s*E',txt))
+    if m: lat=dms(m.group(1),0);lon=dms(m.group(2),0)
+    else:
+        # 「Centered on NEU (Iwakuni TACAN)」のように無線施設が中心のとき
+        m2=re.search(r'[Cc]entered\s+on\s+([A-Z]{2,5})',txt)
+        NAVF=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'nav.json')))['F']
+        if not (m2 and m2.group(1) in NAVF): return {'err':'no center text'}
+        lat,lon=NAVF[m2.group(1)][:2]
     v=re.search(r'AR\s*(\d+(?:\.\d+)?)\D{0,3}?([EW])',txt);var=(float(v.group(1))*(-1 if v.group(2)=='W' else 1)) if v else None
+    if var is None:  # チャートに偏差がないときは、飛行場の磁気偏差（AD2）を使う
+        MV=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mv.json')));var=MV.get(os.path.basename(f)[:4])
     # circles / arcs made of bezier curves
     fits=[]
     def c3(a,b,c):
@@ -58,23 +68,44 @@ def analyze(f):
         grp=[d for d in fits if math.hypot(d[0]-c[0],d[1]-c[1])<1.5]
         if best is None or len(grp)>len(best): best=grp
     cx=np.median([d[0] for d in best]);cy=np.median([d[1] for d in best]);radii=sorted(set(round(d[2]) for d in best))
+    # 中心以外の円（「*: 座標 RADIUS 10NM」のような別の円）の中心
+    others=[]
+    for c in fits:
+        if math.hypot(c[0]-cx,c[1]-cy)<3: continue
+        if any(math.hypot(c[0]-o[0],c[1]-o[1])<2 for o in others): continue
+        grp=[d for d in fits if math.hypot(d[0]-c[0],d[1]-c[1])<1.5]
+        if len(grp)>=2: others.append((float(np.median([d[0] for d in grp])),float(np.median([d[1] for d in grp])),float(np.median([d[2] for d in grp]))))
     labs=sorted(set(float(w[4][:-2]) for w in W if re.fullmatch(r'\d+(\.\d+)?NM',w[4]) and float(w[4][:-2])>=3))
+    # 「30NM」などの文字は、その円の線の上に置いてある。文字の中心からの距離と円の半径が近い組だけを使う
+    LD=[(float(w[4][:-2]),math.hypot((w[0]+w[2])/2-cx,(w[1]+w[3])/2-cy)) for w in W if re.fullmatch(r'\d+(\.\d+)?NM',w[4]) and float(w[4][:-2])>=3]
+    cs=[rr/L for L,dl in LD for rr in radii if abs(dl-rr)<max(14,0.1*rr)]
     bestS=None
+    sR=None
     for r in radii:
         for L in labs:
-            s=r/L;n=sum(1 for rr in radii if any(abs(rr/s-LL)<0.03*LL for LL in labs))
-            if bestS is None or n>bestS[0] or (n==bestS[0] and r>bestS[2]): bestS=(n,s,r)
+            s_=r/L;n=sum(1 for rr in radii if any(abs(rr/s_-LL)<0.03*LL for LL in labs))
+            if sR is None or (n,r)>(sR[0],sR[2]): sR=(n,s_,r)
+    if cs:
+        for c0 in cs:
+            n=sum(1 for c1 in cs if abs(c1-c0)<0.03*c0)
+            if bestS is None or n>bestS[0]: bestS=(n,c0,0,0)
+        bestS=(sum(1 for rr in radii if any(abs(rr/bestS[1]-LL)<0.03*LL for LL in labs)),float(np.median([c1 for c1 in cs if abs(c1-bestS[1])<0.03*bestS[1]])),0,0)
+    else:
+        for r in radii:
+            for L in labs:
+                s_=r/L;n=sum(1 for rr in radii if any(abs(rr/s_-LL)<0.03*LL for LL in labs))
+                if bestS is None or (n,r,L)>(bestS[0],bestS[2],bestS[3]): bestS=(n,s_,r,L)
     # rotation from bearing labels
     offs=[]
     for w in W:
-        mm=re.fullmatch(r'(\d{3})[^\d\s]?',w[4])
+        mm=re.fullmatch(r'(\d{3})[^\d\s]?',w[4]) or re.fullmatch(r'R-(\d{3})',w[4])
         if mm and int(mm.group(1))>360: mm=None
         if not mm: continue
         x=(w[0]+w[2])/2-cx;y=(w[1]+w[3])/2-cy
         if math.hypot(x,y)<0.3*max(radii): continue
         ang=math.degrees(math.atan2(x,-y))%360;offs.append(((ang-int(mm.group(1))+180)%360)-180)
     rot=float(np.median(offs)) if offs else None
-    return {'lat':lat,'lon':lon,'var':var,'cx':float(cx),'cy':float(cy),'s':bestS[1],'nmatch':bestS[0],'nr':len(radii),'rmax':max(radii),'rot':rot,'nb':len(offs),'spread':float(np.std(offs)) if offs else None,'w':pg.rect.width,'h':pg.rect.height}
+    return {'lat':lat,'lon':lon,'var':var,'cx':float(cx),'cy':float(cy),'s':bestS[1],'sR':sR[1] if sR else None,'nmatch':bestS[0],'others':others,'txt':txt,'nr':len(radii),'rmax':max(radii),'rot':rot,'nb':len(offs),'spread':float(np.std(offs)) if offs else None,'w':pg.rect.width,'h':pg.rect.height}
 if __name__=='__main__':
     R={}
     for f in sorted(glob.glob('/home/claude/aipnew/x/AD2_Separate/*/*') ):
