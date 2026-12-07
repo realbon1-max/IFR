@@ -13,6 +13,8 @@ def dms(s,neg):
     s=s.strip();m=re.match(r'(\d+?)(\d{2})(\d{2}(?:\.\d+)?)$',s)
     d,mi,se=m.groups();return int(d)+int(mi)/60+float(se)/3600
 def dec(t):
+    # 丸数字が「䷵䢢」のような字になっているPDFがある（䷵=①, ䷶=②…）
+    t=''.join(chr(0x2460+ord(c)-0x4DF5) if 0x4DF5<=ord(c)<=0x4E08 else c for c in t).replace('䢢','')
     # 一部のPDFは数字や記号がずれた文字コードで入っている（'0'が\x13、'°'がÛ など）。元に戻す
     if not any(ord(c)<0x20 and c not in '\n\t' for c in t) and 'Û' not in t: return t
     return ''.join('°' if c=='Û' else (chr(ord(c)+29) if ord(c)<=0x5d and c not in '\n' else c) for c in t)
