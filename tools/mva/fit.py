@@ -19,7 +19,20 @@ def dec(t):
     # 一部のPDFは数字や記号がずれた文字コードで入っている（'0'が\x13、'°'がÛ など）。元に戻す
     if not any(ord(c)<0x20 and c not in '\n\t' for c in t) and 'Û' not in t: return t
     return ''.join('°' if c=='Û' else (chr(ord(c)+29) if ord(c)<=0x5d and c not in '\n' else c) for c in t)
-def analyze(f):
+def centers_in(txt):
+    # 「CENTER」「RADAR SITE」「ARP」の行に書かれた座標を、中心の候補として全部拾う
+    out=[]
+    for ln in txt.split(' | '):
+        if not re.search(r'CENTER|RADAR|ARP',ln): continue
+        for m in re.finditer(r'(\d{6}(?:\.\d+)?)\s*N\s*/?\s*(\d{7}(?:\.\d+)?)\s*E',ln):
+            c=(dms(m.group(1),0),dms(m.group(2),0))
+            if c not in out: out.append(c)
+    # 見つからないときは、書いてある座標を全部候補にする
+    for m in re.finditer(r'(\d{6}(?:\.\d+)?)\s*N\s*/\s*(\d{7}(?:\.\d+)?)\s*E',txt):
+        c=(dms(m.group(1),0),dms(m.group(2),0))
+        if c not in out: out.append(c)
+    return out
+def analyze(f,cen=None):
     pg=fitz.open(f)[0]
     # 語ごとに取ると制御文字（ずれた数字）が落ちるので、文字の塊（span）単位で取る
     W=[];LN=[]
@@ -33,7 +46,8 @@ def analyze(f):
     # 行ごとにつなげた文（斜体で数字が分かれていることがある）
     txt=' | '.join(LN)
     m=re.search(r'CENTER\D{0,40}?(\d{6}(?:\.\d+)?)\s*N\s*/?\s*(\d{7}(?:\.\d+)?)\s*E',txt,re.S) or (re.search(r'CENTER',txt) and re.search(r'(\d{6}(?:\.\d+)?)\s*N\s*/\s*(\d{7}(?:\.\d+)?)\s*E',txt))
-    if m: lat=dms(m.group(1),0);lon=dms(m.group(2),0)
+    if cen: lat,lon=cen
+    elif m: lat=dms(m.group(1),0);lon=dms(m.group(2),0)
     else:
         # 「Centered on NEU (Iwakuni TACAN)」のように無線施設が中心のとき
         m2=re.search(r'[Cc]entered\s+on\s+([A-Z]{2,5})',txt)
@@ -66,7 +80,10 @@ def analyze(f):
     best=None
     for c in fits:
         grp=[d for d in fits if math.hypot(d[0]-c[0],d[1]-c[1])<1.5]
-        if best is None or len(grp)>len(best): best=grp
+        # 同心円の数（半径の種類）が多く、大きい円を持つ中心を選ぶ
+        inside=40<c[0]<pg.rect.width-40 and 60<c[1]<pg.rect.height-60  # 中心がページの外（遠くの基準点）の円は除く
+        sc=(inside,len(set(round(d[2]/6) for d in grp)),max(d[2] for d in grp))
+        if best is None or sc>bsc: best=grp;bsc=sc
     cx=np.median([d[0] for d in best]);cy=np.median([d[1] for d in best]);radii=sorted(set(round(d[2]) for d in best))
     # 中心以外の円（「*: 座標 RADIUS 10NM」のような別の円）の中心
     others=[]
@@ -105,7 +122,7 @@ def analyze(f):
         if math.hypot(x,y)<0.3*max(radii): continue
         ang=math.degrees(math.atan2(x,-y))%360;offs.append(((ang-int(mm.group(1))+180)%360)-180)
     rot=float(np.median(offs)) if offs else None
-    return {'lat':lat,'lon':lon,'var':var,'cx':float(cx),'cy':float(cy),'s':bestS[1],'sR':sR[1] if sR else None,'nmatch':bestS[0],'others':others,'txt':txt,'nr':len(radii),'rmax':max(radii),'rot':rot,'nb':len(offs),'spread':float(np.std(offs)) if offs else None,'w':pg.rect.width,'h':pg.rect.height}
+    return {'lat':lat,'lon':lon,'var':var,'cx':float(cx),'cy':float(cy),'s':bestS[1],'sR':sR[1] if sR else None,'nmatch':bestS[0],'others':others,'txt':txt,'cands':centers_in(txt),'nr':len(radii),'rmax':max(radii),'rot':rot,'nb':len(offs),'spread':float(np.std(offs)) if offs else None,'w':pg.rect.width,'h':pg.rect.height}
 if __name__=='__main__':
     R={}
     for f in sorted(glob.glob('/home/claude/aipnew/x/AD2_Separate/*/*') ):

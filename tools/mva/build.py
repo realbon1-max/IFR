@@ -15,22 +15,13 @@ for f in glob.glob(src+'/*/*.pdf'):
     if not re.search(r'MVA',os.path.basename(f),re.I): continue
     ap=os.path.basename(f)[:4];d=os.path.basename(os.path.dirname(f)).split('__')[-1]
     if ap not in latest or d>latest[ap][0]: latest[ap]=(d,f)
-out={}
-for ap,(d,f) in sorted(latest.items()):
-    doc=fitz.open(f);h=hashlib.md5(open(f,'rb').read()).hexdigest()[:4];files=[]
-    os.makedirs(f'{repo}/charts/{ap}',exist_ok=True)
-    for i,pg in enumerate(doc):
-        pm=pg.get_pixmap(matrix=fitz.Matrix(2,2),alpha=False);im=Image.frombytes('RGB',(pm.width,pm.height),pm.samples)
-        fn=f'MVA_{h}-{i+1}.webp';im.save(f'{repo}/charts/{ap}/{fn}','WEBP',quality=82);files.append(fn)
-    e={'f':files}
-    G=None;how=''
-    try: g=analyze(f)
-    except Exception: g={'err':'x'}
+def decide(f,g,doc,ap):
+    G=None;how='';b=None
     var0=g.get('var') if 'err' not in g else None
     def plaus(u):  # MVAチャートは真北か磁北が上。そのどちらかに近い向きだけを認める
         cd=lambda x,y:abs((x-y+180)%360-180)
         return cd(u,0)<2.5 or (var0 is not None and cd(u,var0%360)<2.5)
-    acc=lambda r,withA:bool(r) and ((r['n']>=5 and r['res']<3) or plaus(r['u'])) and ((r['n']>=3 and r['res']<3) or (withA and r['n']>=2 and r['res']<5))
+    acc=lambda r,withA:bool(r) and ((r['n']>=5 and r['res']<3) or plaus(r['u'])) and ((r['n']>=3 and r['res']<3) or (r['n']>=5 and r['res']<4 and plaus(r['u'])) or (withA and r['n']>=2 and r['res']<5))
     b=None;bA=False
     for gv in ([g,dict(g,s=g['sR'])] if g.get('sR') and abs(g['sR']-g['s'])>0.03*g['s'] else [g]):
         try: bb_=analyze2(f,(gv['lat'],gv['lon']) if 'lat' in gv else None,gv if 'cx' in gv else None)
@@ -74,6 +65,37 @@ for ap,(d,f) in sorted(latest.items()):
             # 円だけで区域の線がないチャートは、向きに意味がないので北を上にして重ねる
             pg0=doc[0];lines_in=sum(1 for gg in pg0.get_drawings() for it in gg['items'] if it[0]=='l' and math.hypot((it[1].x+it[2].x)/2-g['cx'],(it[1].y+it[2].y)/2-g['cy'])<g['rmax']*0.98 and math.hypot(it[1].x-it[2].x,it[1].y-it[2].y)>8)
             if lines_in<=2 and not g['others']: G={'lat':g['lat'],'lon':g['lon'],'cx':g['cx'],'cy':g['cy'],'s':g['s'],'u':0.0,'R':g['rmax']};how='円だけ'
+    return G,how,b
+
+out={}
+for ap,(d,f) in sorted(latest.items()):
+    doc=fitz.open(f);h=hashlib.md5(open(f,'rb').read()).hexdigest()[:4];files=[]
+    os.makedirs(f'{repo}/charts/{ap}',exist_ok=True)
+    for i,pg in enumerate(doc):
+        pm=pg.get_pixmap(matrix=fitz.Matrix(2,2),alpha=False);im=Image.frombytes('RGB',(pm.width,pm.height),pm.samples)
+        fn=f'MVA_{h}-{i+1}.webp';im.save(f'{repo}/charts/{ap}/{fn}','WEBP',quality=82);files.append(fn)
+    e={'f':files}
+    try: g=analyze(f)
+    except Exception: g={'err':'x'}
+    G,how,b=decide(f,g,doc,ap)
+    if not G:
+        # 中心の候補（ARP・レーダーサイトなど）が複数書いてあるときは、ほかの候補でも試す
+        for cen in (g.get('cands') or []):
+            if 'lat' in g and abs(cen[0]-g['lat'])<1e-4 and abs(cen[1]-g['lon'])<1e-4: continue
+            try: g2=analyze(f,cen)
+            except Exception: continue
+            G,how,b=decide(f,g2,doc,ap)
+            if G: g=g2;print(ap,'中心を',cen,'にして合った');break
+    if G and how=='座標点':
+        # 座標点で合わせたときは、中心がページの外（遠くの基準点）のこともあるので、図の円の中心（なければ点の重心）に置き直す
+        P0=(g['cx'],g['cy']) if ('cx' in g and 30<g['cx']<doc[0].rect.width-30 and 30<g['cy']<doc[0].rect.height-30) else None
+        if P0 is None and b: P0=(b['pcx'],b['pcy'])
+        if P0 and math.hypot(P0[0]-G['cx'],P0[1]-G['cy'])>1:
+            dx=(P0[0]-G['cx'])/G['s'];dy=-(P0[1]-G['cy'])/G['s']   # 画面上の右・上（NM）
+            ur=math.radians(G['u']);E_=dx*math.cos(ur)+dy*math.sin(ur);N_=-dx*math.sin(ur)+dy*math.cos(ur)
+            la=G['lat']+N_/60;lo=G['lon']+E_/60/math.cos(math.radians(G['lat']))
+            G.update(lat=la,lon=lo,cx=P0[0],cy=P0[1])
+        G['R']=max(G['R'],b['pr'] if b else 0)
     if G:
         K=3;R=G['R']*1.08+6;cx,cy=G['cx'],G['cy']
         clip=fitz.Rect(cx-R,cy-R,cx+R,cy+R)&doc[0].rect

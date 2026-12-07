@@ -28,6 +28,24 @@ def coords(W):
             if m2 and abs((bb2[0]+bb2[2])/2-(bb[0]+bb[2])/2)<30 and 0<bb2[1]-bb[1]<16:
                 out.append((dmsv(m.group(1)),dmsv(m2.group(1)),((bb[0]+bb2[2])/2,(bb[1]+bb2[3])/2)));break
     return out
+def legend_coords(W):
+    # 欄外の一覧「(1) 343821N/1371935E」「①260545N/1253603E」と、図の中の「(1)」「①」の印を結び付ける
+    out=[]
+    MK=r'(\(\d{1,2}\)|[\u2460-\u2473])'
+    for bb,t in W:
+        m=re.match(MK+r'\s*(\d{6}(?:\.\d+)?)N\s*/\s*(\d{7}(?:\.\d+)?)E',t)
+        mk=None
+        if m: mk,la,lo=m.group(1),m.group(2),m.group(3)
+        else:
+            m2=re.fullmatch(r'(\d{6}(?:\.\d+)?)N\s*/\s*(\d{7}(?:\.\d+)?)E',t)
+            if not m2: continue
+            left=[(bb[0]-b2[2],t2) for b2,t2 in W if re.fullmatch(MK,t2) and abs((b2[1]+b2[3])/2-(bb[1]+bb[3])/2)<4 and -2<=bb[0]-b2[2]<14]
+            if not left: continue
+            mk=min(left)[1];la,lo=m2.group(1),m2.group(2)
+        others=[b2 for b2,t2 in W if t2==mk and abs((b2[1]+b2[3])/2-(bb[1]+bb[3])/2)>4]
+        if len(others)==1:
+            o=others[0];out.append((dmsv(la),dmsv(lo),((o[0]+o[2])/2,(o[1]+o[3])/2)))
+    return out
 def en(lat0,lon0,la,lo):
     p1,l1,p2,l2=map(math.radians,[lat0,lon0,la,lo])
     d=math.acos(max(-1,min(1,math.sin(p1)*math.sin(p2)+math.cos(p1)*math.cos(p2)*math.cos(l2-l1))))*3440.065
@@ -48,6 +66,8 @@ def analyze2(f,center=None,A=None):
     return best
 def _an2(f,center,A,mode):
     pg=fitz.open(f)[0];W=spans(pg);C=coords(W)
+    L_=legend_coords(W)
+    if len(L_)>=3: C=L_  # 一覧と印で結び付いた点があれば、そちらを使う
     if len(C)<(2 if (A and A.get('cx') is not None and center) else 3): return None
     lat0,lon0=center if center else (np.mean([c[0] for c in C]),np.mean([c[1] for c in C]))
     E=[en(lat0,lon0,c[0],c[1]) for c in C]
@@ -96,5 +116,6 @@ def _an2(f,center,A,mode):
     # 画像の上（-v方向）が向く真方位
     M=np.array([[s[0],s[1]],[s[1],-s[0]]]);x,y=np.linalg.solve(M,[0,-1]);U=math.degrees(math.atan2(x,y))%360
     cx,cy=fwd(s,0,0)
-    return {'lat':lat0,'lon':lon0,'cx':cx,'cy':cy,'s':sc,'u':U,'n':len(P),'nc':len(C),'res':float(np.median(res)),'resmax':float(max(res)),
+    pc=np.mean(np.array(P),0)
+    return {'pcx':float(pc[0]),'pcy':float(pc[1]),'pr':float(max(math.hypot(p[0]-pc[0],p[1]-pc[1]) for p in P)),'lat':lat0,'lon':lon0,'cx':cx,'cy':cy,'s':sc,'u':U,'n':len(P),'nc':len(C),'res':float(np.median(res)),'resmax':float(max(res)),
             'rmax':max(math.hypot(*e) for e in E)*sc}
