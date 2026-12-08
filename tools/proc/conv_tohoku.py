@@ -202,7 +202,7 @@ def rjsn(D):
 
 def build(D):
     OUT.clear()
-    for f in (rjss, rjsn, rjsk, rjsa, rjsi, rjsc, rjsy, rjsr, rjsf, rjst, rjsh, rjso):
+    for f in (rjss, rjsn, rjsk, rjsa, rjsi, rjsc, rjsy, rjsr, rjsf, rjst, rjsh, rjso, rjsm):
         f(D)
     return OUT
 
@@ -785,4 +785,136 @@ def rjso(D):
     pen.go(battl); B.put('x', pen)
     B.hold(battl, 25, 'L', leg=3.0)
     B.fix('BATTL', 'IAF 4000', at=battl); B.fix('R230/D11.0 OMT', '3000', at=B.rd('OMT', 230, 11.0)); B.fix('D6.0 OMT', '1500', at=B.rd('OMT', 230, 6.0)); B.fix('MAPt', 'D1.0 OMT', at=m)
+    done(B)
+
+
+# ------------------------------------------------------------------ RJSM 三沢（米軍・空自）
+def rjsm(D):
+    V = -9.1   # MIS（SHOJU・CHELL・KENII などの座標から 9.1°W）
+    A = 'RJSM'
+    MIS = 'MIS'
+    P = lambda B, r, d: B.rd(MIS, r, d)
+
+    def miss10(B, m):
+        # Climb to 4000 on MIS VORTAC R-106 to STICK and hold
+        stick = P(B, 106, 14)
+        B.line('x', m, MIS, stick); B.hold(stick, 286, 'R', leg=4.0)
+        B.fix('STICK', '4000', at=stick)
+
+    def miss28(B, m):
+        # Climb on MIS R-280 to KISSA, climbing left turn HDG150 to intercept MIS R-200 outbound to SHOJU and hold
+        kissa = P(B, 280, 8)
+        pen = B.pen(m); pen.go(B.p(MIS)); pen.go(kissa); pen.R = 1.3
+        pen.turn_to_hdg(B.t(150), 'L')
+        x = intercept_course(pen.p, pen.h, B.p(MIS), B.t(200))
+        if x and gc(pen.p, x) < 25: pen.pts.append(x); pen.p = x
+        pen.go(B.p('SHOJU')); B.put('x', pen)
+        B.hold('SHOJU', 20, 'R', leg=4.0)
+        B.fix('KISSA', 'D8', at=kissa); B.fix('SHOJU', '7000')
+
+    def shoju_arc(B, rad_to, turn):
+        B.line('m', 'SHOJU', 'CHELL')
+        B.arc('m', MIS, 15.0, 200, rad_to, turn)
+        B.fix('SHOJU', 'IAF FL200/7000'); B.fix('CHELL', '7000')
+
+    # ---- RWY10
+    for name in ('HI-ILS Y or LOC Y RWY10',):
+        B = Proc(D, A, 'APP', name, var=V)
+        B.hold('WEASL', 102, 'L', leg=5.0)
+        B.line('m', 'WEASL', 'NADDY', 'HOSHI', 'RW10'); miss10(B, B.thr('10'))
+        B.fix('WEASL', 'IAF FL140/7000'); B.fix('NADDY', '2600'); B.fix('HOSHI', 'FAF 1500')
+        done(B)
+    B = Proc(D, A, 'APP', 'HI-ILS Z or LOC Z RWY10', var=V)
+    shoju_arc(B, 283, 'R')
+    B.line('m', 'UBESE', 'LIFTY', 'KASHH', 'KLYBR', 'RW10'); miss10(B, B.thr('10'))
+    B.fix('UBESE', '4700'); B.fix('LIFTY', '3200'); B.fix('KASHH', 'IF'); B.fix('KLYBR', 'FAF 1300')
+    done(B)
+    B = Proc(D, A, 'APP', 'HI-VOR Y or TACAN Y RWY10', var=V)
+    shoju_arc(B, 281, 'R')
+    B.line('m', 'KENII', 'HAMAV', 'HABIX', 'RW10'); miss10(B, B.thr('10'))
+    B.fix('KENII', 'IF 4700'); B.fix('HAMAV', '2800'); B.fix('HABIX', 'FAF 2200')
+    done(B)
+    B = Proc(D, A, 'APP', 'RNAV(GPS) RWY10', var=V)
+    baxil = dest(B.p('DUKER'), B.t(13), 10.0)
+    B.hold(baxil, 193, 'R', leg=7.0)
+    B.line('m', baxil, 'DUKER'); B.line('m', 'ELKID', 'DUKER', 'MESAL', 'RW10')
+    stick = P(B, 106, 14)
+    pen = B.pen(B.thr('10'), 103); pen.straight(2.5); pen.direct(stick, None); B.put('x', pen)
+    B.hold(stick, 286, 'R', leg=7.0)
+    B.fix('BAXIL', 'IAF 4000', at=baxil); B.fix('ELKID', 'IAF 4000'); B.fix('DUKER', 'IF 2300'); B.fix('MESAL', 'FAF 1400'); B.fix('STICK', '4000', at=stick)
+    done(B)
+
+    # ---- RWY28
+    B = Proc(D, A, 'APP', 'HI-ILS Y or LOC Y RWY28', var=V)
+    shoju_arc(B, 103, 'L')
+    B.line('m', 'DEVLS', 'GABII', 'RW28'); miss28(B, B.thr('28'))
+    B.fix('BITPY', '7000'); B.fix('DEVLS', '4000'); B.fix('GABII', 'FAF 2000')
+    done(B)
+    B = Proc(D, A, 'APP', 'HI-VOR Y or TACAN Y RWY28', var=V)
+    shoju_arc(B, 110, 'L')
+    m = P(B, 110, 0.9)
+    B.line('m', 'KUJII', 'TAZWA', m); miss28(B, m)
+    B.fix('BITPY', '7000'); B.fix('KUJII', 'IF 4000'); B.fix('TAZWA', 'FAF 2000'); B.fix('VASUC', 'MAPt', at=m)
+    done(B)
+    B = Proc(D, A, 'APP', 'VOR Z or TACAN Z RWY28', var=V)
+    m = P(B, 110, 0.9)
+    B.hold('KUJII', 290, 'R', leg=4.0)
+    B.line('m', 'KUJII', 'TAZWA', m); miss28(B, m)
+    B.fix('KUJII', 'IAF 4000'); B.fix('TAZWA', 'FAF 2000'); B.fix('VASUC', 'MAPt', at=m)
+    done(B)
+    B = Proc(D, A, 'APP', 'ILS Z or LOC Z RWY28', var=V)
+    # GABII から 103° で出て（15NM 以内）、DEVLS で 283° のローカライザーに戻る
+    o = dest(B.p('GABII'), B.t(106), 7.8)
+    B.line('m', 'GABII', o, 'DEVLS', 'GABII', 'RW28')
+    B.line('t', dest(B.p('DEVLS'), B.t(58), 6.0), 'DEVLS')
+    miss28(B, B.thr('28'))
+    B.fix('GABII', 'IAF 10000/4000 FAF 2000'); B.fix('DEVLS', '4000')
+    done(B)
+    B = Proc(D, A, 'APP', 'RNAV(GPS) RWY28', var=V)
+    B.hold('DEVLS', 283, 'R', leg=5.0)
+    B.line('m', 'DEVLS', 'GABII', 'RW28')
+    pen = B.pen(B.thr('28'), 283); pen.straight(5.0); pen.direct(B.p('SHOJU'), 'L'); B.put('x', pen)
+    B.hold('SHOJU', 20, 'R', leg=8.0)
+    B.fix('DEVLS', 'IAF/IF 4000'); B.fix('GABII', 'FAF 2000'); B.fix('SHOJU', '7000')
+    done(B)
+
+    # ---- SID（ENKAI THREE・KOSUI THREE・MISAWA SEVEN・REIWA TWO）
+    B = Proc(D, A, 'SID', '', var=V)
+    enkai, kosui = P(B, 105, 10), P(B, 282, 10)
+    pen = B.dep('10', 1.0); pen.go(enkai); B.put('m', pen)
+    pen = B.dep('28', 1.0); pen.go(kosui); B.put('m', pen)
+    B.fix('ENKAI', '≥3500', at=enkai); B.fix('KOSUI', '≥3600', at=kosui)
+
+    def seven(rid, hdg, turn, radial, to, nav=None):
+        pen = B.dep(rid, 3.0 if rid == '10' else 2.5, R=1.5)
+        pen.turn_to_hdg(B.t(hdg), turn)
+        x = intercept_course(pen.p, pen.h, B.p(MIS), B.t(radial))
+        if x and gc(pen.p, x) < 40: pen.pts.append(x); pen.p = x
+        B.put('m', pen)
+        B.line('t', pen.p, to, *( [nav] if nav else []))
+
+    hpe, mqe = B.p('HPE'), B.p('MQE')
+    ombo, sese, olsa, samb, jyon = P(B, 196, 40), P(B, 161, 29), P(B, 233, 40), P(B, 221, 36.7), P(B, 310, 12)
+    for rid, hd, tn in (('10', 226, 'R'), ('28', 167, 'L')): seven(rid, hd, tn, 196, ombo, hpe)
+    for rid, hd, tn in (('10', 191, 'R'), ('28', 131, 'L')): seven(rid, hd, tn, 161, sese, mqe)
+    for rid, hd, tn in (('10', 267, 'R'), ('28', 203, 'L')): seven(rid, hd, tn, 233, olsa)
+    for rid, hd, tn in (('10', 257, 'R'), ('28', 189, 'L')): seven(rid, hd, tn, 221, samb)
+    # JYONA：RWY10 は右旋回で MIS を経て R-310、RWY28 は右旋回 HDG358 で R-310 へ
+    pen = B.dep('10', 3.0, R=1.5); pen.direct(B.p(MIS), 'R'); B.put('m', pen); B.line('t', MIS, jyon)
+    seven('28', 358, 'R', 310, jyon)
+    B.fix('OMBOE', '≥10000', at=ombo); B.fix('SESEA', '≥8000', at=sese); B.fix('OLSAE', '≥9000', at=olsa)
+    B.fix('SAMBO', '≥13000', at=samb); B.fix('JYONA', '≥3500', at=jyon); B.fix('HPE', '', at=hpe); B.fix('MQE', '', at=mqe)
+    # REIWA TWO
+    hese, show = P(B, 109, 6), P(B, 282, 7)
+    tasho, taika, reiwa = P(B, 169, 14), P(B, 169, 18), P(B, 169, 32.9)
+    pen = B.dep('10', 1.0, R=1.2); pen.go(hese); pen.turn_to_hdg(B.t(212), 'R')
+    x = intercept_course(pen.p, pen.h, B.p(MIS), B.t(169))
+    if x: pen.pts.append(x); pen.p = x
+    B.put('m', pen)
+    pen = B.dep('28', 1.0, R=2.5); pen.go(show); pen.turn_to_hdg(B.t(132), 'L')
+    x = intercept_course(pen.p, pen.h, B.p(MIS), B.t(169))
+    if x: pen.pts.append(x); pen.p = x
+    B.put('m', pen)
+    B.line('t', P(B, 169, 10), tasho, taika, reiwa)
+    B.fix('HESEI', 'D6', at=hese); B.fix('SHOWA', 'D7', at=show); B.fix('TASHO', '≤4000', at=tasho); B.fix('TAIKA', '≥5200', at=taika); B.fix('REIWA', '≥10000', at=reiwa)
     done(B)
