@@ -9,7 +9,7 @@ let pgLoading=false;
 function pgLoad(){if(window.PGEO||pgLoading)return;pgLoading=true;const here=/github\.io$/.test(location.hostname)||/^(localhost|127\.)/.test(location.hostname);
   const s=document.createElement('script');s.src=(here?'':'https://realbon1-max.github.io/IFR/')+'pgeo.js?v='+PGV;s.onload=()=>{pgLoading=false;req();const M=$('fmApM');if(M&&!M.hidden&&M.dataset.kind)apMenu(M.dataset.k,M.dataset.kind)};s.onerror=()=>{pgLoading=false};document.head.appendChild(s)}
 function pgDec(a){const o=[];let la=0,lo=0;for(let i=0;i<a.length;i+=2){la+=a[i];lo+=a[i+1];o.push([la/1e5,lo/1e5])}return o}
-function pgFind(apt,kind,name){const D=window.PGEO&&PGEO[apt];if(!D||!name)return null;const n=nsp(name);for(const k of Object.keys(D)){const i=k.indexOf('|');if(k.slice(0,i)===kind&&nsp(k.slice(i+1))===n)return k.slice(i+1)}return null}
+function pgFind(apt,kind,name){const D=window.PGEO&&PGEO[apt];if(!D||name==null)return null;const n=nsp(name);for(const k of Object.keys(D)){const i=k.indexOf('|');if(k.slice(0,i)===kind&&nsp(k.slice(i+1))===n)return k.slice(i+1)}return null}
 function pgGet(key){const p=key.split('|');const apt=p[0],kind=p[1],name=p.slice(2).join('|');const D=window.PGEO&&PGEO[apt];const G=D&&D[kind+'|'+name];if(!G)return null;if(!G._d)G._d=G.L.map(([s,a])=>[s,pgDec(a)]);return {apt,kind,name,G}}
 function pgDraw(s,inV,W,H){const L=FM.pr||[];const b=$('fmPrBtn');if(b){b.hidden=!L.length;b.textContent='手順 '+L.length+' ✕'}
   if(!L.length)return;if(!window.PGEO){pgLoad();return}
@@ -50,9 +50,18 @@ def patch(path, ver):
          "  try{pgDraw(s,inV,W,H)}catch(e){}\n  if(FM.z>=7.5)for(const k of Object.keys(DB)){const A=DB[k];if(!A||!A.p||!inV(A.p))continue;const [x,y]=scr(A.p);if(FM.z<13.5)"),
         ("$('fmMvaBtn').onclick=()=>{FM.mva='';saveP();req()};",
          "$('fmMvaBtn').onclick=()=>{FM.mva='';saveP();req()};\n$('fmPrBtn').onclick=()=>{FM.pr=[];saveP();req()};"),
-        ("function drawVec(){", "const PGV='" + ver + "';" + JS + "function drawVec(){"),
         ("function apMenu(k,kind){const M=$('fmApM');if(!k){M.hidden=true;return}", "function apMenu(k,kind){const M=$('fmApM');if(!k){M.hidden=true;return}if(kind&&kind!=='AD'&&kind!=='MVA')pgLoad();"),
     ]
+    # 線を描く関数のかたまり（const PGV= から function drawVec( の手前まで）は毎回入れ替える
+    import re as _re
+    blk = "const PGV='" + ver + "';" + JS
+    i = s.find("const PGV='")
+    if i >= 0:
+        j = s.index("function drawVec(){", i)
+        s = s[:i] + blk + s[j:]
+    else:
+        assert s.count("function drawVec(){") == 1
+        s = s.replace("function drawVec(){", blk + "function drawVec(){")
     for a, b in R:
         if b in s:
             continue
