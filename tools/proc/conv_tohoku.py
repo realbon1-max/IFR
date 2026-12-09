@@ -139,6 +139,8 @@ def rjsn(D):
     B.line('m', 'SHIUN', 'SIBAT'); B.line('m', [37.86361, 139.30714], 'SIBAT')
     B.line('m', 'KYOGA', [37.86361, 139.30714])
     B.line('m', 'SIBAT', 'RAISU', m, 'RW28'); miss288(B, m)
+    # RNAV 待機（チャートの RNAV HLDG 枠）：SHIUN インバウンド 240° 右旋回、KYOGA インバウンド 326° 左旋回、どちらも 1 分
+    B.hold('SHIUN', 240, 'R', 3.7); B.hold('KYOGA', 326, 'L', 3.5)
     for n, l, p in [('SHIUN', 'IAF 4000', None), ('KYOGA', 'IAF 6000', None), ('HYOKO', '4500', [37.86361, 139.30714]), ('SIBAT', 'IF 2000', [37.94861, 139.31239]), ('RAISU', 'FAF 1700', None), ('MAPt', 'D0.7 INC', m), ('GTC', '3000', None)]:
         B.fix(n, l, at=p)
     done(B)
