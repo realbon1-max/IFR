@@ -349,10 +349,18 @@ def rjsa(D):
     G = B.p('GONOU')
     pen = r331(B, '06', 292, 'L'); pen.go(B.rd('MRE', 331, 12.0)); pen.R = 1.8
     hwe = B.p('HWE'); c208 = (208 - 8) % 360   # HWE R208（GONOU への真方位 199°）
-    pen.turn_to_hdg(brg(B.rd('MRE', 331, 12.0), G), 'L'); pen.go(G); B.put('m', pen)
+    # D12.0 で左旋回して HWE R208 に乗り、GONOU へ（D8.0 MRE の 3600 は高度制限で、旋回点ではない）
+    pen.turn_to_hdg(B.t(208), 'L')
+    x = intercept_course(pen.p, pen.h, hwe, B.t(208))
+    if x and gc(pen.p, x) < 15: pen.pts.append(x); pen.p = x
+    else:
+        pen.turn_to_hdg(B.t(178), 'L'); x = intercept_course(pen.p, pen.h, hwe, B.t(208))
+        if x: pen.pts.append(x); pen.p = x
+    pen.go(G); B.put('m', pen)
     pen = B.dep('24', 1.8, R=1.0); pen.go(G); B.put('m', pen)
     B.line('t', G, 'UWE'); B.line('t', G, 'NYUDO')
-    B.fix('D8.0 MRE', '≥3600', at=B.rd('MRE', 331, 8.0)); B.fix('GONOU', '≥9000'); B.fix('NYUDO', '≥FL210'); B.fix('UWE')
+    B.fix('D8.0 MRE', '≥3600', at=B.rd('MRE', 331, 8.0)); B.fix('D12.0 MRE', '左旋回', at=B.rd('MRE', 331, 12.0))
+    B.fix('D63.0 HWE', '≥7000', at=B.rd('HWE', 208, 63.0)); B.fix('GONOU', '≥9000'); B.fix('NYUDO', '≥FL210'); B.fix('UWE')
     done(B)
 
 
