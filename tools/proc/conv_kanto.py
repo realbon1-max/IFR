@@ -1148,13 +1148,16 @@ def rjth(D):
             B.hold(shell, 254, 'R', leg=6.0); B.line('m', shell, 'AKBEN', m); B.fix('SHELL', 'IF 2000', at=shell)
         B.fix('AKBEN', 'FAF 2000'); B.fix('MAPt', 'D1.4 IHC', at=m)
         ma_loc(B, m); done(B)
-    for nm, out, inb, mrad, turn in (('VOR A  For RWY26', 65, 230, 50, 'L'), ('VOR B  For RWY08', 228, 63, 228, 'L')):
+    # 待機は HCE へのインバウンドが出発方向と同じ向き（A：065°右旋回、B：228°左旋回）。
+    # B の基礎旋回は右回り。MAPt はチャートの位置（A は R050、B は R228 の約1NM北側＝R240）
+    for nm, out, inb, mrad, turn, hold in (('VOR A  For RWY26', 65, 230, 50, 'L', (65, 'R')), ('VOR B  For RWY08', 228, 63, 240, 'R', (228, 'L'))):
         B = Proc(D, A, 'APP', nm, var=V)
         m = B.rd(H, mrad, 5.0)
-        B.hold(H, (out + 180) % 360, 'L', leg=4.0); B.fix('HCE', 'IAF 5000')
+        B.hold(H, hold[0], hold[1], leg=4.0); B.fix('HCE', 'IAF 5000')
         pen = proc_turn(B, H, out, 9.0, turn, inb, m, R=1.5); B.put('m', pen); B.line('m', pen.p, m); B.fix('MAPt', 'D5.0 HCE', at=m)
         # Turn right, climb via HCE R050/R228, turn right, proceed to HCE
-        pen = B.pen(m, inb); pen.R = 1.0; pen.direct(B.rd(H, mrad, 7.0), 'R'); pen.go(B.rd(H, mrad, 10.0)); pen.R = 1.5; pen.direct(B.p(H), 'R'); B.put('x', pen)
+        mr = 50 if mrad == 50 else 228
+        pen = B.pen(m, inb); pen.R = 1.0; pen.direct(B.rd(H, mr, 7.0), 'R'); pen.go(B.rd(H, mr, 10.0)); pen.R = 1.5; pen.direct(B.p(H), 'R'); B.put('x', pen)
         done(B)
     B = Proc(D, A, 'SID', 'HACHIJO REVERSAL', var=V)
     pen = B.dep('08', 0.3, R=1.0); go_dme(B, pen, H, 3.0); turn_icpt(B, pen, 27, 'L', H, 57); pen.go(B.rd(H, 57, 9.0)); pen.R = 2.0; pen.direct(B.p(H), 'R'); B.put('m', pen)
