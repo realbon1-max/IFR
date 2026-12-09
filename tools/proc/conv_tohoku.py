@@ -93,6 +93,10 @@ def rjss(D):
             x = intercept_course(pen.p, pen.h, sde, r120)
             if x: pen.pts.append(x); pen.p = x
             B.put('m', pen); ends.append(pen.p)
+        # RWY12：滑走路方位のまま SDE R120 に乗る（本文「Climb ... via SDE R120」）
+        e12 = B.dep_end('12'); d12 = gc(sde, e12)
+        q12 = B.rd('SDE', 120, d12 + 1.0)
+        B.line('m', e12, q12); ends.append(q12)
         far = min([j09] + ends, key=lambda q: gc(sde, q))   # R120 は一番手前の合流点から描く
         return far
 
