@@ -70,18 +70,18 @@ def rjbb(D):
                'B4R70': ('342742.42N', '1351520.49E'), 'B6R51': ('342429.79N', '1351256.60E'), 'B6R60': ('342009.95N', '1350630.27E'),
                'HARKY': ('342922.26N', '1351747.71E'), 'HOSTA': ('342318.20N', '1350758.47E')})
 
-    def h_lilac(B): B.hold('LILAC', 57, 'R', 4.0)
+    def h_lilac(B, leg=4.0): B.hold('LILAC', 57, 'R', leg)   # VOR/ILS Y は D16.3→D22.0 KCE で 5.7NM
     def h_gates(B): B.hold('GATES', 56, 'R', 5.1)
     def h_sasvo(B): B.hold('SASVO', 95, 'R', 4.0)
     def h_mayah(B): B.hold('MAYAH', 99, 'R', 4.0)
     def h_berry(B): B.hold('BERRY', 59, 'R', 4.0)
 
-    def ma_lilac_l(B, m, nm=1.0):      # 左旋回で LILAC へ直行（06L）
-        ma_direct(B, m, 59, nm, 'LILAC', 'L', 1.8); h_lilac(B)
+    def ma_lilac_l(B, m, nm=0.6):      # 左旋回で LILAC へ直行（06L）
+        ma_direct(B, m, 59, nm, 'LILAC', 'L', 1.4); h_lilac(B)
 
     def ma_r286(B, m, hdg, turn):      # 右旋回、KIE R286 で LILAC（24R）
         pen = B.pen(m, hdg); pen.straight(0.5); pen.R = 1.2; pen.direct(B.p(K), turn if gc(B.p(m), B.p(K)) > 3 else None); B.put('x', pen)
-        B.line('x', K, 'LILAC'); h_lilac(B)
+        B.line('x', K, 'LILAC'); h_lilac(B, 5.7)
 
     def ma_sasvo(B, m):                # 06R の RNP/ILS：AMBER・B6R62・B6R63・MAIKO・SASVO
         pen = B.pen(m, 59); pen.go(B.p('AMBER')); B.put('x', pen)
@@ -121,7 +121,7 @@ def rjbb(D):
     B = Proc(D, A, 'APP', 'VOR RWY06L', var=V)
     h_gates(B); m = B.rd(K, 247, 1.2)
     B.line('m', 'GATES', 'GOLIA', 'HATCH', 'HOSTA', m)
-    pen = B.pen(m, 67); pen.straight(0.5); pen.R = 1.5; hdg_icpt(B, pen, 241, 'L', K, 286); pen.go(B.p('LILAC')); B.put('x', pen); h_lilac(B)
+    pen = B.pen(m, 67); pen.straight(0.5); pen.R = 1.5; hdg_icpt(B, pen, 241, 'L', K, 286); pen.go(B.p('LILAC')); B.put('x', pen); h_lilac(B, 5.7)
     labs(B, {'GATES': 'IAF 4000', 'GOLIA': '', 'HATCH': 'IF', 'HOSTA': 'FAF', 'MAPt': ('D1.2', m), 'LILAC': '3000'}); done(B)
 
     B = Proc(D, A, 'APP', 'VOR RWY24R', var=V)
@@ -134,7 +134,7 @@ def rjbb(D):
     t06L, t06R, t24L, t24R = B.thr('06L'), B.thr('06R'), B.thr('24L'), B.thr('24R')
 
     B = Proc(D, A, 'APP', 'ILS X or LOC X RWY06R (CAT II)', var=V)
-    h_gates(B); B.hold('AGSUP', 59, 'R', 4.0)
+    h_gates(B); B.hold('AGSUP', 59, 'R', 7.5)   # D17.5→D25.0 IKD
     B.line('m', 'GATES', 'AGSUP', 'JANDY', t06R)
     pen = B.pen(t06R, 59); go_dme(B, pen, K, 5.4); pen.R = 1.5; hdg_icpt(B, pen, 347, 'L', 'KCE', 167)
     # KCE R167 を北へ、YOE R279 に乗って MAIKO・SASVO
@@ -144,10 +144,10 @@ def rjbb(D):
     labs(B, {'GATES': 'IAF 4000', 'AGSUP': 'IF 4000', 'JANDY': 'FAF 4000', 'MAIKO': '', 'SASVO': '4000'}); done(B)
 
     B = Proc(D, A, 'APP', 'ILS Y or LOC Y RWY06L (CAT II)', var=V)
-    h_gates(B); B.hold('BERRY', 59, 'R', 4.0)
+    h_gates(B); B.hold('BERRY', 59, 'R', 7.9)   # D17.1→D25.0 IKJ
     j = intercept_course(B.p('GATES'), B.t(42), t06L, B.t(239))
     B.line('m', 'GATES', j, 'BERRY', 'BOLAL', t06L)
-    pen = B.pen(t06L, 59); pen.straight(0.8); pen.R = 1.5; hdg_icpt(B, pen, 241, 'L', K, 286); pen.go(B.p('LILAC')); B.put('x', pen); h_lilac(B)
+    pen = B.pen(t06L, 59); pen.straight(0.8); pen.R = 1.5; hdg_icpt(B, pen, 241, 'L', K, 286); pen.go(B.p('LILAC')); B.put('x', pen); h_lilac(B, 5.7)
     labs(B, {'GATES': 'IAF 4000', 'BERRY': 'IF 4000', 'BOLAL': 'FAF 4000', 'LILAC': '3000'}); done(B)
 
     B = Proc(D, A, 'APP', 'ILS Y or LOC Y RWY06R (CAT II)', var=V)
@@ -172,7 +172,7 @@ def rjbb(D):
     B = Proc(D, A, 'APP', 'ILS Z or LOC Z RWY06L (CAT II)', var=V)
     h_berry(B)
     B.line('m', 'BERRY', 'MIBIB'); B.line('m', 'ATVID', 'MIBIB'); B.line('m', 'AVDOX', 'MIBIB')
-    B.line('m', 'MIBIB', 'OGABA', t06L); ma_lilac_l(B, t06L, 0.8)
+    B.line('m', 'MIBIB', 'OGABA', t06L); ma_lilac_l(B, t06L, 0.5)
     labs(B, {'BERRY': 'IAF 4000', 'ATVID': 'IAF 4000', 'AVDOX': 'IAF 4000', 'MIBIB': 'IF', 'OGABA': 'FAF 1300', 'LILAC': '3000'}); done(B)
 
     B = Proc(D, A, 'APP', 'ILS Z or LOC Z RWY06R (CAT II)', var=V)
@@ -238,8 +238,8 @@ def rjoo(D):
     A = 'RJOO'
     I = 'ITE'
 
-    def h_izumi(B): B.hold('IZUMI', 49, 'R', 4.0)
-    def h_ikoma(B): B.hold('IKOMA', 321, 'R', 4.0)
+    def h_izumi(B): B.hold('IZUMI', 49, 'R', 6.4)    # D12.6→D19.0 YOE
+    def h_ikoma(B): B.hold('IKOMA', 321, 'R', 4.7)   # D17.3→D22.0 ITE
 
     def ma(B, m):     # HDG321 で ITE の 1.0DME 手前まで → 左旋回 HDG145 → ITE R184 で IZUMI
         pen = B.pen(m, 321); pen.go(B.rd(I, 141, 1.0)); pen.R = 1.3; hdg_icpt(B, pen, 145, 'L', I, 184)
@@ -256,10 +256,11 @@ def rjoo(D):
 
     def r101(B, rid, st='m'):
         """離陸して左旋回、ITE R101 に乗る"""
-        if rid.startswith('32'):
-            pen = B.dep(rid, 1.5, R=1.3); pen.turn_to_hdg(B.t(50), 'L')
+        if rid.startswith('32'):     # 4NM 以内で左に回り込み、滑走路の南側を南東へ → 14 と合流
+            pen = B.dep(rid, 0.8, R=1.2); pen.turn_to_hdg(B.t(140), 'L')
+            pen.straight(2.6); pen.R = 1.0; pen.turn_to_hdg(B.t(40), 'L')
         else:
-            pen = B.dep(rid, 1.5, R=1.3); pen.turn_to_hdg(B.t(50), 'L')
+            pen = B.dep(rid, 0.3, R=1.0); pen.turn_to_hdg(B.t(40), 'L')
         icpt(B, pen, I, 101, 20)
         return pen
 
@@ -288,7 +289,11 @@ def rjoo(D):
 
     B = Proc(D, A, 'SID', 'IZUMI', var=V)
     for rid in ('32L', '14R'):
-        pen = r201(B, rid); pen.go(B.p('YODOH')); B.put('m', pen)
+        if rid == '14R':   # HDG230 で YODOH の手前で R201 に乗る（チャートは縮尺外）→ YODOH へ
+            pen = B.dep(rid, 0.8, R=1.3); pen.turn_to_hdg(B.t(230), 'R')
+        else:
+            pen = r201(B, rid)
+        pen.go(B.p('YODOH')); B.put('m', pen)
     pen = B.pen('YODOH', 201); pen.R = 1.5; pen.turn_to_hdg(B.t(115), 'L')
     icpt(B, pen, I, 184, 30); pen.go(B.p('IZUMI')); B.put('m', pen)
     labs(B, {'YODOH': '', 'IZUMI': ''}); done(B)
@@ -314,7 +319,7 @@ def rjoo(D):
     r0 = (brg(B.p(I), B.p('IZUMI')) - V) % 360
     B.arc('m', I, 21.9, r0, 141, 'L'); B.line('m', B.rd(I, 141, 21.9), 'IKOMA')
     x = intercept_course(B.p('AGPUK'), B.t(293), B.p(I), B.t(141))
-    B.line('m', 'AGPUK', x, 'IKOMA'); h_ikoma(B)
+    B.line('m', 'AGPUK', x, 'IKOMA'); h_ikoma(B); h_izumi(B)
     labs(B, {'IZUMI': '', 'AGPUK': '≥9000', 'IKOMA': '≥3500'}); done(B)
 
 
@@ -362,7 +367,7 @@ def rjbe(D):
     ro = (brg(B.p('KCE'), B.p('OMBIP')) - V) % 360
     B.arc('m', 'KCE', 33.3, ro, 283, 'L'); B.line('m', B.rd('KCE', 283, 33.3), 'TRACY')
     x = intercept_course(B.p('KTE'), B.t(54), B.p('KCE'), B.t(283)); B.line('m', 'KTE', x, 'TRACY')
-    x = intercept_course(B.p('TRACY'), B.t(131), B.p('KCE'), B.t(273)); B.line('m', 'TRACY', x, 'SIOJI'); h_sioji(B)
+    x = intercept_course(B.p('TRACY'), B.t(131), B.p('KCE'), B.t(273)); B.line('m', 'TRACY', x, 'SIOJI'); h_sioji(B); B.hold('TRACY', 131, 'L', 4.8)   # D26.2→D31.0 KIE
     labs(B, {'OMBIP': '', 'KTE': '', 'TRACY': '', 'SIOJI': '3000'}); done(B)
 
 
@@ -372,7 +377,7 @@ def rjoy(D):
     A = 'RJOY'
     Y = 'YOE'
     B = Proc(D, A, 'APP', 'VOR B', var=V)
-    B.hold('IZUMI', 49, 'R', 4.0)
+    B.hold('IZUMI', 49, 'R', 6.4)
     m = B.p(Y); B.line('m', 'IZUMI', 'OLNOK', m)
     pen = B.pen(m, 49); go_dme(B, pen, Y, 2.0); pen.R = 1.3; hdg_icpt(B, pen, 184, 'L', Y, 229); pen.go(B.p('IZUMI')); B.put('x', pen)
     labs(B, {'IZUMI': 'IF 4200', 'OLNOK': 'FAF', 'YOE': 'MAPt'}); done(B)
@@ -392,7 +397,9 @@ def rjoy(D):
 
     B = Proc(D, A, 'SID', 'IZUMI', var=V)
     for rid in ('27', '09', '31', '13'):
-        pen, tn = turn_out(B, rid); pen.direct(B.rd(Y, 229, 3.5), tn); pen.go(B.p('IZUMI')); B.put('m', pen)
+        pen, _ = turn_out(B, rid)   # 27/31 は左旋回で南へ、09/13 は右に回り込んで西へ → R229
+        tn = 'R' if rid in ('09', '13') else 'L'
+        hdg_icpt(B, pen, 270 if tn == 'R' else 180, tn, Y, 229, 8); pen.go(B.p('IZUMI')); B.put('m', pen)
     labs(B, {'IZUMI': ''}); done(B)
 
 
@@ -403,8 +410,8 @@ def rjoe(D):
     T = 'AKT'
     fill_rw(D, A)
 
-    def h_hisai(B): B.hold('HISAI', 141, 'R', 3.0)
-    def h_asama(B): B.hold('ASAMA', 286, 'R', 3.0)
+    def h_hisai(B): B.hold('HISAI', 141, 'R', 2.1)   # D11.9→D14.0 AKT
+    def h_asama(B): B.hold('ASAMA', 286, 'R', 2.0)   # D11.0→D13.0 AKT
 
     def to_hisai(B, m, hdg, turn):
         pen = B.pen(m, hdg); pen.straight(0.3); pen.R = 0.6; pen.turn_to_hdg(B.t(321), turn)
@@ -452,7 +459,7 @@ def rjoe(D):
     B = Proc(D, A, 'STAR', '', var=V)
     anrox = B.rd(T, 70, 16.0)
     B.line('m', 'TRIKE', anrox); B.arc('m', T, 16.0, 70, 106, 'R'); B.line('m', B.rd(T, 106, 16.0), 'ASAMA')
-    B.line('t', 'ASAMA', T, 'HISAI'); h_hisai(B); h_asama(B)
+    B.line('t', 'ASAMA', T, 'HISAI')   # STAR チャートに待機経路の記載なし
     labs(B, {'TRIKE': '', 'ANROX': ('', anrox), 'ASAMA': '≥2500', 'AKT': '≥2800', 'HISAI': '≥2500'}); done(B)
 
 
@@ -479,7 +486,7 @@ def rjbd(D):
 
     B = Proc(D, A, 'APP', 'VOR A', var=V)
     m = B.rd(N, 190, 1.0)
-    h(B); pen = B.tear(N, 207, 10.0, 'L', 10, 'SANDN', R=1.3); pen.go(B.p('SANDN')); pen.go(m); B.put('m', pen)
+    B.hold(N, 207, 'R', 4.0); pen = B.tear(N, 207, 10.0, 'L', 10, 'SANDN', R=1.3); pen.go(B.p('SANDN')); pen.go(m); B.put('m', pen)
     pen = B.pen(m, 10); pen.go(B.p(N)); pen.h = B.t(10); go_dme(B, pen, N, 3.0); pen.R = 1.2; pen.direct(B.p(N), 'L'); B.put('x', pen)
     labs(B, {'NKE': 'IAF 4000', 'SANDN': 'FAF', 'MAPt': ('D1.0', m)}); done(B)
 
@@ -533,9 +540,12 @@ def rjor(D):
 
     def h(B): B.hold(T, 275, 'R', 3.5)
 
-    def ma(B, m):
-        pen = B.pen(m, 109); pen.go(B.p(T)); pen.R = 1.2; hdg_icpt(B, pen, 30, 'L', T, 30, 5)
-        go_dme(B, pen, T, 9.0); pen.R = 1.5; pen.direct(B.p(T), 'L'); B.put('x', pen); h(B)
+    def ma(B, m, ils=False):
+        pen = B.pen(m, 101 if ils else 109)
+        if ils: pen.straight(1.0)      # HDG101 で 600FT まで
+        else: pen.go(B.p(T))           # TRE へ直行
+        pen.R = 1.0; hdg_icpt(B, pen, 0, 'L', T, 30, 5)   # 東側から R030 に乗る
+        go_dme(B, pen, T, 9.0); pen.R = 1.2; pen.direct(B.p(T), 'L'); B.put('x', pen); h(B)
 
     B = Proc(D, A, 'APP', 'VOR RWY10', var=V)
     m = B.rd(T, 289, 1.6)
@@ -544,9 +554,9 @@ def rjor(D):
 
     B = Proc(D, A, 'APP', 'ILS Z or LOC RWY10', var=V)
     t = B.thr('10'); faf = 'NASSY' if 'NASSY' in D['NAV']['F'] else None
-    h(B); pen = B.tear(T, 305, 10.0, 'L', 102, t, R=1.3)
+    h(B); pen = B.tear(T, 298, 10.0, 'L', 101, t, R=1.3)
     if faf: pen.go(B.p(faf))
-    pen.go(t); B.put('m', pen); ma(B, t)
+    pen.go(t); B.put('m', pen); ma(B, t, True)
     labs(B, dict({'TRE': 'IAF 6000'}, **({faf: 'FAF'} if faf else {}))); done(B)
 
     def r030(B, rid):
@@ -585,7 +595,7 @@ def rjoh(D):
 
     t = Proc(D, A, 'APP', '', var=V).thr('25')
     B = Proc(D, A, 'APP', 'ILS X or LOC X RWY25', var=V)
-    B.hold('SEKYY', 228, 'R', 4.0); B.hold('GAINA', 251, 'R', 6.0)
+    B.hold('SEKYY', 228, 'R', 6.1); B.hold('GAINA', 251, 'R', 6.0)   # D15.9→D22.0 YGE
     r = arc_to_line(B, 'm', Y, 15.9, 48, 'R', t, 71); B.line('m', B.rd(Y, r, 15.9), 'GAINA', 'YUMII', t); ma25(B, t)
     labs(B, {'SEKYY': 'IAF 5400', 'GAINA': 'IF 4000', 'YUMII': 'FAF 1962'}); done(B)
 
@@ -594,13 +604,13 @@ def rjoh(D):
     labs(B, {'YGE': 'IAF 3000', 'YUMII': 'FAF 1962'}); done(B)
 
     B = Proc(D, A, 'APP', 'ILS Z or LOC Z RWY25', var=V)
-    B.hold('DAIEI', 277, 'R', 4.0); B.hold('ATMIK', 291, 'R', 4.0); B.hold('GAINA', 251, 'R', 6.0)
+    B.hold('DAIEI', 277, 'R', 5.2); B.hold('ATMIK', 291, 'R', 5.2); B.hold('GAINA', 251, 'R', 6.0)   # D21.8→D27.0 YGE
     B.arc('m', Y, 21.8, 111, 97, 'L')
     r = arc_to_line(B, 'm', Y, 21.8, 97, 'L', t, 71); B.line('m', B.rd(Y, r, 21.8), 'GAINA', 'YUMII', t); ma25(B, t)
     labs(B, {'DAIEI': 'IAF 6000', 'ATMIK': 'IAF 8000', 'GAINA': 'IF 4000', 'YUMII': 'FAF 1962'}); done(B)
 
     B = Proc(D, A, 'APP', 'TACAN A', var=V)
-    B.hold('MINAT', 261, 'R', 4.0); m = B.rd(J, 107, 9.0)
+    B.hold('MINAT', 261, 'R', 5.0); m = B.rd(J, 107, 9.0)   # D17.0→D22.0 JET
     B.arc('m', J, 17.0, 81, 107, 'R'); B.line('m', B.rd(J, 107, 17.0), B.rd(J, 107, 12.0), m)
     pen = B.pen(m, 287); pen.straight(0.5); pen.R = 1.3; hdg_icpt(B, pen, 36, 'L', J, 81, 20); pen.go(B.p('MINAT')); B.put('x', pen)
     labs(B, {'MINAT': 'IAF 4000', 'IF': ('D17.0', B.rd(J, 107, 17.0)), 'FAF': ('D12.0', B.rd(J, 107, 12.0)), 'MAPt': ('D9.0', m)}); done(B)
@@ -620,6 +630,7 @@ def rjoh(D):
     def d25(B, nm=1.0): return B.dep('25', nm, R=1.3)
 
     B = Proc(D, A, 'SID', 'DOZEN', var=V)
+    pen = d07(B, 0.8); pen.R = 1.0; hdg_icpt(B, pen, 322, 'L', Y, 7, 15); pen.go(B.p('DOZEN')); B.put('m', pen)
     pen = d25(B); pen.direct(B.rd(Y, 7, 6.0), 'L'); pen.go(B.p('DOZEN')); B.put('m', pen)
     labs(B, {'DOZEN': ''}); done(B)
 
@@ -643,6 +654,7 @@ def rjoh(D):
 
     B = Proc(D, A, 'SID', 'YONAGO', var=V)
     pen = d07(B); hdg_icpt(B, pen, 20, 'L', Y, 60, 20); go_dme(B, pen, Y, 18.0); pen.R = 2.0; pen.direct(B.p(Y), 'L'); B.put('m', pen)
+    pen = d25(B); hdg_icpt(B, pen, 15, 'L', Y, 60, 20); go_dme(B, pen, Y, 18.0); B.put('m', pen)   # 25 は HDG015 → R060（D18.0 以降は 07 と同じ）
     labs(B, {'YGE': '', 'D18.0': ('', B.rd(Y, 60, 18.0))}); done(B)
 
 
@@ -671,9 +683,10 @@ def rjoc(D):
     labs(B, {'XZE': 'IAF 3000', 'SIJMI': 'FAF'}); done(B)
 
     B = Proc(D, A, 'SID', 'DOZEN', var=V)
-    pen = B.dep('07', 1.0, R=1.3); pen.direct(B.p('DOZEN'), 'L'); B.put('m', pen)
-    pen = B.dep('25', 2.0, R=1.3); pen.direct(B.p('DOZEN'), 'R'); B.put('m', pen)
-    labs(B, {'DOZEN': ''}); done(B)
+    d20 = B.rd(X, 33, 20.0)      # XZE R033 を D20.0 まで、そこから OIE R213 で DOZEN
+    pen = B.dep('07', 0.8, R=1.3); hdg_icpt(B, pen, 350, 'L', X, 33, 10); pen.go(d20); B.put('m', pen)
+    pen = B.dep('25', 2.0, R=1.3); hdg_icpt(B, pen, 78, 'R', X, 33, 10); pen.go(d20); B.put('m', pen)
+    B.line('m', d20, 'DOZEN'); labs(B, {'D20.0': ('', d20), 'DOZEN': ''}); done(B)
 
     B = Proc(D, A, 'SID', 'IZUMO', var=V)
     pen = B.dep('07', 0.8, R=1.3); hdg_icpt(B, pen, 350, 'L', X, 33, 10); go_dme(B, pen, X, 6.0); pen.R = 1.5; pen.direct(B.p(X), 'L'); B.put('m', pen)
@@ -687,7 +700,7 @@ def rjno(D):
     A = 'RJNO'
     O = 'OIE'
 
-    def h(B): B.hold(O, 232, 'R', 3.5)
+    def h(B): B.hold(O, 232, 'L', 3.5)   # LOC チャート：OIE の北東、インバウンド 232 左旋回
 
     def ma(B, m):
         pen = B.pen(m, 75); pen.straight(1.5); pen.R = 1.2; pen.direct(B.p(O), 'R'); B.put('x', pen); h(B)
@@ -700,14 +713,14 @@ def rjno(D):
     r = arc_to_line(B, 'm', O, 9.4, 213, 'R', t, 255); B.line('m', B.rd(O, r, 9.4), 'ASAJI', 'LOSOC', t); ma(B, t)
     labs(B, {'DOZEN': 'IAF 4000', 'ASAJI': 'IF 2000', 'LOSOC': 'FAF 1543'}); done(B)
     B = Proc(D, A, 'APP', 'VOR RWY26', var=V)
-    B.hold(O, 68, 'R', 3.5)
+    B.hold(O, 68, 'L', 3.5)   # VOR26：OIE の南西、インバウンド 068 左旋回
     pen = B.tear(O, 98, 7.5, 'L', 252, O, R=1.3); pen.go(B.p('FUSSE')); pen.go(B.p(O)); B.put('m', pen)
     pen = B.pen(O, 252); pen.straight(2.5); pen.R = 1.2; pen.direct(B.p(O), 'L'); B.put('x', pen)
     labs(B, {'OIE': 'IAF 4000', 'FUSSE': 'FAF 1718'}); done(B)
 
     B = Proc(D, A, 'SID', 'DOZEN', var=V)
-    pen = B.dep('08', 1.0, R=1.2); hdg_icpt(B, pen, 258, 'R', O, 213, 10); pen.go(B.p('DOZEN')); B.put('m', pen)
-    pen = B.dep('26', 1.0, R=1.2); hdg_icpt(B, pen, 168, 'L', O, 213, 10); pen.go(B.p('DOZEN')); B.put('m', pen)
+    pen = B.dep('08', 0.4, R=0.9); hdg_icpt(B, pen, 258, 'R', O, 213, 10); pen.go(B.p('DOZEN')); B.put('m', pen)
+    pen = B.dep('26', 0.4, R=0.9); hdg_icpt(B, pen, 168, 'L', O, 213, 10); pen.go(B.p('DOZEN')); B.put('m', pen)
     labs(B, {'DOZEN': ''}); done(B)
 
 
@@ -717,7 +730,7 @@ def rjow(D):
     A = 'RJOW'
     I = 'IME'
 
-    def h(B): B.hold('BLUES', 217, 'R', 4.0)
+    def h(B): B.hold('BLUES', 217, 'R', 5.0)   # D13.0→D18.0 IME
 
     def ma(B, m, crs, turn):
         pen = B.pen(m, crs); pen.straight(0.8); pen.R = 1.3; pen.direct(B.rd(I, 37, 4.0), turn); pen.go(B.p('BLUES')); B.put('x', pen); h(B)
@@ -734,9 +747,9 @@ def rjow(D):
     labs(B, {'BLUES': 'IAF 4000', 'FAF': ('D5.0', f)}); done(B)
 
     B = Proc(D, A, 'SID', 'SAMBA', var=V)
-    pen = B.dep('11', 1.5, R=1.3); pen.turn_to_hdg(B.t(350), 'L'); icpt(B, pen, I, 37, 15); pen.go(B.p('SAMBA')); B.put('m', pen)
-    pen = B.dep('29', 1.5, R=1.3); pen.turn_to_hdg(B.t(70), 'R'); icpt(B, pen, I, 37, 15); pen.go(B.p('SAMBA')); B.put('m', pen)
-    B.line('t', 'SAMBA', 'XZE'); labs(B, {'SAMBA': '≥13000', 'XZE': ''}); done(B)
+    pen = B.dep('11', 1.5, R=1.3); pen.turn_to_hdg(B.t(352), 'L'); icpt(B, pen, I, 37, 15); pen.go(B.p('SAMBA')); B.put('m', pen)
+    pen = B.dep('29', 1.5, R=1.3); pen.turn_to_hdg(B.t(82), 'R'); icpt(B, pen, I, 37, 15); pen.go(B.p('SAMBA')); B.put('m', pen)
+    B.line('t', 'SAMBA', 'XZE'); labs(B, {'SAMBA': '≥7000', 'XZE': ''}); done(B)
 
 
 # ------------------------------------------------------------------ RJOB 岡山
@@ -788,22 +801,22 @@ def rjoa(D):
     H = 'HGE'
     bingo = None
 
-    def h_bingo(B): B.hold(B.p('BINGO'), 285, 'R', 5.3)
+    def h_bingo(B): B.hold(B.p('BINGO'), 285, 'L', 5.3)   # D12.7→D18.0 HGE、アウトバウンドは南側
 
     def ma10(B, m):
         pen = B.pen(m, 98); pen.straight(1.0); icpt(B, pen, H, 105, 5); pen.go(B.p('BINGO')); B.put('x', pen); h_bingo(B)
 
     t = Proc(D, A, 'APP', '', var=V).thr('10')
     B = Proc(D, A, 'APP', 'ILS Z or LOC RWY10 (CAT III)', var=V)
-    B.line('m', 'MISEN', 'MACKY', t); ma10(B, t)
+    B.hold('MISEN', 98, 'R', 5.9); B.line('m', 'MISEN', 'MACKY', t); ma10(B, t)   # D13.1→D19.0 IHG
     labs(B, {'MISEN': 'IF', 'MACKY': 'FAF', 'BINGO': ('3300', B.p('BINGO'))}); done(B)
     B = Proc(D, A, 'APP', 'VOR RWY10', var=V)
-    m = B.rd(H, 278, 1.3)
-    pen = B.tear(H, 278, 10.5, 'L', 98, H, R=1.5); pen.go(B.p('MANJU')); pen.go(m); B.put('m', pen); ma10(B, m)
+    m = B.rd(H, 280, 1.3)
+    B.hold(H, 249, 'R', 4.0); pen = B.tear(H, 263, 10.5, 'R', 100, H, R=1.5); pen.go(B.p('MANJU')); pen.go(m); B.put('m', pen); ma10(B, m)
     labs(B, {'HGE': 'IAF', 'MANJU': 'FAF', 'MAPt': ('D1.3', m), 'BINGO': ('3300', B.p('BINGO'))}); done(B)
     B = Proc(D, A, 'APP', 'VOR RWY28', var=V)
     m = B.rd(H, 92, 1.3)
-    pen = B.tear(H, 76, 10.5, 'R', 272, H, R=1.5); pen.go(B.p('VELLA')); pen.go(m); B.put('m', pen)
+    B.hold(H, 76, 'L', 4.0); pen = B.tear(H, 76, 10.5, 'R', 272, H, R=1.5); pen.go(B.p('VELLA')); pen.go(m); B.put('m', pen)
     pen = B.pen(m, 272); pen.straight(3.0); pen.R = 1.5; hdg_icpt(B, pen, 60, 'L', H, 105, 15); pen.go(B.p('BINGO')); B.put('x', pen); h_bingo(B)
     labs(B, {'HGE': 'IAF', 'VELLA': 'FAF', 'MAPt': ('D1.3', m), 'BINGO': ('3300', B.p('BINGO'))}); done(B)
 
@@ -825,25 +838,25 @@ def rjoi(D):
     M = 'MYE'
 
     def ma02(B, t):
-        pen = B.pen(t, 15); pen.straight(2.5); pen.R = 1.5; pen.direct(B.p(M), 'R'); B.put('x', pen); B.hold(M, 144, 'R', 4.0)
+        pen = B.pen(t, 15); pen.straight(2.5); pen.R = 1.5; pen.direct(B.p(M), 'R'); B.put('x', pen); B.hold(M, 324, 'R', 4.0)   # MYE の南東、インバウンド 324 右旋回
 
     t2, t20 = Proc(D, A, 'APP', '', var=V).thr('02'), Proc(D, A, 'APP', '', var=V).thr('20')
     B = Proc(D, A, 'APP', 'ILS or LOC RWY02', var=V)
-    B.racetrack('m', 'MUTHA', 194, 'L', nm=4.0, inb_mag=14)
+    B.racetrack('m', 'MUTHA', 194, 'R', nm=4.0, inb_mag=14)   # 東側で折り返す
     B.line('m', 'MUTHA', 'MOOOE', 'BUCKI', 'TAMER', t2)
     B.line('t', 'IWT', B.rd('IWT', 169, 10.0), 'MUTHA'); B.line('t', M, 'MUTHA')
     ma02(B, t2)
     labs(B, {'MUTHA': 'IF/IAF 3300', 'MOOOE': '', 'BUCKI': '', 'TAMER': '', 'MYE': '6000', 'IWT': ''}); done(B)
 
     B = Proc(D, A, 'APP', 'RNAV (GPS) RWY02', var=V)
-    B.line('m', 'PPOPS', 'TAZZZ', 'STYNE', 'ORLFD', t2); ma02(B, t2)
+    B.hold('PPOPS', 15, 'R', 4.0); B.line('m', 'PPOPS', 'TAZZZ', 'STYNE', 'ORLFD', t2); ma02(B, t2)
     labs(B, {'PPOPS': 'IF/IAF 3200', 'TAZZZ': 'FAF', 'STYNE': '', 'ORLFD': '', 'MYE': '6000'}); done(B)
 
     B = Proc(D, A, 'APP', 'RNAV (RNP) Z RWY20', var=V)
     B.hold('LOBRY', 270, 'L', 4.0); B.hold('IPMER', 9, 'L', 4.0)
     B.line('m', 'LOBRY', 'GURTA'); B.line('m', 'IPMER', 'GURTA')
     B.line('m', 'GURTA', 'WK001')
-    B.line('m', 'WK001', 'WK002', 'SAGPA', 'WK003', 'WK004', t20); B.line('x', t20, 'PPOPS')
+    B.line('m', 'WK001', 'WK002', 'SAGPA', 'WK003', 'WK004', t20); B.line('x', t20, 'PPOPS'); B.hold('PPOPS', 15, 'R', 4.0)
     labs(B, {'LOBRY': 'IAF 4300', 'IPMER': 'IAF 4100', 'GURTA': 'IF 3300', 'WK001': '', 'WK002': '', 'SAGPA': 'FAF 1900', 'WK003': '', 'WK004': '', 'PPOPS': '3700'}); done(B)
 
     B = Proc(D, A, 'SID', 'MATSUYAMA SOUTHEAST', var=V)
@@ -881,7 +894,7 @@ def rjof(D):
     F = 'FMT'
     fill_rw(D, A)
     B = Proc(D, A, 'APP', 'TACAN', var=V)
-    B.hold('NANYO', 276, 'R', 4.0); m = B.rd(F, 112, 1.0)
+    B.hold('NANYO', 276, 'R', 5.0); m = B.rd(F, 112, 1.0)   # D10.0→D15.0 FMT
     ri = (brg(B.p(F), B.p('ISGIB')) - V) % 360
     B.arc('m', F, 10.0, 96, ri, 'R'); B.line('m', 'ISGIB', 'VETOS', m)
     pen = B.pen(m, 292); pen.straight(0.5); pen.R = 1.2; pen.direct(B.rd(F, 96, 3.0), 'L'); pen.go(B.p('NANYO')); B.put('x', pen)
@@ -902,23 +915,27 @@ def rjdc(D):
     A = 'RJDC'
     U = 'UBE'
 
-    def h(B): B.hold(U, 253, 'R', 3.5)
+    def h(B): B.hold(U, 250, 'R', 3.5)   # UBE の北東、インバウンド 250 右旋回
+
+    def ma(B, m, crs):   # 直進して UBE 3.0DME、右旋回で UBE へ
+        pen = B.pen(m, crs); go_dme(B, pen, U, 3.0); pen.R = 1.3; pen.direct(B.p(U), 'R'); B.put('x', pen); h(B)
 
     t = Proc(D, A, 'APP', '', var=V).thr('07')
     B = Proc(D, A, 'APP', 'ILS Z or LOC RWY07', var=V)
-    h(B); pen = B.tear(U, 235, 10.5, 'R', 70, t, R=1.5); pen.go(B.p('ASPEL')); pen.go(t); B.put('m', pen)
-    pen = B.pen(t, 70); pen.straight(2.0); pen.R = 1.3; pen.direct(B.p(U), 'R'); B.put('x', pen)
-    labs(B, {'UBE': 'IAF', 'ASPEL': 'FAF 1962'}); done(B)
+    h(B); pen = B.tear(U, 265, 10.5, 'L', 69, t, R=1.5); pen.go(B.p('ASPEL')); pen.go(t); B.put('m', pen)
+    ma(B, t, 69)
+    labs(B, {'UBE': 'IAF 5000', 'ASPEL': 'FAF 1962'}); done(B)
     B = Proc(D, A, 'APP', 'VOR RWY07', var=V)
-    m = B.rd(U, 253, 1.1)
-    h(B); pen = B.tear(U, 235, 10.5, 'R', 73, U, R=1.5); pen.go(B.p('GILUS')); pen.go(m); B.put('m', pen)
-    pen = B.pen(m, 73); pen.straight(2.0); pen.R = 1.3; pen.direct(B.p(U), 'R'); B.put('x', pen)
-    labs(B, {'UBE': 'IAF', 'GILUS': 'FAF 1665', 'MAPt': ('D1.1', m)}); done(B)
+    m = B.rd(U, 243, 1.1)
+    h(B); pen = B.tear(U, 260, 10.5, 'L', 63, U, R=1.5); pen.go(B.p('GILUS')); pen.go(m); B.put('m', pen)
+    pen = B.pen(m, 63); pen.go(B.p(U)); pen.h = B.t(73); go_dme(B, pen, U, 3.0); pen.R = 1.3; pen.direct(B.p(U), 'R'); B.put('x', pen)
+    labs(B, {'UBE': 'IAF 5000', 'GILUS': 'FAF 1665', 'MAPt': ('D1.1', m)}); done(B)
 
     B = Proc(D, A, 'SID', 'UBE REVERSAL  HIMEH', var=V)
-    pen = B.dep('07', 0.8, R=1.2); hdg_icpt(B, pen, 178, 'R', U, 133, 10); pen.go(B.p('HIMEH')); B.put('m', pen)
-    pen = B.dep('25', 0.8, R=1.2); hdg_icpt(B, pen, 88, 'L', U, 133, 10); pen.go(B.rd(U, 133, 8.0)); B.put('m', pen)
-    pen = B.pen(B.rd(U, 133, 8.0), 133); pen.R = 1.5; pen.direct(B.p(U), 'R'); B.put('t', pen)
+    pen = B.dep('07', 0.6, R=1.0); hdg_icpt(B, pen, 178, 'R', U, 133, 10); pen.go(B.p('HIMEH')); B.put('m', pen)
+    pen = B.dep('25', 0.6, R=1.0); hdg_icpt(B, pen, 88, 'L', U, 133, 10); pen.go(B.p('HIMEH')); B.put('m', pen)
+    r4 = B.rd(U, 133, 17.0)    # UBE REVERSAL：R133 で 4000FT（チャートでは HIMEH の手前）から右旋回で UBE へ
+    pen = B.pen(r4, 133); pen.R = 1.8; pen.direct(B.p(U), 'R'); B.put('m', pen)
     x = intercept_course(B.p('HIMEH'), B.t(133), B.p('MYE'), B.t(257)); B.line('t', 'HIMEH', x, 'MYE')
     x = intercept_course(B.p('HIMEH'), B.t(133), B.p('TFE'), B.t(38)); B.line('t', 'HIMEH', x, 'MARCO') if x else None
     B.line('t', 'HIMEH', 'TFE')
@@ -955,13 +972,15 @@ def rjot(D):
     labs(B, {'KTE': 'IAF 5000', 'KUKAI': 'FAF 2228'}); done(B)
 
     B = Proc(D, A, 'SID', 'KAGAWA NORTH  KAGAWA REVERSAL', var=V)
-    pen = B.dep('26', 1.5, R=1.3); hdg_icpt(B, pen, 40, 'R', K, 352, 8); pen.go(B.p('OYE')); B.put('m', pen)
-    pen = B.dep('08', 1.5, R=1.3); hdg_icpt(B, pen, 320, 'L', K, 352, 8); pen.go(B.p('OYE')); B.put('m', pen)
-    pen = B.dep('26', 1.5, R=1.3); hdg_icpt(B, pen, 60, 'R', K, 7, 8); go_dme(B, pen, K, 13.0); pen.R = 1.8; pen.direct(B.p(K), 'L'); B.put('t', pen)
+    pen = B.dep('26', 1.5, R=1.3); hdg_icpt(B, pen, 37, 'R', K, 352, 8); pen.go(B.p('OYE')); B.put('m', pen)
+    pen = B.dep('08', 1.0, R=1.3); hdg_icpt(B, pen, 307, 'L', K, 352, 8); pen.go(B.p('OYE')); B.put('m', pen)
+    # KAGAWA REVERSAL：R007 を 13.0DME まで、左旋回で KTE へ
+    for rid, hd, tn, nm in (('26', 52, 'R', 1.5), ('08', 322, 'L', 1.0)):
+        pen = B.dep(rid, nm, R=1.3); hdg_icpt(B, pen, hd, tn, K, 7, 8); go_dme(B, pen, K, 13.0); pen.R = 1.8; pen.direct(B.p(K), 'L'); B.put('t', pen)
     labs(B, {'OYE': '', 'D13.0': ('', B.rd(K, 7, 13.0))}); done(B)
 
     B = Proc(D, A, 'STAR', 'KAGAWA', var=V)
-    B.line('m', 'WIMPY', K); h(B); labs(B, {'WIMPY': '', 'KTE': '≥5000'}); done(B)
+    B.line('m', 'WIMPY', K); labs(B, {'WIMPY': '', 'KTE': '≥5000'}); done(B)
 
 
 # ------------------------------------------------------------------ RJOS 徳島
@@ -975,11 +994,11 @@ def rjos(D):
 
     def ma_tsc(B, m, crs=291):     # 左旋回 R160 → D8 → 右旋回 R190 で TSC
         pen = B.pen(m, crs); pen.straight(1.0); pen.R = 1.2
-        if not hdg_icpt(B, pen, 150, 'L', T, 160, 6): hdg_icpt(B, pen, 200, 'L', T, 160, 8)
+        if not hdg_icpt(B, pen, 185, 'L', T, 160, 6): hdg_icpt(B, pen, 200, 'L', T, 160, 8)
         go_dme(B, pen, T, 8.0); pen.R = 1.2; inb_icpt(B, pen, 300, 'R', T, 190, 6); pen.go(B.p(T)); B.put('x', pen); h_tsc(B)
 
     def ma_enses(B, m, crs):        # 左旋回 R160 → D20 → 反時計回りの ARC で ENSES
-        pen = B.pen(m, crs); pen.straight(1.0); pen.R = 1.2; hdg_icpt(B, pen, 150, 'L', T, 160, 8)
+        pen = B.pen(m, crs); pen.straight(1.0); pen.R = 1.2; hdg_icpt(B, pen, 185, 'L', T, 160, 8)
         go_dme(B, pen, T, 20.0); B.put('x', pen); B.arc('x', T, 20.0, 160, 140, 'L'); h_enses(B)
 
     def enses(B, rto):              # ENSES から R140 を TSC へ、D13 ARC を反時計回りに
@@ -1000,9 +1019,9 @@ def rjos(D):
     m = B.rd(T, 115, 1.0); q = enses(B, 124); B.line('m', q, 'INVUX', 'OTKEV', m); ma_enses(B, m, 295)
     labs(B, {'ENSES': 'IAF 3000', 'INVUX': 'IF', 'OTKEV': 'FAF', 'MAPt': ('D1.0', m)}); done(B)
     B = Proc(D, A, 'APP', 'VOR RWY29', var=V)
-    m = B.rd(T, 104, 1.6)
+    m = B.rd(T, 104, 1.0)   # MAPt D1.0 TSC
     h_tsc(B); pen = B.tear(T, 120, 10.5, 'L', 284, T, R=1.5); pen.go(B.p('ADKIP')); pen.go(m); B.put('m', pen); ma_tsc(B, m, 284)
-    labs(B, {'TSC': 'IAF 3500', 'ADKIP': 'FAF', 'MAPt': ('D1.6', m)}); done(B)
+    labs(B, {'TSC': 'IAF 3500', 'ADKIP': 'FAF', 'MAPt': ('D1.0', m)}); done(B)
 
     def two(B, h11, h29, radial):
         pens = []
@@ -1022,7 +1041,7 @@ def rjos(D):
     labs(B, {'TOSAR': ''}); done(B)
 
     B = Proc(D, A, 'STAR', '', var=V)
-    B.line('m', 'TOSAR', T); h_tsc(B); labs(B, {'TOSAR': '', 'TSC': '5000'}); done(B)
+    B.line('m', 'TOSAR', T); labs(B, {'TOSAR': '', 'TSC': '5000'}); done(B)
 
 
 # ------------------------------------------------------------------ RJOM 松山
@@ -1033,14 +1052,14 @@ def rjom(D):
 
     def ma(B, m, crs):    # 右旋回 MYE R255 → 右旋回 MYE 直行
         pen = B.pen(m, crs); pen.straight(1.0); pen.R = 1.2; hdg_icpt(B, pen, 230, 'R', M, 255, 8)
-        go_dme(B, pen, M, 6.0); pen.R = 1.5; pen.direct(B.p(M), 'R'); B.put('x', pen)
+        go_dme(B, pen, M, 6.0); pen.R = 1.5; pen.direct(B.p(M), 'R'); B.put('x', pen); B.hold(M, 5, 'L', 3.5)   # MYE：インバウンド 005 左旋回
 
     t = Proc(D, A, 'APP', '', var=V).thr('14')
     B = Proc(D, A, 'APP', 'ILS Y or LOC Y RWY14', var=V)
     pen = B.tear(M, 336, 10.5, 'L', 138, t, R=1.5); pen.go(B.p('MIKAS')); pen.go(t); B.put('m', pen); ma(B, t, 138)
     labs(B, {'MYE': 'IAF 5000', 'MIKAS': 'FAF'}); done(B)
     B = Proc(D, A, 'APP', 'ILS Z or LOC Z RWY14', var=V)
-    B.hold('ROBIN', 139, 'R', 4.0); B.line('m', 'ROBIN', 'MIKAS', t); ma(B, t, 138)
+    B.hold('ROBIN', 139, 'L', 5.9); B.line('m', 'ROBIN', 'MIKAS', t); ma(B, t, 138)   # D10.1→D16.0 MYE
     labs(B, {'ROBIN': 'IF 2600', 'MIKAS': 'FAF', 'MYE': '5000'}); done(B)
     B = Proc(D, A, 'APP', 'VOR RWY14', var=V)
     m = B.rd(M, 320, 1.0)
@@ -1048,12 +1067,12 @@ def rjom(D):
     labs(B, {'MYE': 'IAF 5000', 'KOFJI': 'FAF', 'MAPt': ('D1.0', m)}); done(B)
 
     B = Proc(D, A, 'SID', 'MATSUYAMA', var=V)
-    pen = B.dep('32', 0.8, R=1.2); pen.turn_to_hdg(B.t(270), 'L'); pen.straight(4.0); pen.R = 1.5; pen.direct(B.p(M), 'L'); B.put('m', pen)
-    pen = B.dep('14', 1.5, R=1.2); pen.turn_to_hdg(B.t(270), 'R'); pen.straight(4.0); pen.R = 1.5; pen.direct(B.p(M), 'R'); B.put('m', pen)
+    pen = B.dep('32', 0.4, R=0.8); pen.turn_to_hdg(B.t(270), 'L'); pen.straight(3.0); pen.R = 0.8; pen.direct(B.p(M), 'L'); B.put('m', pen)
+    pen = B.dep('14', 0.8, R=0.8); pen.turn_to_hdg(B.t(270), 'R'); pen.straight(3.0); pen.R = 0.8; pen.direct(B.p(M), 'R'); B.put('m', pen)
     labs(B, {'MYE': '≥6500'}); done(B)
 
     B = Proc(D, A, 'STAR', 'MASKU', var=V)
-    B.line('m', 'MASKU', 'ROBIN'); B.hold('ROBIN', 139, 'R', 4.0); labs(B, {'MASKU': '≥5000', 'ROBIN': ''}); done(B)
+    B.line('m', 'MASKU', 'ROBIN'); labs(B, {'MASKU': '≥5000', 'ROBIN': ''}); done(B)
 
 
 # ------------------------------------------------------------------ RJOK 高知
@@ -1062,27 +1081,29 @@ def rjok(D):
     A = 'RJOK'
     N = 'NAE'
 
-    def h(B): B.hold('SUSAK', 39, 'R', 4.0)
+    def h(B): B.hold('SUSAK', 39, 'R', 6.1)   # D14.9→D21.0 NAE
+    def h_nae(B): B.hold(N, 139, 'L', 3.5)    # NAE：インバウンド 139 左旋回
 
     def ma_r219(B, m, crs, hdg):
         pen = B.pen(m, crs); pen.straight(1.0); pen.R = 1.2; hdg_icpt(B, pen, hdg, 'L', N, 219, 15); pen.go(B.p('SUSAK')); B.put('x', pen); h(B)
 
     t = Proc(D, A, 'APP', '', var=V).thr('32')
     B = Proc(D, A, 'APP', 'ILS Y or LOC Y RWY32', var=V)
-    h(B); B.line('t', 'SUSAK', N)
+    h(B); h_nae(B)
     pen = B.tear(N, 154, 10.5, 'L', 318, t, R=1.5); pen.go(B.p('NALKO')); pen.go(t); B.put('m', pen); ma_r219(B, t, 318, 174)
     labs(B, {'NAE': 'IAF', 'NALKO': 'FAF', 'SUSAK': '3000'}); done(B)
     B = Proc(D, A, 'APP', 'ILS Z or LOC Z RWY32', var=V)
-    B.line('m', 'ANPAN', 'NALKO', t)
+    B.hold('ANPAN', 349, 'L', 3.5); B.line('m', 'ANPAN', 'NALKO', t)
     pen = B.pen(t, 318); pen.straight(1.5); pen.R = 1.3; pen.direct(B.p('SUSAK'), 'L'); B.put('x', pen); h(B)
     labs(B, {'ANPAN': 'IF', 'NALKO': 'FAF', 'SUSAK': '3000'}); done(B)
     B = Proc(D, A, 'APP', 'VOR RWY32', var=V)
-    h(B); B.line('t', 'SUSAK', N)
-    pen = B.tear(N, 152, 10.5, 'L', 315, N, R=1.5); pen.go(B.p('ELALI')); pen.go(B.p(N)); B.put('m', pen); ma_r219(B, B.p(N), 315, 200)
-    labs(B, {'NAE': 'IAF 5000', 'ELALI': 'FAF 1618', 'SUSAK': '3000'}); done(B)
+    m = B.rd(N, 135, 1.3)    # MAPt D1.3 NAE
+    h(B); h_nae(B)
+    pen = B.tear(N, 152, 10.5, 'L', 315, N, R=1.5); pen.go(B.p('ELALI')); pen.go(m); B.put('m', pen); ma_r219(B, m, 315, 200)
+    labs(B, {'NAE': 'IAF 5000', 'ELALI': 'FAF 1618', 'MAPt': ('D1.3', m), 'SUSAK': '3000'}); done(B)
 
     B = Proc(D, A, 'SID', 'KOCHI REVERSAL', var=V)
-    pen = B.dep('14', 0.8, R=1.2); hdg_icpt(B, pen, 190, 'R', N, 156, 10); go_dme(B, pen, N, 11.0); pen.R = 1.8; pen.direct(B.p(N), 'L'); B.put('m', pen)
+    pen = B.dep('14', 0.3, R=1.0); hdg_icpt(B, pen, 175, 'R', N, 156, 10); go_dme(B, pen, N, 11.0); pen.R = 1.8; pen.direct(B.p(N), 'L'); B.put('m', pen)
     pen = B.dep('32', 1.0, R=1.2); hdg_icpt(B, pen, 201, 'R', N, 156, 10); go_dme(B, pen, N, 11.0); pen.R = 1.8; pen.direct(B.p(N), 'L'); B.put('m', pen)
     labs(B, {'NAE': '≥6000', 'D11.0': ('', B.rd(N, 156, 11.0))}); done(B)
 
