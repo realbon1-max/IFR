@@ -23,18 +23,28 @@ def center(s):
     m=re.search(r'(\w+) ARP',s)
     raise KeyError(s)
 def arcs(t):
-    """{(a,b): (center,R,major)} from sentences"""
+    """{(a,b): (center,R,major)} from sentences like 'The line connecting point (2) and (3), (7) and (1) are minor arc with a radius of 10NM from X'"""
     A={}
-    for sen in re.split(r'(?<=\.)\s+(?=The|and|the)|, and |, the ',t):
-        if 'arc' not in sen: continue
-        nums=[int(x) for x in re.findall(r'\((\d+)\)',sen.split('arc')[0])]
-        m=re.search(r'radius of\s*([\d.]+)\s*(?:NM|DME|nm)',sen) or re.search(r'([\d.]+)\s*NM radius',sen)
-        if not m or len(nums)<2: continue
-        R0=float(m.group(1));rest=sen[m.end():]
-        try: c=center(rest)
+    for m in re.finditer(r'connecting\s+((?:(?:point\s*)?\(\d+\)\s*(?:,|and|to)?\s*)+)(?:is|are)?\s*(?:the\s+)?(minor|major)?\s*arc',t):
+        seg=m.group(1);major=m.group(2)=='major'
+        rest=t[m.end():m.end()+160]
+        r=re.search(r'radius of\s*([\d.]+)\s*(?:NM|DME|nm)',rest) or re.search(r'([\d.]+)\s*NM radius',rest)
+        if not r: continue
+        R0=float(r.group(1))
+        try: c=center(rest[r.end():])
         except KeyError: c=None
-        major='major' in sen
-        for a,b in zip(nums,nums[1:]): A[(a,b)]=(c,R0,major)
+        # pairs: '(a) and (b)' / '(a) to (b)' ; chains '(11), (12) to (13)'
+        nums=[int(x) for x in re.findall(r'\((\d+)\)',seg)]
+        seps=re.findall(r'\(\d+\)\s*(,|and|to)?',seg)
+        i=0
+        while i+1<len(nums):
+            sep=seps[i]
+            if sep in('and','to') or (sep==',' and i+2<len(nums) and seps[i+1]=='to'):
+                A[(nums[i],nums[i+1])]=(c,R0,major)
+                i+=1 if sep==',' else 2
+            else: i+=1
+    for m in re.finditer(r'arc connecting\s+(?:point\s*)?\((\d+)\)\s*and\s*\((\d+)\)\s*is\s*(?:a\s*)?([\d.]+)\s*NM radius',t):
+        A[(int(m.group(1)),int(m.group(2)))]=(None,float(m.group(3)),False)
     return A
 def ring(g,P0,A,order=None):
     ks=order or sorted(P0)
