@@ -1,0 +1,188 @@
+ENR 2.1-24   ←                                                                                            AIP Japan
+
+2. 航空交通管制区                                        2. Control Area
+   次に掲げる も のの う ち航空交通管制圏以外の も の                    Area defined as follows excluding control zones.
+
+  A) 次表左欄に掲げる空港等の同表右欄に掲げる標点を中心                      A) Area, at or above 700ft (200m)/AGL, within a radius of
+    と する半径 36km の円内の区域の直上空域で地表又は水面                   20nm of ARP prescribed in the following table for each
+    か ら 200m 以上の も の （4545N の北側にあ る も の、             airport/aerodrome. (Excluding areas being in the north side of
+    4430NE14540E の地点及び 4320N14550E の地点を端点 と す        4545N, in the east side of the line between Hokkaido and
+    る北海道 と 国後島の間の中間地点を結ぶ線の東側にあ る も                   Kunashiri Islands connecting 4430N14540E and
+    の、 3440N12910E の地点 と 3230N12730E の地点 と を結ぶ直      4320N14550E, in the west side of the line connecting
+    線の西側にあ る も の及び 124E の線の西側にあ る も のを除              3440N12910E and 3230N12730E, and in the west side of
+    く 。）                                             124E).
+
+
+         空港等                        標点                   Airport/Aerodrome                     ARP
+       稚内空港                      4524N14148E              Wakkanai                         4524N14148E
+       利尻空港                      4515N14111E              Rishiri                          4515N14111E
+       紋別空港                      4418N14324E              Monbetsu                         4418N14324E
+       女満別空港                     4353N14410E              Memanbetsu                       4353N14410E
+       旭川空港                      4340N14227E              Asahikawa                        4340N14227E
+       中標津空港                     4335N14458E              Nakashibetsu                     4335N14458E
+       札幌飛行場                     4307N14123E              Sapporo                          4307N14123E
+       釧路空港                      4302N14412E              Kushiro                          4302N14412E
+       十勝飛行場                     4253N14310E              Tokachi                          4253N14310E
+       千歳飛行場                     4248N14140E              Chitose                          4248N14140E
+       新千歳空港                     4247N14142E              New Chitose                      4247N14142E
+       帯広空港                      4244N14313E              Obihiro                          4244N14313E
+       奥尻空港                      4204N13926E              Okushiri                         4204N13926E
+       函館空港                      4146N14049E              Hakodate                         4146N14049E
+       大湊飛行場                     4114N14108E              Ominato                          4114N14108E
+       青森空港                      4044N14041E              Aomori                           4044N14041E
+       三沢飛行場                     4042N14122E              Misawa                           4042N14122E
+       八戸飛行場                     4033N14128E              Hachinohe                        4033N14128E
+       大館能代空港                    4012N14022E              Odate-Noshiro                    4012N14022E
+       秋田空港                      3937N14013E              Akita                            3937N14013E
+       花巻空港                      3926N14108E              Hanamaki                         3926N14108E
+       庄内空港                      3849N13947E              Shonai                           3849N13947E
+       山形空港                      3825N14022E              Yamagata                         3825N14022E
+       松島飛行場                     3824N14113E              Matsushima                       3824N14113E
+       仙台空港                      3808N14055E              Sendai                           3808N14055E
+       新潟空港                      3757N13907E              Niigata                          3757N13907E
+       能登空港                      3718N13658E              Noto                             3718N13658E
+       福島空港                      3714N14026E              Fukushima                        3714N14026E
+       富山空港                      3639N13711E              Toyama                           3639N13711E
+       宇都宮飛行場                    3631N13952E              Utsunomiya                       3631N13952E
+       小松飛行場                     3624N13624E              Komatsu                          3624N13624E
+       百里飛行場                     3611N14025E              Hyakuri                          3611N14025E
+       隠岐空港                      3611N13319E              Oki                              3611N13319E
+       松本空港                      3610N13755E              Matsumoto                        3610N13755E
+       福井空港                      3609N13613E              Fukui                            3609N13613E
+       入間飛行場                     3551N13925E              Iruma                            3551N13925E
+       下総飛行場                     3548N14001E              Shimofusa                        3548N14001E
+       成田国際空港                    3546N14023E              Narita INTL                      3546N14023E
+       立川飛行場                     3543N13924E              Tachikawa                        3543N13924E
+       調布飛行場                     3540N13932E              Chofu                            3540N13932E
+       東京都東京ヘ リ                  3538N13950E              Tokyo Heliport                   3538N13950E
+       東京国際空港                    3533N13947E              Tokyo INTL                       3533N13947E
+       鳥取空港                      3532N13410E              Tottori                          3532N13410E
+       但馬飛行場                     3531N13447E              Tajima                           3531N13447E
+       美保飛行場                     3530N13314E              Miho                             3530N13314E
+       厚木飛行場                     3527N13927E              Atsugi                           3527N13927E
+       出雲空港                      3525N13253E              Izumo                            3525N13253E
+       木更津飛行場                    3524N13955E              Kisarazu                         3524N13955E
+       岐阜飛行場                     3524N13652E              Gifu                             3524N13652E
+       名古屋飛行場                    3515N13655E              Nagoya                           3515N13655E
+       館山飛行場                     3459N13950E              Tateyama                         3459N13950E
+       中部国際空港                    3452N13648E              Chubu centrair INTL              3452N13648E
+       静浜飛行場                     3449N13818E              Shizuhama                        3449N13818E
+       静岡空港                      3448N13811E              Shizuoka                         3448N13811E
+       大阪国際空港                    3447N13526E              Osaka INTL                       3447N13526E
+       大島空港                      3447N13922E              Oshima                           3447N13922E
+       岡山空港                      3445N13351E              Okayama                          3445N13351E
+
+
+Civil Aviation Bureau,Japan (EFF:3 SEP 2026)                                                                   6/8/26
+AIP Japan                                                                            →     ENR 2.1-25
+
+         空港等                        標点            Airport/Aerodrome                ARP
+       浜松飛行場                     3445N13742E       Hamamatsu                  3445N13742E
+       石見空港                      3441N13147E       Iwami                      3441N13147E
+       神戸空港                      3438N13513E       Kobe                       3438N13513E
+       八尾空港                      3436N13536E       Yao                        3436N13536E
+       明野飛行場                     3432N13640E       Akeno                      3432N13640E
+       広島空港                      3426N13255E       Hiroshima                  3426N13255E
+       関西国際空港                    3426N13514E       Kansai INTL                3426N13514E
+       新島空港                      3422N13916E       Niijima                    3422N13916E
+       対馬空港                      3417N12920E       Tsushima                   3417N12920E
+       高松空港                      3413N13401E       Takamatsu                  3413N13401E
+       神津島空港                     3411N13908E        Kozushima                 3411N13908E
+       徳島飛行場                     3408N13437E       Tokushima                  3408N13437E
+       三宅島空港                     3404N13934E       Miyakejima                 3404N13934E
+       小月飛行場                     3403N13103E       Ozuki                      3403N13103E
+       防府飛行場                     3402N13133E       Hofu                       3402N13133E
+       小松島飛行場                    3400N13438E       Komatsushima               3400N13438E
+       山口宇部空港                    3356N13117E       Yamaguchi-Ube              3356N13117E
+       芦屋飛行場                     3353N13039E       Ashiya                     3353N13039E
+       北九州空港                     3351N13102E       Kitakyushu                 3351N13102E
+       松山空港                      3350N13242E       Matsuyama                  3350N13242E
+       壱岐空港                      3345N12947E       Iki                        3345N12947E
+       築城飛行場                     3341N13102E       Tsuiki                     3341N13102E
+                             3335N13027E （標点 A）                       3335N13027E (FUKUOKA ARP)
+       福岡空港                                        Fukuoka
+                             3341N13023E （標点 B）                       3341N13023E (NATA heliport ARP)
+       南紀白浜空港                    3340N13522E      Nanki-Shirahama             3340N13522E
+       高知空港                      3333N13340E      Kochi                       3333N13340E
+       大分空港                      3329N13144E      Oita                        3329N13144E
+       目達原飛行場                    3320N13025E      Metabaru                    3320N13025E
+       佐賀空港                      3309N13018E      Saga                        3309N13018E
+       八丈島空港                     3307N13947E      Hachijojima                 3307N13947E
+       大村飛行場                     3256N12956E      Omura                       3256N12956E
+       長崎空港                      3255N12955E      Nagasaki                    3255N12955E
+       熊本空港                      3250N13051E      Kumamoto                    3250N13051E
+       福江空港                      3240N12850E      Fukue                       3240N12850E
+       天草飛行場                     3229N13010E      Amakusa                     3229N13010E
+       新田原飛行場                    3205N13127E      Nyutabaru                   3205N13127E
+       宮崎空港                      3153N13127E      Miyazaki                    3153N13127E
+       鹿児島空港                     3148N13043E      Kagoshima                   3148N13043E
+       鹿屋飛行場                     3122N13050E      Kanoya                      3122N13050E
+       種子島空港                     3036N13059E      Tanegashima                 3036N13059E
+       屋久島空港                     3023N13040E      Yakushima                   3023N13040E
+       奄美空港                      2826N12943E      Amami                       2826N12943E
+       喜界空港                      2819N12956E      Kikai                       2819N12956E
+       徳之島空港                     2750N12853E      Tokunoshima                 2750N12853E
+       沖永良部空港                    2726N12842E      Okierabu                    2726N12842E
+       与論空港                      2703N12824E      Yoron                       2703N12824E
+       久米島空港                     2622N12643E      Kumejima                    2622N12643E
+       那覇空港                      2612N12738E      Naha                        2612N12738E
+       北大東空港                     2557N13120E      Kitadaito                   2557N13120E
+       南大東空港                     2551N13116E      Minami Daito                2551N13116E
+       下地島空港                     2450N12509E      Shimojishima                2450N12509E
+       硫黄島飛行場                    2447N14119E      Iwoto                       2447N14119E
+       宮古空港                      2447N12518E      Miyako                      2447N12518E
+       多良間空港                     2439N12441E      Tarama                      2439N12441E
+       石垣空港                      2424N12415E      Ishigaki                    2424N12415E
+
+
+
+
+Civil Aviation Bureau,Japan (EFF:3 SEP 2026)                                                    6/8/26
+ENR 2.1-26   ←                                                                                                    AIP Japan
+
+ B) 次に掲げる空港等の標点を中心 と する半径 72km の円内の                        B) Area, at or above 1,000ft (300m)/AGL, within a radius of
+  区域の直上空域で地表又は水面か ら 300m 以上の も の （A に                        40nm of ARP prescribed as following airport/aerodrome
+  係る も の及び 124E の線の西側にあ る も のを除 く 。）                         (Excluding area A and in the west side of 124E).
+
+    札幌飛行場、 千歳飛行場、 新千歳空港、 函館空港、 三沢                               Sapporo, Chitose, New Chitose, Hakodate, Misawa,
+   飛行場、 松島飛行場、 仙台空港、 新潟空港、 宇都宮飛行場、                             Matsushima, Sendai, Niigata, Utsunomiya, Komatsu,
+   小松飛行場、 百里飛行場、 成田国際空港、 東京国際空港、 美                             Hyakuri, Narita INTL, Tokyo INTL, Miho, Atsugi, Chubu
+   保飛行場、 厚木飛行場、 中部国際空港、 浜松飛行場、 明野飛                             centrair INTL, Hamamatsu, Akeno, Hiroshima, Kansai INTL,
+   行場、 広島空港、 関西国際空港、 高松空港、 徳島飛行場、                              Takamatsu, Tokushima, Tsuiki, Fukuoka (FUKUOKA ARP),
+   築城飛行場、 福岡空港 （標点 A に限る）、 高知空港、 大分空                           Kochi, Oita, Nagasaki, Kumamoto, Miyazaki, Kagoshima,
+   港、 長崎空港、 熊本空港、 宮崎空港、 鹿児島空港、 鹿屋飛行                            Kanoya, Naha, Shimojishima, Iwoto and Ishigaki airport/
+   場、 那覇空港、 下地島空港、 硫黄島飛行場、 石垣空港                                aerodrome
+
+ C) 次に掲げる区域の直上空域で地表又は水面か ら 600m 以上                         C) Area, at or above 2,000ft (600m)/AGL, defined as follows
+  の も の （A 及び B に係る も のを除 く 。）                               (Excluding area A and B).
+
+   1) 4320N14550E の地点、 4300N14545E の地点、 4200N14410E          1) Area within a line connecting 4320N14550E, 4300N14545E,
+     の地点、 4033N14356E の地点、 ア ス タ ー (3914N14232E)、               4200N14410E, 4033N14356E, ASTER(3914N14232E),
+     ニ コ ン (3819N14228E）、 3725N14216E の地点、 3655N14229E          NIKON(3819N14228E), 3725N14216E, 3655N14229E,
+     の地点、 ケ イ ギス (3549N14234E)、 メ レ ッ ド                         KAGIS(3549N14234E), MERED(3414N14126E),
+     (3414N14126E)、 テ マー (3320N14006E)、 3307N13947E の地          TEMAR(3320N14006E), 3307N13947E,
+     点、 ヨ シ (3310N13857E)、 グ レ グ (3253N13810E)、                 YOSHI(3310N13857E), GULEG(3253N13810E),
+     3322N13743E の地点、 3343N13748E の地点、 3300N13550E              3322N13743E, 3343N13748E, 3300N13550E,
+     の地点、 3000N13130E の地点、 2946N13153E の地点、 デル                  3000N13130E, 2946N13153E, DELTA(2752N13031E),
+     タ (2752N13031E)、 2550N13115E の地点、 2537N13058E の            2550N13115E, 2537N13058E, 2506N13035E,
+     地点、 2506N13035E の地点、 2452N13022E の地点、                      2452N13022E, 2435N12944E, 2419N12932E,
+     2435N12944E の地点、 2419N12932E の地点、 サー コ ン                   SAKON(2407N12642E), SADEK(2300N12358E),
+     (2407N12642E)、 サーデ ッ ク (2300N12358E)、 2330N12400E          2330N12400E, SEDKU(2456N12400E),
+     の地点、 セ ド ッ ク (2456N12400E)、 エ ン ト ッ ク                      ENTOK(2619N12500E), GUPTI(2901N12809E),
+     (2619N12500E)、 ガ プ テ ィ ー (2901N12809E)、 3000N12930E        3000N12930E, 3230N12730E, 3440N12910E,
+     の地点、 3230N12730E の地点、 3440N12910E の地点、                     3730N13300E, 3800N13550E, KADBO(3914N13745E),
+     3730N13300E の地点、 3800N13550E の地点、 キ ャ ボー                   4000N13900E, 4330N13930E, 4545N14100E,
+     (3914N13745E)、 4000N13900E の地点、 4330N13930E の地             4545N14200E and 4430N14540E in consecutive order, and
+     点、 4545N14100E の地点、 4545N14200E の地点、                       the line between Hokkaido and Kunashiri Islands connecting
+     4430N14540E の地点を順次に結ぶ直線並びに 4430N14540E                     4430N14540E and 4320N14550E.
+     の地点及び 4320N14550E の地点を端点 と する北海道 と 国後
+     島の間の中間地点 を結ぶ線に よ り 囲まれる区域
+
+   2) 硫黄島 タ カ ン (2447N14119E) を中心 と する半径 99km の円             2) Area within a radius of 55nm of IJT TACAN (2447N14119E)
+     内の区域
+
+
+
+
+Civil Aviation Bureau,Japan (EFF:3 SEP 2026)                                                                             6/8/26
+
