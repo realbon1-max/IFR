@@ -1,0 +1,1529 @@
+ENR 2.1-2                                                                                                       AIP Japan
+
+
+                                                       FIR (See ATTACHMENT-1)
+
+                       Name                                Unit         Call sign         Frequency/Purpose    Remarks
+                    Lateral limits                       providing     Languages
+                    Vertical limits                       service       Area and
+                  Class of airspace                                  conditions of use
+                         1                                  2               3                    4                5
+Fukuoka FIR
+
+4545N14000E-4545N14200E-4430N14540E,
+then between Hokkaido and Kunashiri Islands to,
+                                                          Tokyo       Tokyo Control
+4320N14550E-4300N14650E-4500N15000E-                                                            See
+                                                          ACC
+5005N15900E-4542N16255E-4300N16500E-                                                     ACC Sector Boundary
+                                                                         English
+2700N16500E-2700N15500E-2100N15500E-
+2100N12130E-2330N12400E-3000N12400E-                     Fukuoka     Fukuoka Control
+                                                                                                See
+3000N12525E-3230N12650E-3230N12730E-                      ACC
+                                                                                         ACC Sector Boundary
+3440N12910E-3730N13300E-3800N13300E-                                     English
+3838N13339E-4030N13556E-4545N14000E
+                                                           Kobe       Kobe Control
+                                                           ACC                                  See
+UNL/SFC                                                                                  ACC Sector Boundary
+                                                                         English
+Class of airspace : A, B, C, D, E and G (See ENR1.4)
+
+
+
+
+Civil Aviation Bureau,Japan (EFF:1 OCT 2024)                                                                          8/8/24
+AIP Japan                                                                                                      ENR 2.1-3
+
+
+
+                                     ACC Sector Boundary (See ATTACHMENT-2 and 3)
+
+                      Name                          Unit         Call sign         Frequency/Purpose         Remarks
+                   Lateral limits                 providing     Languages
+                   Vertical limits                 service       Area and
+                 Class of airspace                            conditions of use
+                           1                         2               3                     4                     5
+T25
+      351003N1374237E, 350300N1371330E,            Tokyo       Tokyo Control*          133.35MHz         *In contingency
+      345851N1365045E, 344544N1361859E,            ACC                                 312.0MHz          situation of Tokyo
+      343914N1360525E, 343541N1354120E,                            English                               ACC, may be
+      340850N1354120E, 341610N1360938E,                                                                  used
+      341253N1362219E, 340448N1365305E,                                           128.325MHz/Secondary    “Tokyo Control F”
+      335553N1372622E, 335732N1373522E,                                            255.1MHz/Secondary    as a call sign.
+      345032N1375027E, 350000N1374055E
+
+      *At or above FL285                                                          121.5MHz/Emergency
+      *Below FL415                                                                243.0MHz/Emergency
+T30
+  1) 450015N1393833E, 441752N1390347E,             Tokyo       Tokyo Control*                            *In contingency
+                                                                                       127.5MHz
+     424258N1385037E, 421256N1395947E,             ACC                                                   situation of Tokyo
+                                                                   English             132.6MHz
+     422741N1405757E, 421928N1414025E,                                                                   ACC, may be
+                                                                                       255.2MHz
+     421257N1413828E, 415854N1413948E,                                                                   used
+     415716N1413920E, 415510N1413708E,                                                                    “Tokyo Control F”
+     413848N1412002E, 412731N1411651E,                                                                   as a call sign.
+                                                                                  134.25MHz/Secondary
+     412500N1411609E, 412500N1420720E,
+                                                                                   260.4MHz/Secondary
+     410010N1431646E, 410010N1440046E,
+     430101N1463053E, 431602N1454533E,
+     430009N1445946E
+                                                                                  121.5MHz/Emergency
+                                                                                  243.0MHz/Emergency
+      *Below FL335
+  2) 453510N1400756E, 450015N1393833E,
+     430009N1445946E, 431602N1454533E,
+     434100N1451642E, 440553N1450745E,
+     453508N1415636E
+
+      *Below FL265
+T31
+  1) 412731N1411651E , 412656N1400751E,            Tokyo       Tokyo Control*          119.3MHz          *In contingency
+     411552N1395543E, 411551N1395707E*2,           ACC                                 276.5MHz          situation of Tokyo
+                                                                   English                               ACC, may be
+     410010N1402443E*1, 410000N1411029E,
+                                                                                  123.775MHz/Secondary   used
+     410406N1411019E, 412500N1411609E,
+                                                                                   276.9MHz/Secondary     “Tokyo Control F”
+                                                                                                         as a call sign.
+      *Below FL375
+      *1-*2: 50NM radius of HWE                                                   121.5MHz/Emergency
+                                                                                  243.0MHz/Emergency
+  2) 411552N1395543E, 402224N1385817E,
+     402212N1404417E, 402846N1411138E,
+      410000N1411029E, 410010N1402443E*1,
+      411551N1395707E*2
+
+      *Below FL375
+      *At or above FL245
+      *1-*2: 50NM radius of HWE
+  3) 424258N1385037E, 411600N1383840E,
+     411552N1395543E, 412656N1400751E,
+     412731N1411651E, 413848N1412002E,
+     415510N1413708E, 415716N1413920E,
+     415854N1413948E, 421257N1413828E,
+     421928N1414025E, 422741N1405757E,
+     421256N1395947E
+
+      *Below FL335
+  4) 411600N1383840E, 402212N1383131E,
+     402224N1385817E, 411552N1395543E,
+
+      *Below FL335
+      *At or above FL245
+
+Civil Aviation Bureau,Japan (EFF:3 SEP 2026)                                                                         6/8/26
+ENR 2.1-4                                                                                                      AIP Japan
+
+                                     ACC Sector Boundary (See ATTACHMENT-2 and 3)
+
+                      Name                          Unit         Call sign         Frequency/Purpose         Remarks
+                   Lateral limits                 providing     Languages
+                   Vertical limits                 service       Area and
+                 Class of airspace                            conditions of use
+                        1                            2               3                     4                     5
+T32
+  1) 402846N1411138E, 402212N1404417E,             Tokyo       Tokyo Control*          124.5MHz          *In contingency
+     402224N1385817E ,395310N1382742E,             ACC                                 303.8MHz          situation of Tokyo
+     391725N1391738E, 390010N1395948E,                             English                               ACC, may be
+     390010N1400812E, 390010N1402446E,                                                                   used
+     391406N1405455E, 401833N1411201E,                                            123.775MHz/Secondary    “Tokyo Control F”
+                                                                                   276.9MHz/Secondary    as a call sign.
+      *Below FL375
+  2) 412500N1411609E, 410406N1411019E,
+                                                                                  121.5MHz/Emergency
+     410000N1411029E, 402846N1411138E,
+                                                                                  243.0MHz/Emergency
+     401833N1411201E, 391406N1405455E,
+     390010N1402446E, 390010N1405446E,
+     390010N1414947E, 394810N1421047E,
+     400010N1423447E, 403210N1435346E,
+     403310N1435546E, 410010N1440046E,
+     410010N1431646E, 412500N1420720E
+
+      *Below FL335
+  3) 402224N1385817E, 402212N1383131E,
+     395310N1382742E,
+
+      *Below FL335
+  4) 411600N1383840E, 402212N1383131E,
+     402224N1385817E, 402212N1404417E,
+     402846N1411138E, 410000N1411029E,
+     410010N1402443E*1, 411551N1395707E*2
+     411552N1395543E
+
+      *Below FL245
+      *1-*2: 50NM radius of HWE
+T33
+      395310N1382742E, 393013N1381124E,            Tokyo       Tokyo Control*          132.3MHz          *In contingency
+      393010N1371449E, 390810N1364149E,            ACC                                 300.2MHz          situation of Tokyo
+      382500N1370915E, 374836N1373157E,                            English                               ACC, may be
+      372521N1375144E, 371117N1380435E,                                           123.775MHz/Secondary   used
+      370350N1383800E, 372045N1390830E,                                            127.65MHz/Secondary   "Tokyo Control F"
+      374057N1394535E, 375018N1402747E,                                            303.4MHz/Secondary    as a call sign
+      390010N1405446E, 390010N1402446E,                                            276.9MHz/Secondary
+      390010N1400812E, 390010N1395948E,
+                                                                                  121.5MHz/Emergency
+      391725N1391738E
+                                                                                  243.0MHz/Emergency
+      *Below FL335
+T34
+      390010N1425600E, 390010N1414947E,            Tokyo       Tokyo Control*          118.9MHz          *In contingency
+      390010N1405446E, 375018N1402747E,            ACC                                 276.8MHz          situation of Tokyo
+      374312N1402747E, 373327N1402746E,                            English                               ACC, may be
+      363429N1401317E, 361659N1401009E,                                           127.65MHz/Secondary    used
+      360623N1401845E, 360602N1402056E,                                           303.4MHz/Secondary      “Tokyo Control F”
+      360500N1403600E, 360500N1404347E,                                                                  as a call sign.
+      360500N1412044E, 364507N1412012E,                                           121.5MHz/Emergency
+      365647N1412704E, 373319N1414732E,                                           243.0MHz/Emergency
+      375717N1414900E
+
+
+      *Below FL335
+
+
+
+
+Civil Aviation Bureau,Japan (EFF:3 SEP 2026)                                                                         6/8/26
+AIP Japan                                                                                                      ENR 2.1-5
+
+                                     ACC Sector Boundary (See ATTACHMENT-2 and 3)
+
+                      Name                          Unit         Call sign         Frequency/Purpose         Remarks
+                   Lateral limits                 providing     Languages
+                   Vertical limits                 service       Area and
+                 Class of airspace                            conditions of use
+                        1                            2               3                     4                     5
+T35
+  1) 372045N1390830E, 370350N1383800E,             Tokyo       Tokyo Control*          124.1MHz          *In contingency
+     365227N1383027E, 361910N1382120E,              ACC                                276.1MHz          situation of Tokyo
+     361606N1384744E, 364938N1392247E                              English                               ACC, may be
+                                                                                  127.65MHz/Secondary    used
+      *Below FL355                                                                 303.4MHz/Secondary     “Tokyo Control F”
+                                                                                                         as a call sign.
+                                                                                  121.5MHz/Emergency
+                                                                                  243.0MHz/Emergency
+  2) 375018N1402747E, 374057N1394535E,
+     372045N1390830E, 364938N1392247E,
+     361606N1384744E, 361256N1391407E,
+     360223N1391842E, 360000N1393706E,
+     355123N1401704E, 360623N1401845E,
+     361659N1401009E, 363429N1401317E,
+     373327N1402746E, 374312N1402747E
+
+      *Below FL335
+T36
+      372935N1434330E, 365647N1412704E,            Tokyo       Tokyo Control*          134.0MHz
+      364507N1412012E, 360500N1412044E,             ACC                                255.4MHz
+      360500N1404347E, 360500N1403600E,                            English
+      360602N1402056E, 360623N1401845E,                                           127.65MHz/Secondary
+      355123N1401704E, 354217N1403436E,                                            303.4MHz/Secondary
+      353444N1404900E, 351735N1410634E,
+      344203N1412607E, 341830N1414012E,                                           121.5MHz/Emergency
+      340359N1421827E, 340317N1425521E,                                           243.0MHz/Emergency
+      352637N1431718E, 370012N1435947E
+
+
+      *Below FL335
+T38
+  1) 361910N1382120E, 360914N1381838E,             Tokyo       Tokyo Control           120.5MHz*         *In contingency
+     354108N1374754E, 352655N1374529E,              ACC                                301.2MHz*         situation of Tokyo
+     352005N1374419E, 352026N1374701E,                            English                                ACC, may be
+     352101N1375649E, 352103N1375734E,                                            128.325MHz/Secondary   used “Tokyo
+     352542N1392731E, 354125N1401557E,                                             255.1MHz/Secondary    Control F” as a
+     354217N1403436E, 355123N1401704E,                                                                   call sign.
+     360000N1393706E, 360223N1391842E,                                            121.5MHz/Emergency
+                                                                                  243.0MHz/Emergency
+     361256N1391407E, 361606N1384744E
+
+      *Below FL335
+  2) 354108N1374754E, 353944N1374405E,
+      353330N1373857E*1, 352451N1374240E*2,
+      352655N1374529E
+
+      *1-*2: 40NM radius of KCC
+      *Below FL195
+  3) 352101N1375649E, 352026N1374701E,
+     352005N1374419E, 351433N1374323E,
+
+      *Below FL215
+
+
+
+
+Civil Aviation Bureau,Japan (EFF:3 SEP 2026)                                                                         6/8/26
+ENR 2.1-6                                                                                                      AIP Japan
+
+                                     ACC Sector Boundary (See ATTACHMENT-2 and 3)
+
+                      Name                          Unit         Call sign         Frequency/Purpose         Remarks
+                   Lateral limits                 providing     Languages
+                   Vertical limits                 service       Area and
+                 Class of airspace                            conditions of use
+                           1                         2               3                     4                     5
+T39
+  1) 354217N1403436E, 354125N1401557E,             Tokyo       Tokyo Control*          132.1MHz          *In contingency
+     352542N1392731E, 352103N1375734E,              ACC                                292.4MHz          situation of Tokyo
+     352101N1375649E, 351433N1374323E,                             English                               ACC, may be
+     351003N1374237E, 350000N1374055E,                                            128.325MHz/Secondary   used
+     345032N1375027E, 345121N1380435E,                                             255.1MHz/Secondary    "Tokyo Control F"
+     345153N1384546E, 345412N1385949E,                                                                   as a call sign
+     345614N1391225E, 345811N1392443E,                                            121.5MHz/Emergency
+     350019N1393818E, 350638N1401543E,                                            243.0MHz/Emergency
+     350927N1403247E, 353444N1404900E
+
+      *Below FL335
+  2) 352101N1375649E, 352026N1374701E,
+     352005N1374419E, 351433N1374323E
+
+      *Below FL335
+      *At or above FL215
+T40
+  1) 350638N1401543E, 350019N1393818E,             Tokyo       Tokyo Control*          123.7MHz*         *In contingency
+     342712N1392611E, 345605N1401538E               ACC                                315.9MHz*         situation of Tokyo
+                                                                   English                               ACC, may be
+      *At or above FL335                                                           127.3MHz/Secondary    used
+      *Below FL415                                                                 255.3MHz/Secondary     “Tokyo Control F”
+  2) 350019N1393818E, 345811N1392443E,                                                                   as a call sign.
+                                                                                  121.5MHz/Emergency
+     345614N1391225E, 345412N1385949E,
+                                                                                  243.0MHz/Emergency
+     345153N1384546E, 345121N1380435E,
+     345032N1375027E, 335732N1373522E,
+     340211N1380115E, 340611N1382359E,
+     342715N1391832E, 342712N1392611E
+
+      *Below FL415
+T41
+      342715N1391832E, 340611N1382359E,            Tokyo       Tokyo Control*          133.7MHz*         *In contingency
+      340211N1380115E, 335732N1373522E,             ACC                                309.4MHz*         situation of Tokyo
+      335553N1372622E, 340448N1365305E,                            English                               ACC, may be
+      334451N1363437E, 331624N1362401E,                                            127.3MHz/Secondary    used
+      330006N1361756E, 325249N1370226E,                                            255.3MHz/Secondary     “Tokyo Control F”
+      330157N1372458E, 332023N1375533E,                                                                  as a call sign.
+      340440N1392234E, 342712N1392611E                                            121.5MHz/Emergency
+                                                                                  243.0MHz/Emergency
+      *Below FL335
+T42
+      353444N1404900E, 350927N1403247E,            Tokyo       Tokyo Control*          125.9MHz          *In contingency
+      350638N1401543E, 350019N1393818E,             ACC                                318.2MHz          situation of Tokyo
+      342712N1392611E, 340440N1392234E,                            English                               ACC, may be
+      332023N1375533E, 330157N1372458E,                                            127.3MHz/Secondary    used
+      315620N1372658E, 315754N1382347E,                                            255.3MHz/Secondary     “Tokyo Control F”
+      320002N1410549E, 323705N1410548E,                                                                  as a call sign.
+      323705N1415218E, 333659N1414512E,                                           121.5MHz/Emergency
+      341830N1414012E, 344203N1412607E,                                           243.0MHz/Emergency
+      351735N1410634E
+
+      *Below FL335
+
+
+
+
+Civil Aviation Bureau,Japan (EFF:3 SEP 2026)                                                                         6/8/26
+AIP Japan                                                                                               →     ENR 2.1-7
+
+                                    ACC Sector Boundary (See ATTACHMENT-2 and 3)
+
+                     Name                          Unit         Call sign         Frequency/Purpose         Remarks
+                  Lateral limits                 providing     Languages
+                  Vertical limits                 service       Area and
+                Class of airspace                            conditions of use
+                       1                            2               3                     4                     5
+T45
+  1) 343541N1354120E, 343255N1352211E,            Tokyo       Tokyo Control*          125.7MHz          *In contingency
+     343243N1352053E, 343026N1350609E,             ACC                                276.5MHz          situation of Tokyo
+     341826N1345405E, 335703N1345656E,                            English                               ACC, may be
+     340850N1354120E                                                             128.325MHz/Secondary   used
+                                                                                  255.1MHz/Secondary    "Tokyo Control F"
+      *Below FL335                                                                                      as a call sign
+                                                                                 121.5MHz/Emergency
+  2) 351003N1374237E, 350300N1371330E,
+                                                                                 243.0MHz/Emergency
+     345851N1365045E, 344544N1361859E,
+     343914N1360525E, 343541N1354120E,
+     340850N1354120E, 341610N1360938E,
+     341253N1362219E, 340448N1365305E,
+     335553N1372622E, 335732N1373522E,
+     345032N1375027E, 350000N1374055E
+
+      *Below FL285
+T46
+      341610N1360938E, 340850N1354120E,           Tokyo       Tokyo Control*          133.5MHz          *In contingency
+      335703N1345656E, 333504N1345950E,            ACC                                227.6MHz          situation of Tokyo
+      325048N1345954E, 330016N1353636E,                           English                               ACC, may be
+      330245N1360100E, 330006N1361756E,                                           127.3MHz/Secondary    used
+      331624N1362401E, 334451N1363437E,                                           255.3MHz/Secondary    "Tokyo Control F"
+      340448N1365305E, 341253N1362219E                                                                  as a call sign
+                                                                                 121.5MHz/Emergency
+                                                                                 243.0MHz/Emergency
+      *Below FL335
+
+
+
+
+Civil Aviation Bureau,Japan (EFF:3 SEP 2026)                                                                        6/8/26
+ENR 2.1-8                                                                                                         AIP Japan
+
+                                     ACC Sector Boundary (See ATTACHMENT-2 and 3)
+
+                      Name                               Unit         Call sign         Frequency/Purpose        Remarks
+                   Lateral limits                      providing     Languages
+                   Vertical limits                      service       Area and
+                 Class of airspace                                 conditions of use
+                           1                              2               3                    4                     5
+F01
+  1) 454507N1415946E, 454507N1395947E,                 Fukuoka     Fukuoka Control*         133.3MHz         *In contingency
+     444207N1390719E, 420909N1370848E,                  ACC                                 279.2MHz         situation of
+     395310N1382742E, 402212N1383131E,                                  English             133.5MHz         Fukuoka ACC,
+     411600N1383840E, 424258N1385037E,                                                                       may be used
+     441752N1390347E, 450015N1393833E,                                                 120.75MHz/Secondary   "Fukuoka Control
+     453510N1400756E, 453508N1415636E,                                                 279.5MHz/Secondary    T" as a call sign
+     440553N1450745E, 434100N1451642E,
+     431602N1454533E, 430101N1463053E,                                                 121.5MHz/Emergency
+     430451N1463552E, 432009N1454945E,                                                 243.0MHz/Emergency
+     then between Hokkaido and Kunashiri Islands to,
+     443009N1453945E
+  2) 453510N1400756E, 450015N1393833E,
+     430009N1445946E, 431602N1454533E,
+     434100N1451642E, 440553N1450745E,
+     453508N1415636E
+
+      *At or above FL265
+  3) 450015N1393833E, 441752N1390347E,
+     424258N1385037E, 411600N1383840E,
+     402212N1383131E, 395310N1382742E,
+     402224N1385817E, 411552N1395543E,
+     412656N1400751E, 412731N1411651E,
+     412500N1411609E, 410406N1411019E,
+     410000N1411029E, 402846N1411138E,
+     401833N1411201E, 391406N1405455E,
+     394810N1421047E, 400010N1423447E,
+     403210N1435346E, 403310N1435546E,
+     410010N1440046E, 430101N1463053E,
+     431602N1454533E, 430009N1445946E
+
+      *At or above FL335
+  4) 412731N1411651E, 412656N1400751E,
+     411552N1395543E, 402224N1385817E,
+     395310N1382742E, 391725N1391738E,
+     390010N1395948E, 390010N1400812E,
+     390010N1402446E, 391406N1405455E,
+     401833N1411201E, 402846N1411138E,
+     410000N1411029E, 410406N1411019E,
+     412500N1411609E
+
+      *At or above FL375
+
+
+
+
+Civil Aviation Bureau,Japan (EFF:3 SEP 2026)                                                                             6/8/26
+AIP Japan                                                                                                    ENR 2.1-9
+
+                                     ACC Sector Boundary (See ATTACHMENT-2 and 3)
+
+                      Name                          Unit         Call sign         Frequency/Purpose       Remarks
+                   Lateral limits                 providing     Languages
+                   Vertical limits                 service       Area and
+                 Class of airspace                            conditions of use
+                           1                         2               3                    4                    5
+F02
+  1) 403210N1435346E, 400010N1423447E,            Fukuoka     Fukuoka Control*         128.2MHz        *In contingency
+     394810N1421047E, 390010N1414947E,             ACC                                 297.5MHz        situation of
+     390010N1425600E, 391722N1431449E,                             English                             Fukuoka ACC,
+     395644N1435258E                                                              126.8MHz/Secondary   may be used
+                                                                                  258.8MHz/Secondary   "Fukuoka Control
+                                                                                                       T" as a call sign
+  2) 394810N1421047E, 391406N1405455E,
+                                                                                  121.5MHz/Emergency
+     390010N1402446E, 390010N1400812E,
+                                                                                  243.0MHz/Emergency
+     385239N1401002E, 383146N1394548E,
+     374057N1394535E, 372045N1390830E,
+     364938N1392247E, 361606N1384744E,
+     361256N1391407E, 360951N1393958E,
+     360623N1401845E, 360602N1402056E,
+     360500N1403600E, 360500N1404347E,
+     360500N1412044E, 364507N1412012E,
+     365647N1412704E, 373319N1414732E,
+     375717N1414900E, 390010N1425600E,
+     390010N1414947E,
+
+      *At or above FL335
+  3) 372045N1390830E, 370350N1383800E,
+     365227N1383027E, 361910N1382120E,
+     361606N1384744E, 364938N1392247E
+
+      *At or above FL355
+F03
+  1) 391722N1431449E, 390010N1425600E,            Fukuoka     Fukuoka Control*         133.6MHz        *In contingency
+     375717N1414900E, 373319N1414732E,             ACC                                 316.2MHz        situation of
+     365647N1412704E, 372935N1434330E,                             English                             Fukuoka ACC,
+     370012N1435947E, 352637N1431718E,                                            126.8MHz/Secondary   may be used
+     340317N1425521E, 340359N1421827E,                                            258.8MHz/Secondary   "Fukuoka Control
+     341830N1414012E, 333659N1414512E,                                                                 T" as a call sign
+     331646N1422800E, 331714N1441656E,                                            121.5MHz/Emergency
+     355048N1454006E, 382716N1453949E,                                            243.0MHz/Emergency
+     383823N1450807E
+
+  2) 372935N1434330E, 365647N1412704E,
+     364507N1412012E, 360500N1412044E,
+     360500N1404347E, 360500N1403600E,
+     360602N1402056E, 360623N1401845E,
+     355123N1401704E, 354125N1401557E,
+     350638N1401543E, 345605N1401538E,
+     341830N1414012E, 340359N1421827E,
+     340317N1425521E, 352637N1431718E,
+     370012N1435947E
+
+      *At or above FL335
+
+
+
+
+Civil Aviation Bureau,Japan (EFF:3 SEP 2026)                                                                       6/8/26
+ENR 2.1-10                                                                                                    AIP Japan
+
+                                     ACC Sector Boundary (See ATTACHMENT-2 and 3)
+
+                      Name                          Unit         Call sign         Frequency/Purpose        Remarks
+                   Lateral limits                 providing     Languages
+                   Vertical limits                 service       Area and
+                 Class of airspace                            conditions of use
+                           1                         2               3                    4                     5
+F04
+  1) 420909N1370848E, 403009N1355549E,            Fukuoka     Fukuoka Control*        120.575MHz        *In contingency
+     394949N1350514E, 383810N1333850E,             ACC                                 277.1MHz         situation of
+     390810N1364149E, 393010N1371449E,                             English                              Fukuoka ACC,
+     393013N1381124E, 395310N1382742E                                             120.75MHz/Secondary   may be used
+                                                                                  279.5MHz/Secondary    “Fukuoka Control
+                                                                                                        T” as a call sign.
+  2) 395310N1382742E, 393013N1381124E,                                            121.5MHz/Emergency
+     393010N1371449E, 390810N1364149E,                                            243.0MHz/Emergency
+     382500N1370915E, 374836N1373157E,
+     372521N1375144E, 371117N1380435E,
+     370350N1383800E, 372045N1390830E,
+     374057N1394535E, 383146N1394548E,
+     385239N1401002E, 390010N1400812E,
+     390010N1395948E, 391725N1391738E
+
+      *At or above FL335
+F05
+  1) 362614N1380151E, 361152N1374925E,            Fukuoka     Fukuoka Control*        128.125MHz        *In contingency
+     353805N1372014E, 345851N1365045E,             ACC                                 320.0MHz         situation of
+     350300N1371330E, 351003N1374237E,                             English                              Fukuoka ACC,
+     350000N1374055E, 345032N1375027E                                             127.4MHz/Secondary    may be used
+     345121N1380435E, 345153N1384546E,                                            278.5MHz/Secondary    “Fukuoka Control
+     345412N1385949E, 345614N1391225E,                                                                  T” as a call sign.
+     345811N1392443E, 350019N1393818E,                                            121.5MHz/Emergency
+     350638N1401543E, 354125N1401557E,                                            243.0MHz/Emergency
+     355123N1401704E, 360623N1401845E,
+     360951N1393958E, 361256N1391407E,
+     361606N1384744E, 361910N1382120E
+
+      *At or above FL335
+  2) 351003N1374237E, 350300N1371330E,
+     345851N1365045E, 344544N1361859E,
+     343914N1360525E, 343541N1354120E,
+     340850N1354120E, 341610N1360938E,
+     341253N1362219E, 340448N1365305E,
+     335553N1372622E, 335732N1373522E,
+     340211N1380115E, 340611N1382359E,
+     342715N1391832E, 342712N1392611E,
+     345605N1401538E, 350638N1401543E,
+     350019N1393818E, 345811N1392443E,
+     345614N1391225E, 345412N1385949E,
+     345153N1384546E, 345121N1380435E,
+     345032N1375027E, 350000N1374055E
+
+      *At or above FL415
+F06
+  1) 320002N1410549E, 315754N1382347E,            Fukuoka     Fukuoka Control*        134.15MHz         *In contingency
+     303118N1381938E, 303014N1401949E,             ACC                                 227.3MHz         situation of
+     313013N1410549E                                               English                              Fukuoka ACC,
+                                                                                                        may be used
+                                                                                  127.4MHz/Secondary    "Fukuoka Control
+                                                                                  278.5MHz/Secondary    T" as a call sign
+  2) 345605N1401538E, 342712N1392611E,
+     342715N1391832E, 340611N1382359E,
+                                                                                  121.5MHz/Emergency
+     340211N1380115E, 332023N1375533E,
+                                                                                  243.0MHz/Emergency
+     330157N1372458E, 315620N1372658E,
+     315754N1382347E, 320002N1410549E,
+     323705N1410548E, 323705N1415218E,
+     333659N1414512E, 341830N1414012E
+
+
+      *At or above FL335
+
+
+
+
+Civil Aviation Bureau,Japan (EFF:3 SEP 2026)                                                                        6/8/26
+AIP Japan                                                                                                  ENR 2.1-11
+
+                                     ACC Sector Boundary (See ATTACHMENT-2 and 3)
+
+                      Name                          Unit         Call sign         Frequency/Purpose       Remarks
+                   Lateral limits                 providing     Languages
+                   Vertical limits                 service       Area and
+                 Class of airspace                            conditions of use
+                           1                         2               3                    4                    5
+F07
+  1) 390810N1364149E, 383810N1333850E,            Fukuoka     Fukuoka Control*       133.025MHz        *In contingency
+     380010N1325950E, 373010N1325950E,             ACC                                310.0MHz         situation of
+     373450N1340707E, 364235N1341407E,                             English                             Fukuoka ACC,
+     364059N1344954E, 373423N1360055E,                                            134.4MHz/Secondary   may be used
+     382500N1370915E                                                              236.4MHz/Secondary   "Fukuoka Control
+  2) 382500N1370915E, 373423N1360055E,                                                                 T" as a call sign
+                                                                                  121.5MHz/Emergency
+     364059N1344954E, 364235N1341407E,                                            243.0MHz/Emergency
+     354941N1342057E, 354455N1345607E,
+     353319N1350555E, 353528N1354716E,
+     352327N1355434E, 345749N1355317E,
+     345649N1354857E, 345111N1351835E,
+     344542N1352101E, 343243N1352053E,
+     343255N1352211E, 343541N1354120E,
+     343914N1360525E, 344544N1361859E,
+     345851N1365045E, 353805N1372014E,
+     361152N1374925E, 362614N1380151E,
+     361910N1382120E, 365227N1383027E,
+     370350N1383800E, 371117N1380435E,
+     372521N1375144E, 374836N1373157E
+
+      *At or above FL335
+  3) 353528N1354716E, 353319N1350555E,
+     352953N1350113E, 345111N1351835E,
+     345649N1354857E, 345749N1355317E,
+     352327N1355434E
+
+      *At or above FL415
+F08
+  1) 373450N1340707E, 373010N1325950E,            Fukuoka     Fukuoka Control*        124.15MHz        *In contingency
+     353332N1301913E, 350638N1294400E,             ACC                                280.1MHz         situation of
+     351943N1314753E, 352242N1321928E,                             English                             Fukuoka ACC,
+     352510N1324640E, 354218N1324312E,                                                124.95MHz        may be used
+     354303N1324348E, 364450N1331512E,                                                315.7MHz         "Fukuoka Control
+     364235N1341407E                                                                                   N" as a call sign
+                                                                                  134.4MHz/Secondary
+                                                                                  236.4MHz/Secondary
+  2) 364450N1331512E, 354303N1324348E,
+     354218N1324312E, 352510N1324640E,
+                                                                                  121.5MHz/Emergency
+     352242N1321928E, 351253N1325921E,                                            243.0MHz/Emergency
+     344907N1332524E, 345510N1335509E,
+     350450N1340100E, 351120N1343347E,
+     352953N1350113E, 353319N1350555E,
+     354455N1345607E, 354941N1342057E,
+     364235N1341407E
+
+      *At or above FL335
+  3) 352953N1350113E, 351120N1343347E,
+     350450N1340100E, 345510N1335509E,
+     344907N1332524E, 344817N1332618E,
+     343420N1334126E, 342232N1335252E,
+     341701N1335730E, 343026N1350609E,
+     343243N1352053E, 344542N1352101E,
+     345111N1351835E
+
+      *At or above FL415
+
+
+
+
+Civil Aviation Bureau,Japan (EFF:3 SEP 2026)                                                                       6/8/26
+ENR 2.1-12                                                                                                         AIP Japan
+
+                                     ACC Sector Boundary (See ATTACHMENT-2 and 3)
+
+                      Name                          Unit         Call sign          Frequency/Purpose            Remarks
+                   Lateral limits                 providing     Languages
+                   Vertical limits                 service       Area and
+                 Class of airspace                            conditions of use
+                           1                         2               3                       4                       5
+F11
+      330245N1360100E, 330016N1353636E,           Fukuoka     Fukuoka Control*          124.55MHz            *In contingency
+      325048N1345954E, 320013N1335951E,            ACC                                   236.7MHz            situation of
+      312813N1331450E, 304759N1321926E,                            English                                   Fukuoka ACC,
+      300603N1330636E, 312259N1345950E,                                            133.3MHz/Secondary        may be used
+      310943N1354410E, 303013N1360050E,                                            300.2MHz/Secondary        “Fukuoka Control
+      303118N1381938E, 315754N1382347E,                                                                      T” as a call sign.
+      315620N1372658E, 330157N1372458E,                                            121.5MHz/Emergency
+      325249N1370226E, 330006N1361756E                                             243.0MHz/Emergency
+
+                                                                   Tokyo                  (CWP1)             HF FREQ will be
+                                                                                          3455KHz            assigned for
+                                                                   English                6532KHz            aircraft flying
+                                                                                          8903KHz            below FL150 on
+                                                                                         13300KHz            V71 between
+                                                                                         17904KHz            SABAN and
+                                                                                          (CWP2)             1350000E.
+                                                                                          2998KHz
+                                                                                          4666KHz
+                                                                                          8903KHz
+                                                                                         11384KHz
+                                                                                         13300KHz
+                                                                                         17904KHz
+
+                                                                                       SELCAL AVBL
+                                                                                  Appropriate HF FREQ will
+                                                                                   be assigned by Tokyo
+
+
+F12
+      352242N1321928E, 351943N1314753E,           Fukuoka     Fukuoka Control*          133.15MHz            *In contingency
+      350638N1294400E, 350109N1293701E,            ACC                                   277.1MHz            situation of
+      335337N1304343E, 332135N1310851E,                            English                                   Fukuoka ACC,
+      323124N1304528E, 325212N1315225E,                                                  126.4MHz            may be used
+      331209N1322035E, 332227N1323910E,                                                  251.2MHz            “Fukuoka Control
+      333040N1325916E, 333507N1331841E,                                                                      N” as a call sign.
+      334950N1334433E, 340746N1335333E,                                            132.9MHz/Secondary
+      341701N1335730E, 342232N1335252E,                                            228.4MHz/Secondary
+      343420N1334126E, 344817N1332618E,
+      344907N1332524E, 351253N1325921E                                             121.5MHz/Emergency
+                                                                                   243.0MHz/Emergency
+      *At or above FL335
+
+
+
+
+Civil Aviation Bureau,Japan (EFF:3 SEP 2026)                                                                             6/8/26
+AIP Japan                                                                                                   ENR 2.1-13
+
+                                     ACC Sector Boundary (See ATTACHMENT-2 and 3)
+
+                      Name                          Unit         Call sign         Frequency/Purpose       Remarks
+                   Lateral limits                 providing     Languages
+                   Vertical limits                 service       Area and
+                 Class of airspace                            conditions of use
+                           1                         2               3                    4                    5
+F13
+  1) 332215N1280919E, 323012N1272953E,            Fukuoka     Fukuoka Control*         133.6MHz        *In contingency
+     323012N1264953E, 300013N1252453E,             ACC                                 316.2MHz        situation of
+     300013N1264159E, 310051N1273242E,                             English                             Fukuoka ACC,
+     310051N1285952E, 313056N1285952E,                                            132.6MHz/Secondary   may be used
+     320544N1285952E, 322513N1285952E,                                            276.8MHz/Secondary   “Fukuoka Control
+                                                                                                       N” as a call sign.
+      322512N1284928E*1, 324901N1283526E*2,
+                                                                                  121.5MHz/Emergency
+      330615N1285006E, 330800N1285908E                                            243.0MHz/Emergency
+
+      *1-*2: 15NM radius of 324015N1284953E
+
+
+  2) 333321N1292501E, 333153N1291148E,
+     332951N1285336E, 332226N1281405E,
+     332215N1280919E, 330800N1285908E,
+      330615N1285006E, 324901N1283526E*1,
+      322512N1284928E*2, 322513N1285952E,
+      320544N1285952E, 322509N1292232E,
+      322620N1293725E, 324012N1293452E,
+      330051N1293103E, 331736N1292756E
+
+      *1-*2: 15NM radius of 324015N1284953E
+      *At or above FL205
+  3) 350109N1293701E, 344011N1290952E,
+     332215N1280919E, 332226N1281405E,
+     332951N1285336E, 333153N1291148E,
+     333321N1292501E, 331736N1292756E,
+     330051N1293103E, 324012N1293452E,
+     322620N1293725E, 322755N1295750E,
+     323124N1304528E, 332135N1310851E,
+     335337N1304343E
+
+      *At or above FL335
+F14
+      325212N1315225E, 323124N1304528E,           Fukuoka     Fukuoka Control*         135.3MHz        *In contingency
+      322755N1295750E, 322620N1293725E,            ACC                                 260.4MHz        situation of
+      322509N1292232E, 320544N1285952E,                            English                             Fukuoka ACC,
+      313056N1285952E, 310051N1285952E,                                           132.9MHz/Secondary   may be used
+      300013N1285952E, 300020N1291523E,                                           228.4MHz/Secondary   “Fukuoka Control
+      300013N1312059E, 300013N1312952E,                                                                N” as a call sign.
+      303952N1320847E, 304759N1321926E,                                           121.5MHz/Emergency
+                                                                                  243.0MHz/Emergency
+      312813N1331450E, 320456N1324714E,
+      320958N1322933E, 323445N1314832E
+
+      *At or above FL335
+
+
+
+
+Civil Aviation Bureau,Japan (EFF:29 OCT 2026)                                                                      1/10/26
+ENR 2.1-14                                                                                                          AIP Japan
+
+                                     ACC Sector Boundary (See ATTACHMENT-2 and 3)
+
+                      Name                          Unit         Call sign          Frequency/Purpose             Remarks
+                   Lateral limits                 providing     Languages
+                   Vertical limits                 service       Area and
+                 Class of airspace                            conditions of use
+                           1                         2               3                       4                         5
+F15
+  1) 310051N1285952E, 310051N1273242E,            Fukuoka     Fukuoka Control*           127.5MHz
+     300013N1264159E, 300013N1252453E,             ACC                                   230.6MHz
+     300013N1235954E, 262509N1235954E,                             English
+     274351N1254534E, 272617N1261447E,                                             132.6MHz/Secondary        *In contingency
+     290124N1280919E, 300020N1291523E,                                             276.8MHz/Secondary        situation of
+     300013N1285952E                                                                                         Fukuoka ACC,
+                                                                                   121.5MHz/Emergency        may be used
+                                                                                   243.0MHz/Emergency
+                                                                                                             “Fukuoka Control
+                                                                                                             N” as a call sign.
+                                                                   Tokyo                  (CWP1)
+                                                                                          3455KHz
+                                                                   English                6532KHz
+                                                                                          8903KHz
+                                                                                         13300KHz            HF FREQ will be
+                                                                                         17904KHz            assigned for
+                                                                                          (CWP2)             aircraft flying at or
+                                                                                          2998KHz            below FL280 on
+                                                                                          4666KHz            B576 or a direct
+                                                                                          8903KHz            route between
+                                                                                         11384KHz            APITO-MIKES.
+                                                                                         13300KHz
+                                                                                         17904KHz
+
+                                                                                       SELCAL AVBL
+                                                                                  Appropriate HF FREQ will
+                                                                                   be assigned by Tokyo
+
+
+F16
+  1) 304759N1321926E, 303952N1320847E,            Fukuoka     Fukuoka Control*           132.3MHz
+     300013N1312952E, 300013N1312059E,             ACC                                   255.2MHz
+     283542N1310145E, 275214N1303052E,                             English
+     262731N1294325E, 262414N1313835E,                                             132.1MHz/Secondary
+     263758N1315118E, 264523N1315704E,                                             276.1MHz/Secondary
+     272321N1320429E, 280753N1324535E,
+     284953N1332549E, 293140N1321738E,                                             121.5MHz/Emergency        *In contingency
+     300603N1330636E                                                               243.0MHz/Emergency
+                                                                                                             situation of
+                                                                                                             Fukuoka ACC,
+  2) 300020N1291523E, 290124N1280919E,                                                                       may be used
+     272617N1261447E, 262917N1274722E,                                                                       “Fukuoka Control
+     262731N1294325E, 275214N1303052E,                                                                       N” as a call sign.
+     283542N1310145E, 300013N1312059E
+
+      *At or above FL375
+                                                                   Tokyo                  (CWP1)             HF FREQ will be
+                                                                                          3455KHz            assigned for
+                                                                   English                6532KHz            aircraft flying
+                                                                                          8903KHz            below FL150 on
+                                                                                         13300KHz            V71 between
+                                                                                         17904KHz            SABAN and
+                                                                                          (CWP2)             1350000E.
+                                                                                          2998KHz
+                                                                                          4666KHz
+                                                                                          8903KHz
+                                                                                         11384KHz
+                                                                                         13300KHz
+                                                                                         17904KHz
+
+                                                                                       SELCAL AVBL
+                                                                                  Appropriate HF FREQ will
+                                                                                   be assigned by Tokyo
+
+
+
+
+Civil Aviation Bureau,Japan (EFF:29 OCT 2026)                                                                              1/10/26
+AIP Japan                                                                                                         ENR 2.1-15
+
+                                     ACC Sector Boundary (See ATTACHMENT-2 and 3)
+
+                      Name                          Unit         Call sign          Frequency/Purpose            Remarks
+                   Lateral limits                 providing     Languages
+                   Vertical limits                 service       Area and
+                 Class of airspace                            conditions of use
+                           1                         2               3                       4                       5
+F17
+      274351N1254534E, 262509N1235954E,           Fukuoka     Fukuoka Control*           123.9MHz            *In contingency
+      233015N1235954E, 210016N1212955E,            ACC                                   276.5MHz            situation of
+      210016N1265110E, 211528N1270338E,                            English                                   Fukuoka ACC,
+      231447N1284245E, 243505N1294418E,                                            132.1MHz/Secondary        may be used
+      245136N1302203E, 250536N1303445E,                                            276.1MHz/Secondary        “Fukuoka Control
+      255228N1310925E, 262414N1313835E,                                                                      N” as a call sign.
+      262731N1294325E, 262917N1274722E,                                                  124.5MHz
+      272617N1261447E                                                                    279.5MHz
+
+                                                                                   132.1MHz/Secondary
+                                                                                   276.1MHz/Secondary
+
+                                                                                   121.5MHz/Emergency
+                                                                                   243.0MHz/Emergency
+                                                                   Tokyo                  (CWP1)             HF FREQ will be
+                                                                                          3455KHz            assigned for
+                                                                  English                 6532KHz            aircraft flying
+                                                                                          8903KHz            below FL270
+                                                                                         13300KHz            around
+                                                                                         17904KHz            MEVIN,BISIG or
+                                                                                          (CWP2)             LEBIX.
+                                                                                          2998KHz
+                                                                                          4666KHz
+                                                                                          8903KHz
+                                                                                         11384KHz
+                                                                                         13300KHz
+                                                                                         17904KHz
+
+                                                                                      SELCAL AVBL,
+                                                                                  Appropriate HF FREQ will
+                                                                                   be assigned by Tokyo
+F19
+      341610N1360938E, 340850N1354120E,           Fukuoka     Fukuoka Control*          119.35MHz            *In contingency
+      334955N1345753E, 333030N1343000E,            ACC                                   255.7MHz            situation of
+      325048N1345954E, 330016N1353636E,                            English                                   Fukuoka ACC,
+      330245N1360100E, 330006N1361756E,                                           120.975MHz/Secondary       may be used
+      325249N1370226E, 330157N1372458E,                                            255.5MHz/Secondary
+                                                                                                             “Fukuoka Control
+      332023N1375533E, 340211N1380115E,
+      335732N1373522E, 335553N1372622E,                                            121.5MHz/Emergency        T” as a call sign.
+      340448N1365305E, 341253N1362219E                                             243.0MHz/Emergency
+
+      *At or above FL335
+
+F20
+      343541N1354120E, 343255N1352211E,           Fukuoka     Fukuoka Control*          134.35MHz            *In contingency
+      343243N1352053E, 343026N1350609E,            ACC                                  260.3MHz             situation of
+      341701N1335730E, 340746N1335333E,                            English                                   Fukuoka ACC,
+      334950N1334433E, 333507N1331841E,                                           120.975MHz/Secondary       may be used
+      333040N1325916E, 332227N1323910E,                                            255.5MHz/Secondary        “Fukuoka Control
+                                                                                                             N” as a call sign.
+      331209N1322035E, 325212N1315225E,
+                                                                                   121.5MHz/Emergency
+      323445N1314832E, 320958N1322933E,                                            243.0MHz/Emergency
+      320456N1324714E, 312813N1331450E,
+      320013N1335951E, 325048N1345954E,
+      333030N1343000E, 334955N1345753E,
+      340850N1354120E
+
+
+      *At or above FL335
+
+
+
+
+Civil Aviation Bureau,Japan (EFF:29 OCT 2026)                                                                            1/10/26
+ENR 2.1-16                                                                                                   AIP Japan
+
+                                     ACC Sector Boundary (See ATTACHMENT-2 and 3)
+
+                      Name                          Unit         Call sign         Frequency/Purpose       Remarks
+                   Lateral limits                 providing     Languages
+                   Vertical limits                 service       Area and
+                 Class of airspace                            conditions of use
+                           1                         2               3                    4                    5
+N43
+      382500N1370915E, 373423N1360055E,             Kobe       Kobe Control*          132.45MHz        *In contingency
+      361404N1360307E, 353857N1362508E,             ACC                                304.4MHz        situation of Kobe
+      353111N1362956E, 353238N1363919E,                            English                             ACC, may be
+      353905N1372752E, 354108N1374754E,                                           126.1MHz/Secondary   used
+      360914N1381838E, 361910N1382120E,                                           278.2MHz/Secondary   “Kobe Control F”
+      365227N1383027E, 370350N1383800E,                                                                as a call sign.
+                                                                                  121.5MHz/Emergency
+      371117N1380435E, 372521N1375144E,                                           243.0MHz/Emergency
+      374836N1373157E
+
+      *Below FL335
+N44
+  1) 354108N1374754E, 353905N1372752E,              Kobe       Kobe Control*           123.9MHz        *In contingency
+     353238N1363919E, 353111N1362956E,              ACC                                255.2MHz        situation of Kobe
+     351938N1362535E, 350018N1360413E,                             English                             ACC, may be
+     345749N1355317E, 345649N1354857E,                                            126.1MHz/Secondary   used
+     345111N1351835E, 344742N1350009E,                                            278.2MHz/Secondary   “Kobe Control F”
+     343026N1350609E, 343243N1352053E,                                                                 as a call sign.
+     343255N1352211E, 343541N1354120E,                                            121.5MHz/Emergency
+     343914N1360525E, 344544N1361859E,                                            243.0MHz/Emergency
+     345851N1365045E, 350300N1371330E,
+     351003N1374237E, 351433N1374323E,
+     352005N1374419E, 352655N1374529E,
+     352451N1374240E*1, 353330N1373857E*2,
+     353944N1374405E
+
+      *1-*2: 40NM radius of KCC
+      *Below FL335
+  2) 354108N1374754E, 353944N1374405E,
+     353330N1373857E*1, 352451N1374240E*2,
+     352655N1374529E
+
+      *1-*2: 40NM radius of KCC
+      *Below FL335
+      *At or above FL195
+N47
+  1) 353528N1354716E, 353319N1350555E,              Kobe       Kobe Control*          133.55MHz        *In contingency
+     352953N1350113E, 351120N1343347E,              ACC                                300.9MHz        situation of Kobe
+     345925N1341629E, 344219N1343209E,                             English                             ACC, may be
+     344742N1350009E, 345111N1351835E,                                            126.1MHz/Secondary   used
+     345649N1354857E, 345749N1355317E,                                            278.2MHz/Secondary   “Kobe Control F”
+     352327N1355434E                                                                                   as a call sign.
+                                                                                  121.5MHz/Emergency
+                                                                                  243.0MHz/Emergency
+      *Below FL415
+  2) 353857N1362508E, 353629N1360852E,
+     353528N1354716E, 352327N1355434E,
+     345749N1355317E, 350018N1360413E,
+     351938N1362535E, 353111N1362956E
+
+      *Below FL335
+  3) 351120N1343347E, 350450N1340100E,
+     345510N1335509E, 345925N1341629E
+
+      *Below FL415
+      *At or above FL335
+
+
+
+
+Civil Aviation Bureau,Japan (EFF:3 SEP 2026)                                                                       6/8/26
+AIP Japan                                                                                                  ENR 2.1-17
+
+                                     ACC Sector Boundary (See ATTACHMENT-2 and 3)
+
+                      Name                          Unit         Call sign         Frequency/Purpose       Remarks
+                   Lateral limits                 providing     Languages
+                   Vertical limits                 service       Area and
+                 Class of airspace                            conditions of use
+                           1                         2               3                    4                    5
+N48
+  1) 373423N1360055E, 364059N1344954E,              Kobe       Kobe Control*           133.8MHz        *In contingency
+     364235N1341407E, 364450N1331512E,              ACC                                287.6MHz        situation of Kobe
+     354303N1324348E, 354218N1324312E,                             English                             ACC, may be
+     352510N1324640E, 351644N1324822E,                                                 125.6MHz        used
+     351521N1324922E, 344557N1331030E,                                                 317.1MHz        “Kobe Control F”
+     344809N1332044E, 344907N1332524E,                                                                 as a call sign.
+     345510N1335509E, 345925N1341629E,                                            126.1MHz/Secondary
+     351120N1343347E, 352953N1350113E,                                            278.2MHz/Secondary
+     353319N1350555E, 353528N1354716E,
+     353629N1360852E, 353857N1362508E,                                            121.5MHz/Emergency
+     361404N1360307E                                                              243.0MHz/Emergency
+
+      *Below FL335
+  2) 344809N1332044E, 344557N1331030E,
+     343907N1331521E
+
+      *At or below FL235
+N49
+  1) 345925N1341629E, 345510N1335509E,              Kobe       Kobe Control*           132.7MHz        *In contingency
+     344907N1332524E, 344817N1332618E,              ACC                                301.7MHz        situation of Kobe
+     343420N1334126E, 342232N1335252E,                             English                             ACC, may be
+     341701N1335730E, 343026N1350609E,                                            126.1MHz/Secondary   used
+     344742N1350009E, 344219N1343209E                                             278.2MHz/Secondary   “Kobe Control F”
+                                                                                                       as a call sign.
+      *Below FL415                                                                121.5MHz/Emergency
+                                                                                  243.0MHz/Emergency
+  2) 345111N1351835E, 344742N1350009E,
+     343026N1350609E, 343243N1352053E,
+     344542N1352101E
+
+      *Below FL415
+      *At or above FL335
+  3) 344907N1332524E, 344809N1332044E,
+     343907N1331521E, 341956N1332856E,
+     341200N1333034E, 341440N1335148E,
+     341701N1335730E, 342232N1335252E,
+     343420N1334126E, 344817N1332618E
+
+      *Below FL335
+  4) 344809N1332044E, 344557N1331030E,
+     343907N1331521E
+
+      *Below FL335
+      *Above FL235
+N50
+  1) 343026N1350609E, 341701N1335730E,              Kobe       Kobe Control*          127.15MHz        *In contingency
+     341440N1335148E, 340746N1335333E,              ACC                               251.0MHz         situation of Kobe
+     334950N1334433E, 333507N1331841E,                            English                              ACC, may be
+     325950N1321750E, 331351N1331644E,                                            134.6MHz/Secondary   used “Kobe
+     325428N1331839E, 325717N1332939E,                                            316.4MHz/Secondary   Control F” as a
+     324942N1333342E, 320013N1335951E,                                                                 call sign.
+     325048N1345954E, 333504N1345950E,                                            121.5MHz/Emergency
+     335703N1345656E, 341826N1345405E                                             243.0MHz/Emergency
+
+      *Below FL335
+  2) 331351N1331644E, 325950N1321750E,
+     324503N1322932E, 325330N1331455E,
+     325428N1331839E
+
+      *Below FL335
+      *At or above FL285
+
+
+
+
+Civil Aviation Bureau,Japan (EFF:3 SEP 2026)                                                                       6/8/26
+ENR 2.1-18                                                                                                    AIP Japan
+
+                                     ACC Sector Boundary (See ATTACHMENT-2 and 3)
+
+                      Name                          Unit         Call sign         Frequency/Purpose        Remarks
+                   Lateral limits                 providing     Languages
+                   Vertical limits                 service       Area and
+                 Class of airspace                            conditions of use
+                        1                            2               3                    4                     5
+N51
+      352510N1324640E, 352242N1321928E,             Kobe       Kobe Control*           132.5MHz         *In contingency
+      351943N1314753E, 350638N1294400E,             ACC                                246.1MHz         situation of Kobe
+      350109N1293701E, 335337N1304343E,                           English                               ACC, may be
+      340426N1310939E, 333834N1311723E,                                           134.25MHz/Secondary   used “Kobe
+      335114N1321359E, 341039N1332021E,                                           315.5MHz/Secondary    Control F” as a
+      341134N1332712E, 341200N1333034E,                                                                 call sign.
+      341956N1332856E, 343907N1331521E,                                           121.5MHz/Emergency
+                                                                                  243.0MHz/Emergency
+      344557N1331030E, 351521N1324922E,
+      351644N1324822E
+
+      *Below FL335
+N52
+      341440N1335148E, 341200N1333034E,             Kobe       Kobe Control*          135.65MHz         *In contingency
+      341134N1332712E, 341039N1332021E,             ACC                                227.2MHz         situation of Kobe
+      335114N1321359E, 333834N1311723E,                           English                               ACC, may be
+      332919N1303720E, 330501N1305235E,                                           134.25MHz/Secondary   used “Kobe
+      330551N1310645E, 325740N1310726E,                                           315.5MHz/Secondary    Control F” as a
+      324851N1312409E, 323118N1312731E,                                                                 call sign.
+      323325N1313856E, 324411N1315300E,                                           121.5MHz/Emergency
+                                                                                  243.0MHz/Emergency
+      324850N1320225E, 325950N1321750E,
+      333507N1331841E, 334950N1334433E,
+      340746N1335333E
+
+      *Below FL335
+N53
+  1) 350109N1293701E, 344011N1290952E,              Kobe       Kobe Control*           118.9MHz         *In contingency
+     332215N1280919E, 332226N1281405E,              ACC                                303.8MHz         situation of Kobe
+     332951N1285336E, 333153N1291148E,                            English                               ACC, may be
+     333321N1292501E, 331736N1292756E,                                            134.25MHz/Secondary   used “Kobe
+     330051N1293103E, 324012N1293452E,                                            315.5MHz/Secondary    Control F” as a
+     322620N1293725E, 322509N1292232E,                                                                  call sign.
+     320544N1285952E, 313056N1285952E,                                            121.5MHz/Emergency
+     313056N1295859E, 314954N1302739E,                                            243.0MHz/Emergency
+     322044N1311828E, 322703N1312820E,
+     323118N1312731E, 324851N1312409E,
+     325740N1310726E, 330551N1310645E,
+     330501N1305235E, 332919N1303720E,
+     333834N1311723E, 340426N1310939E,
+     335337N1304343E
+
+      *Below FL335
+
+  2) 333321N1292501E, 333153N1291148E,
+     332951N1285336E, 332226N1281405E,
+     332215N1280919E, 330800N1285908E,
+      330615N1285006E, 324901N1283526E*1,
+      322512N1284928E*2, 322513N1285952E,
+      320544N1285952E, 322509N1292232E,
+      322620N1293725E, 324012N1293452E,
+      330051N1293103E, 331736N1292756E
+
+      *Below FL205
+      *1-*2: 15NM radius of 324015N1284953E
+
+
+
+
+Civil Aviation Bureau,Japan (EFF:3 SEP 2026)                                                                        6/8/26
+AIP Japan                                                                                                    ENR 2.1-19
+
+                                     ACC Sector Boundary (See ATTACHMENT-2 and 3)
+
+                      Name                          Unit         Call sign         Frequency/Purpose        Remarks
+                   Lateral limits                 providing     Languages
+                   Vertical limits                 service       Area and
+                 Class of airspace                            conditions of use
+                           1                         2               3                    4                     5
+N54
+  1) 325950N1321750E, 324850N1320225E,              Kobe       Kobe Control*          133.85MHz         *In contingency
+     324411N1315300E, 323325N1313856E,              ACC                               315.3MHz          situation of Kobe
+     323118N1312731E, 322703N1312820E,                            English                               ACC, may be
+     322044N1311828E, 314954N1302739E,                                             134.6MHz/Secondary   used “Kobe
+     313056N1295859E, 313056N1285952E,                                             316.4MHz/Secondary   Control F” as a
+     310051N1285952E, 300013N1285952E,                                            225.65MHz/Secondary   call sign.
+     300020N1291523E, 302100N1293100E,
+                                                                                  121.5MHz/Emergency
+     302100N1310300E, 300013N1312059E,
+                                                                                  243.0MHz/Emergency
+     300013N1312952E, 303952N1320847E,
+     304759N1321926E, 312813N1331450E,
+     320013N1335951E, 324942N1333342E,
+     325717N1332939E, 325428N1331839E,
+     325330N1331455E, 324503N1322932E
+
+      *Below FL335
+
+
+  2) 331351N1331644E, 325950N1321750E,
+     324503N1322932E, 325330N1331455E,
+     325428N1331839E
+
+      *Below FL285
+
+
+  3) 302100N1310300E, 302100N1293100E,
+     300020N1291523E, 300013N1312059E
+
+      *Below FL275
+
+
+N55
+  1) 300020N1291523E, 290124N1280919E,              Kobe       Kobe Control*          132.35MHz         *In contingency
+     272617N1261447E, 262917N1274722E,              ACC                               301.2MHz          situation of Kobe
+     262731N1294325E, 275214N1303052E,                            English                               ACC, may be
+     283542N1310145E, 300013N1312059E                                              134.6MHz/Secondary   used “Kobe
+                                                                                  225.65MHz/Secondary   Control F” as a
+      *Below FL375                                                                                      call sign.
+                                                                                  121.5MHz/Emergency
+                                                                                  243.0MHz/Emergency
+  2) 302100N1310300E, 302100N1293100E,
+     300020N1291523E, 300013N1312059E
+                                                                                       119.3MHz
+                                                                                       279.2MHz
+      *Below FL335
+      *At or above FL275
+
+
+
+
+Civil Aviation Bureau,Japan (EFF:29 OCT 2026)                                                                       1/10/26
+ENR 2.1-20   ←                                                                                                AIP Japan
+
+                                     ACC Sector Boundary (See ATTACHMENT-2 and 3)
+
+                      Name                          Unit         Call sign          Frequency/Purpose        Remarks
+                   Lateral limits                 providing     Languages
+                   Vertical limits                 service       Area and
+                 Class of airspace                            conditions of use
+                        1                            2               3                       4                  5
+A01
+      500508N1585939E, 450009N1495943E,           Fukuoka          Tokyo
+      430009N1464945E, 430451N1463552E,            ACC
+      430101N1463053E, 410010N1440046E,                           English                  (NP1)
+      403310N1435546E, 403210N1435346E,                                                   2932KHz
+      395644N1435258E, 391722N1431449E,                                                   5628KHz
+      383823N1450807E, 483835N1602023E                                                   10048KHz
+                                                                                         13273KHz
+                                                                                         17946KHz
+A02
+                                                                                         21925KHz
+      483835N1602023E, 383823N1450807E,           Fukuoka          Tokyo                   (NP2)
+      382716N1453949E, 355048N1454006E,            ACC                                    2932KHz
+      355312N1455641E, 361249N1472237E,                           English                 6655KHz
+      454211N1625440E                                                                     8951KHz
+                                                                                         11330KHz
+                                                                                         17946KHz
+A03
+                                                                                         21925KHz
+      454211N1625440E, 361249N1472237E,           Fukuoka          Tokyo                   (NP3)
+      355312N1455641E, 355048N1454006E,            ACC                                    5667KHz
+      331714N1441656E, 322701N1461820E,                           English                 8915KHz
+      322750N1464904E, 244853N1545946E,                                                  17946KHz
+      270016N1545946E, 270017N1645944E,                                                  21925KHz
+      430012N1645940E                                                                     (CWP1)
+                                                                                          3455KHz
+                                                                                          6532KHz
+A04
+                                                                                          8903KHz
+      333659N1414512E, 323705N1415218E,           Fukuoka          Tokyo                 13300KHz
+      323705N1410548E, 320002N1410549E,            ACC                                   17904KHz
+      313013N1410549E, 303014N1401949E,                           English                 (CWP2)
+      303118N1381938E, 303013N1360050E,                                                   2998KHz
+      310943N1354410E, 312259N1345950E,                                                   4666KHz
+      300603N1330636E, 293140N1321738E,                                                   8903KHz
+      284953N1332549E, 263015N1365950E,                                                  11384KHz
+      240102N1370000E, 210000N1385435E,                                                  13300KHz
+                                                                                         17904KHz
+      210018N1545946E, 244853N1545946E,
+      322750N1464904E, 322701N1461820E,
+                                                                                   SELCAL AVBL on HF,
+      331714N1441656E, 331646N1422800E                                            Appropriate HF FREQ will
+                                                                                   be assigned by Tokyo
+A05
+      284953N1332549E, 280753N1324535E,           Fukuoka          Tokyo
+      272321N1320429E, 264523N1315704E,            ACC
+      263758N1315118E, 262414N1313835E,                           English
+      255228N1310925E, 250536N1303445E,
+      245136N1302203E, 243505N1294418E,
+      231447N1284245E, 211528N1270338E,
+      210016N1265110E, 210000N1385435E,
+      240102N1370000E, 263015N1365950E
+
+
+
+
+Civil Aviation Bureau,Japan (EFF:3 SEP 2026)                                                                        6/8/26
+AIP Japan                                                                                                                                                                                                         ENR 2.1-21
+
+                                                                                                                                                                                                ATTACHMENT-1
+                                  120°E                                                                140°E                                                     160°E
+                                                                                                                                                                                                                                       50°N
+
+
+
+
+                                                                                                                                                                          Ç Ç
+   50°N
+                                                                                                                                                          50°05′N
+
+
+
+
+                                                                                                                                                                     Ç Ç
+                                                                                                                                                          159°00′E                   FIR
+                                                                                                                                                                                  䣃䣐䣅䣊䣑䣔䣃䣉䣇
+
+
+
+
+                                                                                                                                                                Ç Ç  Ç Ç
+                                                                                                                                                           Ç Ç
+                                                                                                                                                                                                       Ç Ç
+
+
+
+
+                                                                                                                                                                          Ç Ç
+                                                                                                                                                                                               Ç Ç
+
+
+
+
+                                                                                                                                                         Ç Ç
+
+
+
+
+                                                                                                                                                                                Ç Ç
+                                                                                                                                                                                         Ç Ç
+
+
+
+
+                                                                                                                                                    Ç Ç
+
+
+
+
+                                                                                                                                                                                        Ç Ç
+                                                                                                                                                                             45°42′N
+
+
+
+
+                                                                                                                                               Ç Ç
+                                                                                                                 45°45′N                                                     162°55′E
+
+
+
+
+                                                                                                                                                                                          Ç Ç
+                                                                                                  45°45′N
+
+                                                                                                             Ç Ç Ç Ç 145°40′E
+                                                                                                  140°00′E      142°00′E
+                                                                                                                          44°30′N
+
+
+
+
+                                                                                                                                          Ç Ç
+
+
+
+
+                                                                                                                                                                                                Ç Ç
+                                                                                                      Ç Ç
+                                                                                                                        Ç Ç                   45°00′N                                   43°00′N
+
+
+
+
+                                                                                                                                      Ç Ç
+                                                                                                                                              150°00′E                                  165°00′E
+
+
+
+
+                                                                                                                           Ç
+
+
+
+
+                                                                                                                                                                                                     Ç Ç Ç Ç
+                                                                                                  Ç Ç
+                                                                                                                               Ç                                                                                                       40°N
+
+
+
+
+                                                                                                                           Ç
+
+                                                                                                                                   Ç Ç
+                                                                                                                           Ç
+                                                                                                              43°20′N
+                                                                                                        䣖䣱䣭䣻䣱 145°50′E             43°00′N    䣈䣷䣭䣷䣱䣭䣣䢢䣃䣅䣅䢪䢴䢸䢷䢭䢫
+
+
+
+
+                                                                                             Ç Ç
+                                                                                                                                   146°50′E
+   40°N
+                                                                䣈䣷䣭䣷䣱䣭䣣 40°30′N                         䣃䣅䣅                                    䣖䣱䣭䣻䣱䢢䣃䣅䣅䢪䢴䢸䢷䢯䢫
+
+
+
+                                                                                            Ç Ç
+
+
+
+
+                                                                                                                                                                                                             Ç Ç Ç Ç
+                                                                 䣃䣅䣅 135°56′EÇ                                                           䣈䣷䣭䣷䣱䣭䣣䢢䣃䣅䣅䢪䢵䢹䢷䢭䢫
+                                                                                                                                          䣖䣱䣭䣻䣱䢢䣃䣅䣅䢪䢵䢹䢷䢯䢫
+                                                                                     Ç Ç
+                                                                          38°38′N
+                                                                        Ç 133°39′E
+                                                                           Ç Ç ÇÇ
+                                                                                                                                             䣈䣷䣭䣷䣱䣭䣣䢢䣃䣅䣅䢪䢵䢵䢷䢭䢫
+   䣈䣷䣭䣷䣱䣭䣣䢢䣃䣅䣅䢪䢴䢲䢷䢭䢫                                                                                                                          䣖䣱䣭䣻䣱䢢䣃䣅䣅䢪䢵䢵䢷䢯䢫
+
+
+
+
+                                                                                                                                                                                                                     Ç Ç Ç Ç
+                                                                      37°30′N     38°00′N
+    䣍䣱䣤䣧䢢䣃䣅䣅䢪䢴䢲䢷䢯䢫
+                                                                            Ç
+
+
+
+                                                                      133°00′E Ç 133°00′E
+                                               FIR
+                                                                            Ç                                                      䣈䣷䣭䣷䣱䣭䣣䢢䣃䣅䣅䢪䢵䢷䢷䢭䢫
+                                                                       Ç Ç
+                                             䣋䣐䣅䣊䣇䣑䣐
+                                                                                                                                    䣖䣱䣭䣻䣱䢢䣃䣅䣅䢪䢵䢷䢷䢯䢫
+                                                                Ç Ç
+
+
+
+
+                                                                                                                                                                                                                             Ç Ç Ç Ç
+                                                            34°40′N                                                                                                    FIR
+                                                       Ç
+
+
+
+
+                                  32°30′N                   129°10′E                                                                                                 䣈䣗䣍䣗䣑䣍䣃
+                                           Ç Ç
+
+
+
+
+                                  126°50′E                                                                              䣈䣷䣭䣷䣱䣭䣣䢢䣃䣅䣅䢪䢵䢵䢷䢭䢫
+                                              Ç                                                                                                                                                                                        30°N
+                                          Ç
+
+
+
+
+                                          32°30′N
+                                                                  䣍䣱䣤䣧                                                 䣍䣱䣤䣧䢢䣃䣅䣅䢪䢳䢻䢷䢭䢱䢵䢵䢷䢯䢫                           䣈䣷䣭䣷䣱䣭䣣
+
+
+
+
+                                                                                                                                                                                                                                     Ç Ç Ç Ç
+                                        Ç
+                               Ç ÇÇ Ç Ç
+
+
+
+
+                                          127°30′E                䣃䣅䣅                                                    䣖䣱䣭䣻䣱䢢䣃䣅䣅䢪䢳䢻䢷䢯䢫
+                                   Ç Ç
+
+
+
+
+   30°N
+            30°00′N                                                                                                                                                   䣃䣅䣅
+            124°00′E          Ç                                                                                                                                                                                   27°00′N
+                                 Ç
+
+
+
+
+                              30°00′N                                            䣈䣷䣭䣷䣱䣭䣣䢢䣃䣅䣅䢪䢶䢳䢷䢭䢫                  䣈䣷䣭䣷䣱䣭䣣䢢䣃䣅䣅䢪䢶䢳䢷䢭䢫                                                                             165°00′E
+                      Ç       125°25′E
+                                                                                  䣍䣱䣤䣧䢢䣃䣅䣅䢪䢶䢳䢷䢯䢫                     䣖䣱䣭䣻䣱䢢䣃䣅䣅䢪䢶䢳䢷䢯䢫                                      Ç Ç Ç Ç
+                                                                                                                                                                                                                                 Ç
+
+
+
+
+                                                                                                                                                                                                                                             Ç
+                Ç Ç
+                       Ç Ç Ç Ç
+
+
+
+
+                                                                                                                                                               27°00′N
+                                                                                                                                                                                  Ç Ç Ç Ç
+          Ç Ç                                                                  䣈䣷䣭䣷䣱䣭䣣䢢䣃䣅䣅䢪䢵䢵䢷䢭䢫                                                               155°00′E
+                                                                                                                                                                                          Ç Ç Ç
+                                                                                䣍䣱䣤䣧䢢䣃䣅䣅䢪䢵䢵䢷䢯䢫
+   Ç Ç
+
+
+
+
+                                                                                                                                                                      Ç Ç Ç
+                                                                                                                                                                                            FIR
+                 Ç Ç Ç
+
+
+
+
+                                                                        䣈䣷䣭䣷䣱䣭䣣䢢䣃䣅䣅䢪䢵䢹䢷䢭䢫                                                                                                 䣑䣃䣍䣎䣃䣐䣆
+                                                                         䣍䣱䣤䣧䢢䣃䣅䣅䢪䢵䢹䢷䢯䢫
+
+
+
+                                                                                                                                                                            Ç Ç Ç Ç
+                    23°30′N
+                Ç Ç 124°00′E
+         Ç Ç              21°00′N
+     Ç
+    Ç Ç Ç                 121°30′E                                              Ç Ç Ç Ç Ç                                                                                                                                              20°N
+
+          Ç Ç Ç Ç Ç Ç                                               Ç Ç Ç Ç Ç Ç                                                                                                   21°00′N
+   20°N
+                      Ç Ç Ç Ç Ç Ç Ç Ç Ç Ç Ç Ç Ç Ç Ç Ç Ç Ç Ç Ç Ç Ç Ç                                                                                                                 Ç
+                                                                                                                                                                                  155°00′E
+                                                  Ç Ç Ç
+                                                        Ç Ç Ç
+
+
+
+
+                                                                                                                                                                                                                                       10°N
+
+   10°N
+
+
+
+
+                                                                                                       140°E                                               㔞ἲ僑ᇶ僋債ᅜᅵᆅ⌮㝔㛗ᢎㄆ凚౑⏝凛䢢䣔䢢䢺䣌䣊䣵䢢䢵䢲䢳 160°E
+
+
+
+
+Civil Aviation Bureau,Japan (EFF:29 OCT 2026)                                                                                                                                                                                  1/10/26
+
