@@ -2,7 +2,7 @@ import json,sys
 sys.path.insert(0,'/home/claude/work/asp')
 from shapely.geometry import Polygon
 A=[]
-for f in ['ctr.json','pca.json','r51.json','r52.json','civ.json']: A+=json.load(open(f))
+for f in ['ctr.json','pca.json','pca2.json','r51.json','r52.json','civ.json']: A+=json.load(open(f))
 NM={'RJTS':'相馬原','RJOP':'小松島','RJTR':'キャンプ座間','RJBM':'舞鶴'}
 out=[]
 for o in A:
