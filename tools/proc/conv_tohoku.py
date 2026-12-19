@@ -14,6 +14,10 @@ def done(B):
 def rjss(D):
     V = -8   # SDE の局の偏差（チャートのOHSYU・BNCHOの座標から 7.5〜8.2°W）
 
+    def mapt27(B):
+        # MAPt = D0.6 ISD。ISD の DME は RWY27 末端から 0.2NM 内側（チャートの表：D0.2＝THR）→ 末端の手前 0.4NM、LOC の線上
+        return dest(B.thr('27'), (B.rwy('27')['b'] + 180) % 360, 0.4)
+
     def loc27(B):
         return B.thr('27'), B.rwy('27')['b']          # ローカライザー（RWY27）の線
 
@@ -39,20 +43,20 @@ def rjss(D):
         pen.turn_to_hdg(B.t(330), 'L')
         x = intercept_course(pen.p, pen.h, t27, (b27 + 180) % 360)
         if x: pen.pts.append(x); pen.p = x
-        pen.go(B.p('SEKMO')); pen.go([38.14633, 140.94069])
+        pen.go(B.p('SEKMO')); pen.go(mapt27(B))
         B.put('m', pen)
-        B.line('m', [38.14633, 140.94069], 'RW27')
-        missed_r160(B, [38.14633, 140.94069], 270, 1.2)
-        B.fix('SDE', '3000'); B.fix('SEKMO', 'FAF 1500'); B.fix('MAPt', 'D0.6 ISD', at=[38.14633, 140.94069])
+        B.line('m', mapt27(B), 'RW27')
+        missed_r160(B, mapt27(B), 270, 1.2)
+        B.fix('SDE', '3000'); B.fix('SEKMO', 'FAF 1500'); B.fix('MAPt', 'D0.6 ISD', at=mapt27(B))
         B.fix('D8.0 SDE', '旋回', at=B.rd('SDE', 112, 8.0))
         done(B)
 
     B = Proc(D, 'RJSS', 'APP', 'ILS Z or LOC Z RWY27', var=V)
-    B.line('m', 'SNOOK', 'PULOM', 'OVRID', 'SEKMO', [38.14633, 140.94069], 'RW27')
-    pen = B.pen([38.14633, 140.94069], 271); pen.straight(1.8); pen.direct(B.p('SNOOK'), 'L'); B.put('x', pen)
+    B.line('m', 'SNOOK', 'PULOM', 'OVRID', 'SEKMO', mapt27(B), 'RW27')
+    pen = B.pen(mapt27(B), 271); pen.straight(1.8); pen.direct(B.p('SNOOK'), 'L'); B.put('x', pen)
     B.hold('SNOOK', 80, 'R'); B.hold('OVRID', 271, 'L')
     B.fix('SNOOK', 'IAF 4000'); B.fix('PULOM'); B.fix('OVRID', 'IF 1500'); B.fix('SEKMO', 'FAF 1500')
-    B.fix('MAPt', 'D0.6 ISD', at=[38.14633, 140.94069])
+    B.fix('MAPt', 'D0.6 ISD', at=mapt27(B))
     done(B)
 
     for name, out, inb, faf, fafp, mapt in [
