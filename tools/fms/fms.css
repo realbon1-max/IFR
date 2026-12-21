@@ -32,6 +32,19 @@ html.fms-on,html.fms-on body{overflow:hidden}
 #fms .k.fn2{background:linear-gradient(#5a6067,#3d4247);color:#fff;font-size:12px}
 #fms .fz-mfd{flex:1;min-width:0;position:relative;background:#05080a;border-radius:12px;border:1px solid #26303a;overflow:hidden}
 #fms #fmsMap{width:100%;height:100%;display:block}
+#fms #fmsMap.arc{background:#0b0f1c;font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;font-weight:600}
+#fms #fmsMap .ac-arc,#fms #fmsMap .ac-tk,#fms #fmsMap .ac-ring{fill:none;stroke:#efe6c4;stroke-width:2.2}
+#fms #fmsMap .ac-ring{stroke-width:2}
+#fms #fmsMap .ac-n{fill:#efe6c4}#fms #fmsMap .ac-rl{fill:#6ee84a}
+#fms #fmsMap .ac-hbox{fill:#0b0f1c;stroke:#efe6c4;stroke-width:2.2}#fms #fmsMap .ac-hd{fill:#efe6c4}
+#fms #fmsMap .ac-fp{fill:none;stroke:#efe6c4;stroke-width:1.8}
+#fms #fmsMap .ac-ms{fill:none;stroke:#5fe0d0;stroke-width:1.6;stroke-dasharray:6 5}
+#fms #fmsMap .ac-act{fill:none;stroke:#ff74d6;stroke-width:2.4}
+#fms #fmsMap .ac-sym{fill:none;stroke-width:2}#fms #fmsMap .ac-rw{stroke-width:3}
+#fms #fmsMap path.ac-mg,#fms #fmsMap circle.ac-mg{stroke:#ff74d6}#fms #fmsMap path.ac-wt,#fms #fmsMap circle.ac-wt{stroke:#efe6c4}#fms #fmsMap path.ac-cy,#fms #fmsMap circle.ac-cy{stroke:#5fe0d0}
+#fms #fmsMap text.ac-mg,#fms #fmsMap tspan.ac-mg{fill:#ff74d6}#fms #fmsMap text.ac-wt,#fms #fmsMap .ac-wtx,#fms #fmsMap .ac-tx{fill:#efe6c4}#fms #fmsMap text.ac-cy{fill:#5fe0d0}#fms #fmsMap .ac-am{fill:#ffd21f}
+#fms #fmsMap .ac-own path{stroke:#efe6c4;stroke-width:2.2;fill:none}#fms #fmsMap .ac-own .ac-body{fill:#efe6c4;stroke:#0b0f1c;stroke-width:1}
+#fms #fmsMap .ac-box{fill:none;stroke:#efe6c4;stroke-width:1.8}
 #fms #fmsMap .rr{fill:none;stroke:#2c3a46;stroke-width:1;stroke-dasharray:3 4}
 #fms #fmsMap .rl{fill:#5d7180;font-size:11px}
 #fms #fmsMap .fp{fill:none;stroke:#f2f5f7;stroke-width:2}
@@ -48,8 +61,8 @@ html.fms-on,html.fms-on body{overflow:hidden}
 #fms #fmsMap .fa{fill:#ffb21f;font-size:10.5px}
 #fms #fmsMap .own{fill:#f2f5f7;stroke:#05080a;stroke-width:1.5}
 #fms #fmsMap .mt{fill:#8a97a5;font-size:12px}
-#fms .fz-rng{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}
-#fms .fz-rng button{min-width:44px;height:44px;font-weight:700;border-radius:8px;border:1px solid #33404d;background:#1c242cdd;color:#fff;font-size:18px}
+#fms .fz-rng{position:absolute;left:8px;bottom:8px;display:flex;flex-direction:row;gap:6px}
+#fms .fz-rng button{min-width:48px;height:44px;padding:0 8px;font-weight:700;border-radius:8px;border:1px solid #33404d;background:#1c242cdd;color:#fff;font-size:18px}
 #fms .fz-log{position:absolute;right:10px;bottom:10px;top:10px;width:min(360px,calc(100% - 20px));background:#11161bf2;border:1px solid #33404d;border-radius:12px;display:flex;flex-direction:column;z-index:2}
 #fms .fz-log[hidden]{display:none}
 #fms .fz-log .fz-lh{display:flex;gap:6px;align-items:center;padding:8px;border-bottom:1px solid #26303a}

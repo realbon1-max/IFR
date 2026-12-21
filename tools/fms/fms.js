@@ -543,6 +543,8 @@ function lskAlign(){const sc=$('fmsScr');if(!sc)return;const ln=sc.children;docu
 /* ---------- MFD 風の地図 ---------- */
 function mapDraw(){const sv=$('fmsMap');if(!sv)return;const box=sv.getBoundingClientRect();const w=box.width||400,h=box.height||400;sv.setAttribute('viewBox',`0 0 ${w} ${h}`);
   if(F.hideMap){sv.innerHTML=`<text x="${w/2}" y="${h/2}" text-anchor="middle" class="mt">地図を隠しています（審査・訓練）</text>`;return}
+  sv.classList.toggle('arc',F.view!=='plan'&&!!F.pos);
+  if(F.view!=='plan'&&F.pos)return arcDraw(sv,w,h);
   const A=legs();const Lm=F.mod?legsOf(F.mod):null;
   let c=F.pos||(A.find(l=>l.pos)||{}).pos||(ap(activePlan().route.dep)||{}).p;
   if(F.view==='plan'){const pts=(Lm||A).filter(l=>l.pos&&l.seg!=='MISS').map(l=>l.pos);if(pts.length>1){const la=pts.map(q=>q[0]),lo=pts.map(q=>q[1]);c=[(Math.min(...la)+Math.max(...la))/2,(Math.min(...lo)+Math.max(...lo))/2];
@@ -570,6 +572,61 @@ function mapDraw(){const sv=$('fmsMap');if(!sv)return;const box=sv.getBoundingCl
   s+=`<text x="10" y="18" class="mt">${F.mod?'選択中（ACTIVATE 前）は水色の破線':'ACTIVE'}・北が上・${F.rng}NM${F.view==='plan'?'・計画全体':''}${F.link?'':'・練習用の計画'}</text>`;
   sv.innerHTML=s}
 
+/* ---------- MFD の ARC 表示（実機の地図画面に似せた機首方位が上の表示） ---------- */
+function arcDraw(sv,w,h){const A=legs();const pl=activePlan();const v=mv(pl);const own=F.pos;
+  // 機首（ここでは対地の進路）
+  let trT=0;const to=A[F.act];if(F.hs){const g=holdOf(A,F.hs.i);if(g){trT=crs(g.P(F.hs.s),g.P(F.hs.s+0.05))}}else if(to&&to.pos&&gc(own,to.pos)>0.05)trT=crs(own,to.pos);else if(to&&to.crs!=null)trT=to.crs+v;
+  if(F._trT!=null&&gc(own,to&&to.pos||own)<0.05)trT=F._trT;F._trT=trT;
+  const hdg=Math.round(magOf(trT,v))%360||360;
+  const top=Math.max(54,h*0.1);const R=Math.min(w*0.46,(h-top-30)*0.78,h*0.72);const cx=w/2,cy=top+16+R;const sc=R/F.rng;const k=Math.cos(own[0]*Math.PI/180);
+  const rot=trT*Math.PI/180;const cs=Math.cos(rot),sn=Math.sin(rot);
+  const P=p=>{const dx=(p[1]-own[1])*60*k,dy=(p[0]-own[0])*60;const x=dx*cs-dy*sn,y=dx*sn+dy*cs;return [cx+x*sc,cy-y*sc]};const pt=q=>q[0].toFixed(1)+','+q[1].toFixed(1);
+  const fs=Math.max(12,Math.min(22,R*0.075));let s=`<defs><clipPath id="fzClip"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath></defs>`;
+  // 方位の目盛り
+  const deg2=a=>{const r=a*Math.PI/180;return [Math.sin(r),-Math.cos(r)]};
+  let tk='';for(let d=0;d<360;d+=5){const rel=((d-hdg+540)%360)-180;if(Math.abs(rel)>98)continue;const [ux,uy]=deg2(rel);const l=d%10===0?R*0.07:R*0.04;
+    tk+=`M${(cx+ux*R).toFixed(1)},${(cy+uy*R).toFixed(1)}L${(cx+ux*(R-l)).toFixed(1)},${(cy+uy*(R-l)).toFixed(1)}`;
+    if(d%30===0){const lb={0:'N',90:'E',180:'S',270:'W'}[d]||String(d/10);const rr=R-l-fs*0.9;s+=`<text x="${cx+ux*rr}" y="${cy+uy*rr}" class="ac-n" font-size="${fs*1.15}" text-anchor="middle" dominant-baseline="central" transform="rotate(${rel} ${cx+ux*rr} ${cy+uy*rr})">${lb}</text>`}}
+  const a0=deg2(-98),a1=deg2(98);s+=`<path d="M${cx+a0[0]*R},${cy+a0[1]*R}A${R},${R} 0 1 1 ${cx+a1[0]*R},${cy+a1[1]*R}" class="ac-arc"/><path d="${tk}" class="ac-tk"/>`;
+  // 半分の距離の輪
+  s+=`<circle cx="${cx}" cy="${cy}" r="${R/2}" class="ac-ring"/><text x="${cx+R/2+6}" y="${cy}" class="ac-rl" font-size="${fs*1.1}" dominant-baseline="central">[${(F.rng/2).toFixed(1)}]</text>`;
+  // 経路
+  let g='';const ms=[];let d0='',dm='';A.forEach((l,i)=>{if(!l.pos)return;const q=P(l.pos);if(l.seg==='MISS'&&!F.missAct){dm+=(dm?'L':'M')+pt(q);return}if(i<F.act)return;d0+=(d0?'L':'M')+pt(q)});
+  const mi=A.findIndex(l=>l.seg==='MISS');if(mi>0&&A[mi-1].pos&&dm)dm='M'+pt(P(A[mi-1].pos))+dm.replace(/^M/,'L');
+  g+=`<path d="${d0}" class="ac-fp"/>`+(dm?`<path d="${dm}" class="ac-ms"/>`:'');
+  A.forEach((l,i)=>{const G=holdOf(A,i);if(!G)return;let e='';for(let q=0;q<=60;q++)e+=(q?'L':'M')+pt(P(G.P(G.per*q/60)));g+=`<path d="${e}Z" class="${F.hs&&F.hs.i===i?'ac-act':'ac-fp'}"/>`});
+  const from=F.dto&&F.dto.i===F.act?F.dto.from:(A[F.act-1]&&A[F.act-1].pos);
+  if(!F.hs&&to&&to.pos&&from)g+=`<path d="M${pt(P(from))}L${pt(P(to.pos))}" class="ac-act"/>`;
+  if(F.dto&&F.dto.i===F.act){const q=P(F.dto.from);g+=`<text x="${q[0]+fs*0.7}" y="${q[1]-fs*0.2}" class="ac-am" font-size="${fs*1.2}">${F.vec&&F.vec.i===F.act?'VECTORS':'DIRECT'}</text>`}
+  else if(A[F.act-1]&&A[F.act-1].pos&&flying()){const q=P(A[F.act-1].pos);g+=`<text x="${q[0]+fs*0.7}" y="${q[1]-fs*0.2}" class="ac-am" font-size="${fs*1.1}">${esc(A[F.act-1].id)}</text>`}
+  // TOC・TOD
+  const rem=remain(A,own);const tt=tocTodN(A,rem,lvlFt(PV.get('lvl'))||5000);const along=dd=>{if(dd==null||dd<=0)return null;let p=own;for(let i=F.act;i<A.length;i++){const l=A[i];if(!l.pos)continue;const seg=gc(p,l.pos);if(dd<=seg)return dest(p,crs(p,l.pos),dd);dd-=seg;p=l.pos}return null};
+  [['TOC',tt.toc],['TOD',tt.tod]].forEach(([n,dd])=>{const q0=along(dd);if(!q0)return;const q=P(q0);g+=`<text x="${q[0]-fs*0.9}" y="${q[1]+fs*0.4}" class="ac-tx" font-size="${fs*1.1}" text-anchor="end" dominant-baseline="central">⊗${n}</text>`});
+  // waypoint（4 つ角の星）
+  const star=(x,y,r)=>`M${x},${y-r}L${x+r*0.28},${y-r*0.28}L${x+r},${y}L${x+r*0.28},${y+r*0.28}L${x},${y+r}L${x-r*0.28},${y+r*0.28}L${x-r},${y}L${x-r*0.28},${y-r*0.28}Z`;
+  A.forEach((l,i)=>{if(!l.pos||(i<F.act&&!(i===F.act-1&&!F.dto)))return;if(l.seg==='MISS'&&!F.missAct&&false)return;const q=P(l.pos);if(Math.hypot(q[0]-cx,q[1]-cy)>R*1.02)return;const on=i===F.act;const c=on?'ac-mg':(l.seg==='MISS'&&!F.missAct?'ac-cy':'ac-wt');
+    const r=fs*0.75;if(/^RW/.test(l.id)&&l.ap){const rw=rwyOf(l.ap,l.id.slice(2));const q2=rw&&rw.t?P(dest(rw.t,rw.b,(rw.l||2000)/1852)):null;g+=q2?`<path d="M${pt(q)}L${pt(q2)}" class="ac-rw ${c}"/>`:'';g+=`<circle cx="${q[0]}" cy="${q[1]}" r="${r*0.7}" class="ac-sym ${c}"/>`}
+    else g+=`<path d="${star(q[0],q[1],r)}" class="ac-sym ${c}"/>`;
+    g+=`<text x="${q[0]+r+3}" y="${q[1]-r*0.6}" class="${c}" font-size="${fs*1.15}">${esc(l.id)}</text>`});
+  s+=`<g clip-path="url(#fzClip)">${g}</g>`;
+  // 自機（ヘリコプター）
+  const hs=fs*1.3;s+=`<g transform="translate(${cx},${cy})" class="ac-own"><path d="M${-hs},${-hs}L${hs},${hs}M${hs},${-hs}L${-hs},${hs}M0,${-hs*1.3}L0,${hs*1.3}"/><ellipse cx="0" cy="${-hs*0.2}" rx="${hs*0.28}" ry="${hs*0.5}" class="ac-body"/><path d="M${-hs*0.4},${hs*1.1}L${hs*0.4},${hs*1.1}"/></g>`;
+  // 機首方位の窓
+  const bw=fs*2.9,bh=fs*1.7,by=cy-R-bh-fs*0.5;s+=`<path d="M${cx-bw/2},${by}L${cx+bw/2},${by}L${cx+bw/2},${by+bh}L${cx+fs*0.4},${by+bh}L${cx},${by+bh+fs*0.5}L${cx-fs*0.4},${by+bh}L${cx-bw/2},${by+bh}Z" class="ac-hbox"/><text x="${cx}" y="${by+bh/2}" class="ac-hd" font-size="${fs*1.55}" text-anchor="middle" dominant-baseline="central">${String(hdg).padStart(3,'0')}</text>`;
+  // 左上：航法の元と希望進路（DTK）、右上：TO waypoint の ETE・距離
+  const dtk=to&&to.pos&&from?Math.round(magOf(crs(from,to.pos),v))%360:null;const L=fs*1.05;
+  s+=`<text x="${fs}" y="${fs*1.9}" class="ac-am" font-size="${fs*1.6}">FMS1</text>`;if(dtk!=null)s+=`<text x="${fs*1.2}" y="${fs*3.6}" class="ac-mg" font-size="${fs*1.6}">${String(dtk||360).padStart(3,'0')}</text>`;
+  if(to&&rem.to!=null){const m=rem.to/gsNow()*60;const ete=m<60?String(Math.round(m)).padStart(2,'0'):Math.floor(m/60)+'+'+String(Math.round(m%60)).padStart(2,'0');const x=w-fs*0.8;
+    s+=`<text x="${x}" y="${fs*2}" text-anchor="end" font-size="${fs*1.4}"><tspan class="ac-mg">${ete}</tspan><tspan class="ac-wtx"> ETE</tspan></text>`;
+    s+=`<text x="${x}" y="${fs*3.7}" text-anchor="end" font-size="${fs*1.4}"><tspan class="ac-mg">${nm(rem.to)}</tspan><tspan class="ac-wtx"> NM</tspan></text>`;
+    s+=`<text x="${x}" y="${fs*5.4}" text-anchor="end" font-size="${fs*1.4}" class="ac-mg">${esc(to.id)}</text>`}
+  // 右下：FMS の横のずれ（XTK）
+  if(rem.xtk!=null){const bx=w-fs*7.6,by2=h-fs*3.6;s+=`<path d="M${bx},${by2}L${bx+fs*1.6},${by2}M${bx+fs*4.4},${by2}L${w-fs*0.6},${by2}L${w-fs*0.6},${h-fs*0.4}M${bx},${by2}L${bx},${h-fs*0.4}" class="ac-box"/><text x="${bx+fs*3}" y="${by2}" class="ac-wtx" font-size="${fs*0.95}" text-anchor="middle" dominant-baseline="central">FMS</text>
+    <text x="${w-fs*1.2}" y="${h-fs*1.3}" text-anchor="end" font-size="${fs*1.5}"><tspan class="ac-mg">${Math.abs(rem.xtk).toFixed(2)}</tspan><tspan class="ac-wtx">${rem.xtk>0?'R':'L'}</tspan></text>`}
+  s+=`<text x="${fs*0.7}" y="${h-fs*0.6}" class="mt" font-size="${Math.max(11,fs*0.7)}">${F.mod?'選択中は ACTIVATE 後に表示':''}${F.link?'':'練習用の計画'}</text>`;
+  if(F.mod){const Lm=legsOf(F.mod);let e='';Lm.forEach(l=>{if(!l.pos||l.seg==='MISS')return;e+=(e?'L':'M')+pt(P(l.pos))});if(e)s=s.replace('</g>',`<path d="${e}" class="md"/></g>`)}
+  sv.innerHTML=s}
+
 /* ---------- 画面の組み立て ---------- */
 function build(){if(document.getElementById('fms'))return;
   const K=(k,t,c)=>`<button type="button" class="k ${c||''}" data-k="${k}">${t}</button>`;const B=()=>`<button type="button" class="k bl" data-k="BLANK" aria-label="（なし）" tabindex="-1"></button>`;
@@ -583,7 +640,7 @@ function build(){if(document.getElementById('fms'))return;
     <div class="fz-fk">${K('PERF','PERF')}${K('NAV','NAV')}${K('PREV','PREV')}${K('FPL','FPL')}${K('PROG','PROG')}${K('DIR','DIR')}${B()}
       ${K('MENU','MENU')}${K('DLK','DLK')}${K('NEXT','NEXT')}${B()}${B()}${K('RADIO','RADIO')}${B()}</div>
     <div class="fz-kp"><div class="fz-alg">${alpha}</div><div class="fz-nu"><div class="fz-nug">${num}</div><div class="fz-spc">${K('+/-','+/−','nu')}${K('/','/','nu')}</div></div></div></div>
-    <div class="fz-mfd"><svg id="fmsMap" aria-label="FMS の経路の地図"></svg><div class="fz-rng"><button type="button" data-r="-" aria-label="縮小">−</button><button type="button" data-r="+" aria-label="拡大">＋</button><button type="button" data-r="v" id="fmsView" aria-label="計画全体／自機中心">全体</button></div></div>
+    <div class="fz-mfd"><svg id="fmsMap" aria-label="FMS の経路の地図"></svg><div class="fz-rng"><button type="button" data-r="-" aria-label="縮小">−</button><button type="button" data-r="+" aria-label="拡大">＋</button><button type="button" data-r="v" id="fmsView" aria-label="ARC 表示／計画全体（北が上）">PLAN</button></div></div>
     <div class="fz-log" id="fmsLog" hidden><div class="fz-lh"><b>操作ログ</b><span class="fz-cnt"></span><button type="button" id="fmsLogCp">コピー</button><button type="button" id="fmsLogClr">消す</button><button type="button" id="fmsLogX">閉じる</button></div><div class="fz-lg"></div></div></div>`;
   document.body.appendChild(el);
   let lp=null;
@@ -591,7 +648,7 @@ function build(){if(document.getElementById('fms'))return;
   el.addEventListener('pointerup',e=>{const b=e.target.closest('[data-k]');document.querySelectorAll('#fms .dn').forEach(x=>x.classList.remove('dn'));if(!b)return;if(b.dataset.k==='CLR'){if(lp==='done'){lp=null;return}clearTimeout(lp);lp=null}key(b.dataset.k)});
   el.addEventListener('pointercancel',()=>{clearTimeout(lp);lp=null});
   el.addEventListener('contextmenu',e=>{if(e.target.closest('.fz-mcdu'))e.preventDefault()});
-  el.querySelector('.fz-rng').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.r==='v'){F.view=F.view==='plan'?'own':'plan';b.textContent=F.view==='plan'?'自機':'全体';mapDraw();return}F.view='own';$('fmsView').textContent='全体';const R=[2.5,5,10,20,40,80,160];let i=R.indexOf(F.rng);if(i<0)i=3;i=Math.max(0,Math.min(R.length-1,i+(b.dataset.r==='+'?-1:1)));F.rng=R[i];saveF();mapDraw()};
+  el.querySelector('.fz-rng').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.r==='v'){F.view=F.view==='plan'?'own':'plan';b.textContent=F.view==='plan'?'ARC':'PLAN';mapDraw();return}F.view='own';$('fmsView').textContent='PLAN';const R=[2.5,5,10,20,40,80,160];let i=R.indexOf(F.rng);if(i<0)i=3;i=Math.max(0,Math.min(R.length-1,i+(b.dataset.r==='+'?-1:1)));F.rng=R[i];saveF();mapDraw()};
   $('fmsClose').onclick=close;
   $('fmsLink').onclick=toggleLink;
   $('fmsHide').onclick=()=>{F.hideMap=!F.hideMap;saveF();$('fmsHide').classList.toggle('on',F.hideMap);mapDraw()};
