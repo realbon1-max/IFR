@@ -538,6 +538,10 @@ function draw(){if(!F.open)return;blank();const P=PAGES[F.page]||PAGES.FPL;try{P
   $('fmsScr').innerHTML=html;lskAlign();
   const lb=$('fmsLink');if(lb){lb.textContent=F.link?'計画：アプリと連動':'計画：練習用';lb.classList.toggle('on',!F.link)}
   mapDraw();}
+// 画面の幅いっぱいに 24 文字が入るよう、文字の大きさを合わせる
+function fitScr(){const sc=$('fmsScr');if(!sc)return;sc.style.fontSize='';const cs=getComputedStyle(sc);const avail=sc.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+  const m=document.createElement('span');m.textContent='M'.repeat(W);m.style.cssText='position:absolute;visibility:hidden;white-space:pre;letter-spacing:.02em';sc.appendChild(m);const mw=m.getBoundingClientRect().width;m.remove();
+  if(mw>0&&avail>0){const fs=Math.max(11,Math.min(44,parseFloat(cs.fontSize)*avail/mw*0.985));sc.style.fontSize=fs.toFixed(2)+'px'}}
 function lskAlign(){const sc=$('fmsScr');if(!sc)return;const ln=sc.children;document.querySelectorAll('#fms .fz-lsks').forEach(col=>{const cb=col.getBoundingClientRect();
   col.querySelectorAll('.lsk').forEach((b,i)=>{const el=ln[(i+1)*2];if(!el)return;const r=el.getBoundingClientRect();const h=Math.max(30,Math.min(46,r.height*1.9));b.style.top=(r.top+r.height/2-cb.top-h/2)+'px';b.style.height=h+'px'})})}
 /* ---------- MFD 風の地図 ---------- */
@@ -615,7 +619,7 @@ function arcDraw(sv,w,h){const A=legs();const pl=activePlan();const v=mv(pl);con
   const bw=fs*2.9,bh=fs*1.7,by=cy-R-bh-fs*0.5;s+=`<path d="M${cx-bw/2},${by}L${cx+bw/2},${by}L${cx+bw/2},${by+bh}L${cx+fs*0.4},${by+bh}L${cx},${by+bh+fs*0.5}L${cx-fs*0.4},${by+bh}L${cx-bw/2},${by+bh}Z" class="ac-hbox"/><text x="${cx}" y="${by+bh/2}" class="ac-hd" font-size="${fs*1.55}" text-anchor="middle" dominant-baseline="central">${String(hdg).padStart(3,'0')}</text>`;
   // 左上：航法の元と希望進路（DTK）、右上：TO waypoint の ETE・距離
   const dtk=to&&to.pos&&from?Math.round(magOf(crs(from,to.pos),v))%360:null;const L=fs*1.05;
-  s+=`<text x="${fs}" y="${fs*1.9}" class="ac-am" font-size="${fs*1.6}">FMS1</text>`;if(dtk!=null)s+=`<text x="${fs*1.2}" y="${fs*3.6}" class="ac-mg" font-size="${fs*1.6}">${String(dtk||360).padStart(3,'0')}</text>`;
+  s+=`<text x="${fs}" y="${fs*1.9}" class="ac-mg" font-size="${fs*1.6}">FMS2</text>`;if(dtk!=null)s+=`<text x="${fs*1.2}" y="${fs*3.6}" class="ac-mg" font-size="${fs*1.6}">${String(dtk||360).padStart(3,'0')}</text>`;
   if(to&&rem.to!=null){const m=rem.to/gsNow()*60;const ete=m<60?String(Math.round(m)).padStart(2,'0'):Math.floor(m/60)+'+'+String(Math.round(m%60)).padStart(2,'0');const x=w-fs*0.8;
     s+=`<text x="${x}" y="${fs*2}" text-anchor="end" font-size="${fs*1.4}"><tspan class="ac-mg">${ete}</tspan><tspan class="ac-wtx"> ETE</tspan></text>`;
     s+=`<text x="${x}" y="${fs*3.7}" text-anchor="end" font-size="${fs*1.4}"><tspan class="ac-mg">${nm(rem.to)}</tspan><tspan class="ac-wtx"> NM</tspan></text>`;
@@ -661,9 +665,9 @@ function build(){if(document.getElementById('fms'))return;
   document.addEventListener('keydown',e=>{if(!F.open||e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
     if(/^[a-zA-Z0-9]$/.test(k)){key(k.toUpperCase());e.preventDefault()}else if(k==='.'||k==='/'){key(k);e.preventDefault()}else if(k===' '){key('SP');e.preventDefault()}else if(k==='-'){key('+/-');e.preventDefault()}
     else if(k==='Backspace'){key('CLR');e.preventDefault()}else if(k==='Delete'){key('DEL');e.preventDefault()}else if(k==='PageDown'){key('NEXT');e.preventDefault()}else if(k==='PageUp'){key('PREV');e.preventDefault()}else if(k==='Escape'){close()}});
-  addEventListener('resize',()=>{if(F.open){lskAlign();mapDraw()}});}
+  addEventListener('resize',()=>{if(F.open){fitScr();lskAlign();mapDraw()}});}
 function pgReady(){if(window.PGEO)return;if(window.fmPgLoad)window.fmPgLoad();let n=0;const t=setInterval(()=>{if(window.PGEO||++n>40){clearInterval(t);if(window.PGEO)draw()}},250)}
-function open(){build();pgReady();F.open=true;$('fms').hidden=false;document.documentElement.classList.add('fms-on');$('fmsHide').classList.toggle('on',F.hideMap);srcApply();
+function open(){build();pgReady();F.open=true;$('fms').hidden=false;document.documentElement.classList.add('fms-on');$('fmsHide').classList.toggle('on',F.hideMap);srcApply();fitScr();
   if(!F.pos&&F.src==='SIM'){const L=legs();if(L[0]&&L[0].pos)F.pos=L[0].pos.slice();F.act=Math.min(1,Math.max(0,L.length-1))}draw()}
 function close(){F.open=false;simStop();if(F.gpsW!=null){navigator.geolocation.clearWatch(F.gpsW);F.gpsW=null}const e=$('fms');if(e)e.hidden=true;document.documentElement.classList.remove('fms-on')}
 window.fmsOpen=open;window.fmsLegs=()=>legs();
