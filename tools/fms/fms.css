@@ -1,0 +1,72 @@
+/* ===== FMS エミュレーター ===== */
+html.fms-on,html.fms-on body{overflow:hidden}
+#fms{position:fixed;inset:0;z-index:9000;background:#0b0e12;color:#e8edf2;display:flex;flex-direction:column;font-family:system-ui,-apple-system,"Hiragino Sans",sans-serif;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#fms[hidden]{display:none}
+#fms .fz-bar{display:flex;align-items:center;gap:8px;flex:0 0 auto;min-height:52px;padding:calc(env(safe-area-inset-top) + 6px) 10px 6px;background:#14191f;border-bottom:1px solid #26303a;flex-wrap:wrap}
+#fms .fz-bar b{font-size:15px}
+#fms .fz-bar small{color:#8a97a5;font-size:11px}
+#fms .fz-bar .sp{flex:1}
+#fms .fz-bar button{min-height:40px;padding:0 12px;border-radius:8px;border:1px solid #33404d;background:#1c242c;color:#e8edf2;font-size:13px;font-weight:600}
+#fms .fz-bar button.on{background:#7a5a10;border-color:#c99a2e}
+#fms .fz-body{flex:1;min-height:0;display:flex;gap:10px;padding:10px;position:relative}
+#fms .fz-mcdu{flex:0 0 auto;width:min(460px,100%);display:flex;flex-direction:column;gap:8px;background:linear-gradient(#3a3f45,#2c3035);border-radius:14px;padding:10px;box-shadow:inset 0 1px 0 #555b62,0 4px 14px #0008;overflow:auto}
+#fms .fz-bez{display:grid;grid-template-columns:34px 1fr 34px;gap:4px;align-items:stretch}
+#fms .fz-lsks{position:relative}
+#fms .lsk{position:absolute;left:0;right:0;border-radius:5px;border:1px solid #1c1f22;background:linear-gradient(#6b7178,#4b5157);padding:0}
+#fms .lsk.dn,#fms .k.dn{filter:brightness(1.5);transform:translateY(1px)}
+#fms .fz-scr{background:#05080a;border:3px solid #111;border-radius:6px;padding:6px 6px;font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;font-size:clamp(13px,3.6vw,19px);line-height:1.18;display:grid;grid-template-rows:repeat(14,auto);white-space:pre;overflow:hidden;box-shadow:inset 0 0 18px #000}
+#fms .fz-scr .ln{height:1.18em;letter-spacing:.02em}
+#fms .fz-scr .ln.sm{font-size:.78em;height:1.5em;line-height:1.5em}
+#fms .fz-scr .ln.spd{border-top:1px solid #1d2a33;margin-top:2px}
+#fms .kw{color:#f2f5f7}#fms .kc{color:#33d6e6}#fms .kg{color:#3fe36b}#fms .km{color:#ff4fd8}#fms .ka{color:#ffb21f}
+#fms .fz-fk{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+#fms .k{min-height:40px;border-radius:6px;border:1px solid #15181b;background:linear-gradient(#5a6067,#3d4247);color:#f4f6f8;font-weight:700;font-size:12.5px;line-height:1.05;padding:2px}
+#fms .k.ex{background:linear-gradient(#4a4f55,#33373b)}
+#fms .k.ex.on{color:#111;background:linear-gradient(#ffd23a,#e0a600);box-shadow:0 0 10px #ffc40088}
+#fms #fmsMsgK.on{color:#111;background:linear-gradient(#ffd23a,#e0a600)}
+#fms .fz-kp{display:grid;grid-template-columns:1fr auto;gap:8px}
+#fms .fz-alg{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+#fms .fz-nug{display:grid;grid-template-columns:repeat(3,44px);gap:4px;align-content:start}
+#fms .k.al,#fms .k.nu{min-height:36px;font-size:14px;background:linear-gradient(#e9ecef,#c6cbd0);color:#111;border-color:#7d848b}
+#fms .k.fn2{background:linear-gradient(#5a6067,#3d4247);color:#fff;font-size:12px}
+#fms .fz-mfd{flex:1;min-width:0;position:relative;background:#05080a;border-radius:12px;border:1px solid #26303a;overflow:hidden}
+#fms #fmsMap{width:100%;height:100%;display:block}
+#fms #fmsMap .rr{fill:none;stroke:#2c3a46;stroke-width:1;stroke-dasharray:3 4}
+#fms #fmsMap .rl{fill:#5d7180;font-size:11px}
+#fms #fmsMap .fp{fill:none;stroke:#f2f5f7;stroke-width:2}
+#fms #fmsMap .ms{fill:none;stroke:#33d6e6;stroke-width:1.6;stroke-dasharray:6 5}
+#fms #fmsMap .md{fill:none;stroke:#33d6e6;stroke-width:2.2;stroke-dasharray:9 6}
+#fms #fmsMap .ac{fill:none;stroke:#ff4fd8;stroke-width:3}
+#fms #fmsMap .fx{fill:none;stroke:#f2f5f7;stroke-width:1.6}
+#fms #fmsMap .fx.on{stroke:#ff4fd8}#fms #fmsMap .fx.mi{stroke:#33d6e6}
+#fms #fmsMap .apt{fill:none;stroke:#33d6e6;stroke-width:2}
+#fms #fmsMap .apt.on{stroke:#ff4fd8}
+#fms #fmsMap .fl{fill:#f2f5f7;font:600 12px system-ui,sans-serif;paint-order:stroke;stroke:#05080a;stroke-width:3}
+#fms #fmsMap .fl.on{fill:#ff4fd8}#fms #fmsMap .fl.mi{fill:#33d6e6}
+#fms #fmsMap .fa{fill:#ffb21f;font-size:10.5px}
+#fms #fmsMap .own{fill:#f2f5f7;stroke:#05080a;stroke-width:1.5}
+#fms #fmsMap .mt{fill:#8a97a5;font-size:12px}
+#fms .fz-rng{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}
+#fms .fz-rng button{min-width:44px;height:44px;font-weight:700;border-radius:8px;border:1px solid #33404d;background:#1c242cdd;color:#fff;font-size:18px}
+#fms .fz-log{position:absolute;right:10px;bottom:10px;top:10px;width:min(360px,calc(100% - 20px));background:#11161bf2;border:1px solid #33404d;border-radius:12px;display:flex;flex-direction:column;z-index:2}
+#fms .fz-log[hidden]{display:none}
+#fms .fz-log .fz-lh{display:flex;gap:6px;align-items:center;padding:8px;border-bottom:1px solid #26303a}
+#fms .fz-log .fz-lh .fz-cnt{flex:1;color:#8a97a5;font-size:12px}
+#fms .fz-log .fz-lh button{min-height:36px;padding:0 10px;border-radius:7px;border:1px solid #33404d;background:#1c242c;color:#e8edf2;font-size:12.5px}
+#fms .fz-log .fz-lg{overflow:auto;padding:6px 10px;font-size:12.5px;user-select:text;-webkit-user-select:text}
+#fms .fz-log .fz-lg div{display:grid;grid-template-columns:44px 74px 1fr;gap:6px;padding:3px 0;border-bottom:1px solid #1b232b}
+#fms .fz-log .fz-lg span{color:#8a97a5;font-variant-numeric:tabular-nums}
+#fms .fz-log .fz-lg i{font-style:normal;color:#9fb0c0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#fms .fz-log .fz-lg p{color:#8a97a5}
+@media (max-width:900px) and (orientation:portrait){
+  #fms .fz-body{flex-direction:column;overflow:auto}
+  #fms .fz-mcdu{width:100%;max-width:560px;margin:0 auto}
+  #fms .fz-mfd{flex:0 0 44vh}}
+@media (max-width:520px){
+  #fms .fz-bar small{display:none}
+  #fms .fz-bar button{padding:0 9px;font-size:12px}
+  #fms .fz-bez{grid-template-columns:28px 1fr 28px}
+  #fms .fz-scr{font-size:clamp(11px,3.9vw,16px)}
+  #fms .fz-nug{grid-template-columns:repeat(3,38px)}}
+
+@media (max-width:420px){header.top{grid-template-columns:1fr!important;row-gap:6px}header.top>span.row{justify-self:end;grid-column:1!important;grid-row:2!important}header.top>div:first-child{grid-column:1!important}header.top .airac{grid-row:3!important;grid-column:1!important}}
