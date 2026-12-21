@@ -131,7 +131,7 @@ const row=i=>i*2;const lab=i=>i*2-1;
 function pages(n){F._pages=n;F.pg=((F.pg%n)+n)%n}
 
 /* ---------- ACTIVE FLT PLAN ---------- */
-const flying=()=>F.act>1||F.sim.run||!!F.hs;
+const flying=()=>F.act>1||F.sim.run||!!F.hs||!!F.dto;
 function gsNow(){return F.src==='GPS'&&F.gpsGs!=null&&F.gpsGs>30?F.gpsGs:(F.sim.gs||+PV.get('tas')||120)}
 // 各区間までの残り距離（現在位置から）
 function cumDist(L){const o=[];const p=F.pos;let c=0;for(let i=0;i<L.length;i++){if(i<F.act){o[i]=null;continue}
@@ -233,6 +233,11 @@ function dirTo(sl,sp,L){if(!F.pos)return msg('NO PPOS');let idx=sl.leg?sl.leg.i:
     if(idx<0){const a=L[F.act];let k;if(!a||a.seg==='SID'||a.seg==='ORIG')k=0;else if(a.seg==='ENR')k=a.ei;else return msg('NOT IN FLT PLAN');
       const lastSid=L.filter(x=>x.seg==='SID').pop();if(!edit(pl=>enrInsert(pl,k,sp,lastSid&&lastSid.id)))return;const L2=legs();idx=L2.findIndex((l,q)=>q>=1&&l.id===sp);if(idx<0)return;}}
   if(idx==null||idx<1)return msg('INVALID ENTRY');
+  // 直行で飛ばした fix を計画（アプリの地図・飛行計画）からも消す
+  {const Lc=legs();const tg=Lc[idx];const keep=F.pos.slice();
+    if(tg&&(tg.seg==='ENR'||['STAR','APP','DEST'].includes(tg.seg))){const id=tg.id,seg=tg.seg;
+      edit(pl=>{const E=enrList(pl.route.rte);const nr=seg==='ENR'?rteOf(E.slice(tg.ei)):'';if(nr===pl.route.rte&&!pl.proc.sid)return false;pl.route.rte=nr;pl.proc.sid='';pl.proc.sidT=-1;pl.proc.sidE=0});
+      F.pos=keep;const L3=legs();const k=L3.findIndex((l,q)=>q>=1&&l.id===id);if(k>0)idx=k}}
   F.act=idx;F.dto={i:idx,from:F.pos.slice(),t:Date.now()};F.vec=null;F.hs=null;F.holdExit=false;F.dirMode=false;F.sp='';F.pg=0;draw()}
 
 /* ---------- PATTERNS／HOLDING PATTERN（マニュアル 6-112〜6-124） ---------- */
