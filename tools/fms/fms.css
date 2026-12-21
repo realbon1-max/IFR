@@ -19,14 +19,15 @@ html.fms-on,html.fms-on body{overflow:hidden}
 #fms .fz-scr .ln.sm{font-size:.78em;height:1.5em;line-height:1.5em}
 #fms .fz-scr .ln.spd{border-top:1px solid #1d2a33;margin-top:2px}
 #fms .kw{color:#f2f5f7}#fms .kc{color:#33d6e6}#fms .kg{color:#3fe36b}#fms .km{color:#ff4fd8}#fms .ka{color:#ffb21f}
-#fms .fz-fk{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+#fms .kh{background:#f2f5f7;color:#05080a}#fms .kb{color:#f2f5f7;outline:1px solid #f2f5f7;outline-offset:-1px}
+#fms .fz-fk{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+#fms .k.bl{background:linear-gradient(#4a4f55,#373b40);pointer-events:none}
 #fms .k{min-height:40px;border-radius:6px;border:1px solid #15181b;background:linear-gradient(#5a6067,#3d4247);color:#f4f6f8;font-weight:700;font-size:12.5px;line-height:1.05;padding:2px}
-#fms .k.ex{background:linear-gradient(#4a4f55,#33373b)}
-#fms .k.ex.on{color:#111;background:linear-gradient(#ffd23a,#e0a600);box-shadow:0 0 10px #ffc40088}
-#fms #fmsMsgK.on{color:#111;background:linear-gradient(#ffd23a,#e0a600)}
 #fms .fz-kp{display:grid;grid-template-columns:1fr auto;gap:8px}
 #fms .fz-alg{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+#fms .fz-nu{display:grid;grid-template-columns:auto auto;gap:6px;align-content:start}
 #fms .fz-nug{display:grid;grid-template-columns:repeat(3,44px);gap:4px;align-content:start}
+#fms .fz-spc{display:grid;grid-template-columns:44px;gap:4px;align-content:start}
 #fms .k.al,#fms .k.nu{min-height:36px;font-size:14px;background:linear-gradient(#e9ecef,#c6cbd0);color:#111;border-color:#7d848b}
 #fms .k.fn2{background:linear-gradient(#5a6067,#3d4247);color:#fff;font-size:12px}
 #fms .fz-mfd{flex:1;min-width:0;position:relative;background:#05080a;border-radius:12px;border:1px solid #26303a;overflow:hidden}
@@ -39,6 +40,7 @@ html.fms-on,html.fms-on body{overflow:hidden}
 #fms #fmsMap .ac{fill:none;stroke:#ff4fd8;stroke-width:3}
 #fms #fmsMap .fx{fill:none;stroke:#f2f5f7;stroke-width:1.6}
 #fms #fmsMap .fx.on{stroke:#ff4fd8}#fms #fmsMap .fx.mi{stroke:#33d6e6}
+#fms #fmsMap .hl{fill:none;stroke:#f2f5f7;stroke-width:1.6}#fms #fmsMap .hl.on{stroke:#ff4fd8}
 #fms #fmsMap .apt{fill:none;stroke:#33d6e6;stroke-width:2}
 #fms #fmsMap .apt.on{stroke:#ff4fd8}
 #fms #fmsMap .fl{fill:#f2f5f7;font:600 12px system-ui,sans-serif;paint-order:stroke;stroke:#05080a;stroke-width:3}
@@ -67,6 +69,6 @@ html.fms-on,html.fms-on body{overflow:hidden}
   #fms .fz-bar button{padding:0 9px;font-size:12px}
   #fms .fz-bez{grid-template-columns:28px 1fr 28px}
   #fms .fz-scr{font-size:clamp(11px,3.9vw,16px)}
-  #fms .fz-nug{grid-template-columns:repeat(3,38px)}}
+  #fms .fz-nug{grid-template-columns:repeat(3,36px)}#fms .fz-spc{grid-template-columns:36px}#fms .fz-kp{gap:6px}}
 
 @media (max-width:420px){header.top{grid-template-columns:1fr!important;row-gap:6px}header.top>span.row{justify-self:end;grid-column:1!important;grid-row:2!important}header.top>div:first-child{grid-column:1!important}header.top .airac{grid-row:3!important;grid-column:1!important}}
