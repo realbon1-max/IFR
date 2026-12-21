@@ -518,10 +518,21 @@ PAGES.PROG={draw(){pages(3);title('PROGRESS',F.pg,3);const L=legs();const gs=gsN
     if(F.pg===2&&s==='R'&&i===1&&sp){if(sp==='*DELETE*'){F.ofs='';F.sp='';return draw()}if(!/^[LR]\d{1,2}(\.\d)?$/.test(sp))return msg('INVALID ENTRY');F.ofs=sp[0]+(+sp.slice(1)).toFixed(1)+'NM';F.sp='';return draw()}
     if(i===6){const k=F.pg+s;if(k==='0L'||k==='0R'){X.nv=s==='L'?1:2;return go('NAVT')}if(k==='1L')return go('RNPS');if(k==='1R')return go('VNAVD');if(k==='2L')return go('AIRD');if(k==='2R')return go('FLTSUM')}}};
 function phase(L,rem){const tt=tocTodN(L,rem,lvlFt(PV.get('lvl'))||5000);if(tt.toc!=null&&tt.toc>0)return 'CLB';if(tt.tod!=null&&tt.tod<=0)return 'DES';return 'CRZ'}
-function tocTodN(L,rem,crzFt){const A=ap(activePlan().route.dep),B=ap(activePlan().route.dst);const gs=gsNow();const roc=+S.perf.roc||1000;const ang=+(PV.get('ang')||3);
-  let flown=0;const tot=(L.slice(1).reduce((a,l)=>a+(l.seg==='MISS'?0:(l.d||0)),0));if(rem.tot!=null)flown=tot-rem.tot;
-  const tocD=A?((crzFt-(A.e||0))/roc)/60*gs:null;const todD=B?(crzFt-(B.e||0))/(6076*Math.tan(ang*Math.PI/180)):null;
-  return {toc:tocD!=null?tocD-flown:null,tod:todD!=null&&rem.tot!=null?rem.tot-todD:null}}
+// 上昇・降下の点（TOC/TOD）。経路の線（旋回込み）に沿った出発からの距離で求める
+function vprof(L){const sp=staticPath(L);if(!sp||sp.pts.length<2)return null;const pts=sp.pts;const cum=[0];for(let k=1;k<pts.length;k++)cum[k]=cum[k-1]+gc(pts[k-1],pts[k]);
+  const legD=i=>sp.seq[i]!=null?cum[sp.seq[i]]:null;const pl=activePlan();const A=ap(pl.route.dep),B=ap(pl.route.dst);const crz=lvlFt(PV.get('lvl'))||5000;const gs=+PV.get('tas')||120;
+  const roc=+S.perf.roc||1000;const ang=+(PV.get('ang')||3);const k1=roc*60/gs,k2=6076*Math.tan(ang*Math.PI/180);const e0=A?A.e||0:0;
+  const altNum=l=>{const v=(F.vc[l.id]&&F.vc[l.id].alt)||l.alt;if(!v)return null;const m=String(v).match(/^(FL)?(\d+)/);return m?(m[1]?+m[2]*100:+m[2]):null};
+  let tgt=null;for(let i=1;i<L.length;i++){const l=L[i];if(l.seg==='MISS')break;if(!/STAR|APP/.test(l.seg))continue;const a=altNum(l);if(a!=null&&a<crz&&legD(i)!=null){tgt={d:legD(i),a};break}}
+  if(!tgt){const k=L.findIndex(l=>l.seg==='MISS');const last=(k>0?k:L.length)-1;if(B&&legD(last)!=null)tgt={d:legD(last),a:(B.e||0)+50}}
+  let tocD=A?Math.max(0,(crz-e0)/k1):null;let todD=tgt?tgt.d-(crz-tgt.a)/k2:null;
+  if(tocD!=null&&todD!=null&&todD<tocD){const x=(tgt.a+tgt.d*k2-e0)/(k1+k2);tocD=todD=Math.max(0,x)}
+  const at=d=>{if(d==null||d<0)return null;for(let k=1;k<pts.length;k++)if(cum[k]>=d){const f=(d-cum[k-1])/Math.max(1e-6,cum[k]-cum[k-1]);return [pts[k-1][0]+(pts[k][0]-pts[k-1][0])*f,pts[k-1][1]+(pts[k][1]-pts[k-1][1])*f]}return null};
+  let flown=0;if(flying()&&F.pos&&L[F.act]&&L[F.act].pos&&legD(F.act)!=null)flown=Math.max(0,legD(F.act)-gc(F.pos,L[F.act].pos));
+  return {tocD,todD,flown,at}}
+function tocTodN(L,rem,crzFt){const v=vprof(L);if(!v)return {toc:null,tod:null};return {toc:v.tocD!=null?v.tocD-v.flown:null,tod:v.todD!=null?v.todD-v.flown:null}}
+function vMarks(L,P,cls,fs){const v=vprof(L);if(!v)return '';let s='';[['TOC',v.tocD],['TOD',v.todD]].forEach(([n,d])=>{if(d==null||d<=v.flown)return;if(n==='TOD'&&v.tocD===v.todD&&d===v.tocD)n='TOC/TOD';if(n==='TOC/TOD'&&s)return;const q0=v.at(d);if(!q0)return;const q=P(q0);
+  s+=`<circle cx="${q[0]}" cy="${q[1]}" r="${fs*0.32}" class="vm"/><path d="M${q[0]-fs*0.23},${q[1]-fs*0.23}L${q[0]+fs*0.23},${q[1]+fs*0.23}M${q[0]+fs*0.23},${q[1]-fs*0.23}L${q[0]-fs*0.23},${q[1]+fs*0.23}" class="vm"/><text x="${q[0]-fs*0.55}" y="${q[1]}" class="${cls}" font-size="${fs*1.05}" text-anchor="end" dominant-baseline="central">${n}</text>`});return s}
 function tocTod(L,rem,crzFt){const n=tocTodN(L,rem,crzFt);const gs=gsNow();const f=d=>d==null?'-----':d<=0?'PAST':nm(d)+'NM/'+etef(d/gs*60);return {toc:f(n.toc),tod:f(n.tod)}}
 function grossWt(fq){const Fm=fmsSet();const g=k=>+(PV.get(k)||0);if(!PV.get('bow')||fq==null)return null;return Math.round(g('bow')+fq+g('pil')+g('row')+g('bag')+g('hook')+g('str'))}
 function trackNow(L){const l=L[F.act];if(!l||!l.pos||!F.pos||gc(F.pos,l.pos)<0.05)return l&&l.crs!=null?l.crs:null;return magOf(crs(F.pos,l.pos),mv(activePlan()))}
@@ -573,14 +584,16 @@ PAGES.LAND={draw(){title('LANDING',0,2);const pl=activePlan();const B=ap(pl.rout
   lsk(s,i){const k=s+i;if(k==='R5')return openArr();if(k==='R6')return go('FPL',0);if(k==='L5'||k==='L6')return NA()}};
 
 /* ---------- MENU（エミュレーターの設定）・RADIO ---------- */
-PAGES.MENU={draw(){title('MENU');put(row(1),0,'<SIMULATOR (EMU)');put(row(2),0,'<MESSAGES');put(row(3),0,'<KEY HELP');put(row(4),0,'<NAV IDENT');
-    put(lab(5),1,'FLT PLAN','w');put(row(5),0,'<'+(F.link?'LINKED TO APP':'PRACTICE ONLY'),F.link?'g':'a')},
-  lsk(s,i){if(s!=='L')return;if(i===1)go('SIM');else if(i===2)go('MSG');else if(i===3)go('HELP');else if(i===4)go('IDENT');else if(i===5)toggleLink()}};
+// MCDU MENU（マニュアル 3-11：整備と状態の情報へ入るページ）
+PAGES.MENU={draw(){title('MCDU MENU');put(row(1),0,'<FMS 1','w');put(lab(1),1,'ACTIVE','g');put(row(2),0,'<DATALINK','w');put(row(3),0,'<FMS MAINTENANCE','w');put(row(4),0,'<NAV IDENT','w');put(row(5),0,'<MCDU STATUS','w')},
+  lsk(s,i){if(s!=='L')return;if(i===1)go('FPL',0);else if(i===2)go('DLK');else if(i===3)go('MAINT',0);else if(i===4)go('IDENT');else if(i===5)go('MCDUST')}};
+PAGES.MCDUST={draw(){title('MCDU STATUS');put(lab(1),1,'MCDU','w');put(row(1),0,'MCDU 1  NORMAL','g');put(lab(2),1,'FMS','w');put(row(2),0,'FMS 1   '+(F.opm||'SINGLE'),'g');put(lab(3),1,'DISPLAY','w');put(row(3),0,'BRT AUTO','g');put(row(6),0,'<MENU','w')},
+  lsk(s,i){if(s==='L'&&i===6)go('MENU')}};
 PAGES.MSG={draw(){title('MESSAGES');F.msgs.slice(0,5).forEach((m,k)=>{put(row(k+1),0,pad(m.t,18),'a');putR(lab(k+1),new Date(m.at).toISOString().slice(11,16)+'Z ','w')});if(!F.msgs.length)put(row(1),0,'NO MESSAGES','w');
-    put(row(6),0,'<MENU');putR(row(6),'CLEAR>')},
-  lsk(s,i){if(i===6){if(s==='L')go('MENU');else{F.msgs=[];draw()}}}};
+    put(row(6),0,'<FLT PLAN');putR(row(6),'CLEAR>')},
+  lsk(s,i){if(i===6){if(s==='L')go('FPL',0);else{F.msgs=[];draw()}}}};
 PAGES.HELP={draw(){title('KEY HELP');const t=['WPT: TYPE + LSK(INSERT)','AWY: Y11.AGRIS + LSK','DEL + LSK = DELETE','ALT: /9000A + RIGHT LSK','DIR + LSK = DIRECT TO','HOLD: DIR,<PATTERN,<HOLD'];
-    t.forEach((x,k)=>put(row(k+1)-1,0,x,'w'));put(row(6),0,'<MENU')},lsk(s,i){if(i===6&&s==='L')go('MENU')}};
+    t.forEach((x,k)=>put(row(k+1)-1,0,x,'w'));put(row(6),0,'<FLT PLAN')},lsk(s,i){if(i===6&&s==='L')go('FPL',0)}};
 PAGES.RADIO={draw(){title('RADIO');putC(row(2),'NOT AVAILABLE','a');putC(row(3),'IN EMULATOR','a')},lsk(){}};
 function toggleLink(){if(F.link){F.own=appPlan();F.link=false}else{F.link=true}F.mod=null;saveF();draw();
   toast(F.link?'FMS の計画をアプリの計画と連動させました':'FMS の計画を練習用に切り離しました（アプリの計画は変わりません）')}
@@ -955,11 +968,15 @@ function draw(){if(!F.open)return;blank();const P=PAGES[F.page]||PAGES.FPL;try{P
     for(let i=0;i<W;i++){if(r.k[i]!==cur){flush();cur=r.k[i]}buf+=r.c[i]}flush();return `<div class="ln${r.s?' sm':''}${ri===13?' spd':''}">${h}</div>`}).join('');
   $('fmsScr').innerHTML=html;lskAlign();
   const lb=$('fmsLink');if(lb){lb.textContent=F.link?'計画：アプリと連動':'計画：練習用';lb.classList.toggle('on',!F.link)}
-  mapDraw();}
+  simUI();mapDraw();}
 // 画面の幅いっぱいに 24 文字が入るよう、文字の大きさを合わせる
 function fitScr(){const sc=$('fmsScr');if(!sc)return;sc.style.fontSize='';const cs=getComputedStyle(sc);const avail=sc.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
   const m=document.createElement('span');m.textContent='M'.repeat(W);m.style.cssText='position:absolute;visibility:hidden;white-space:pre;letter-spacing:.02em';sc.appendChild(m);const mw=m.getBoundingClientRect().width;m.remove();
   if(mw>0&&avail>0){const fs=Math.max(11,Math.min(44,parseFloat(cs.fontSize)*avail/mw*0.985));sc.style.fontSize=fs.toFixed(2)+'px'}}
+function simUI(){const r=$('fmsRun');if(!r)return;r.textContent=F.sim.run?'■ 停止':'▶ 開始';r.classList.toggle('on',F.sim.run);r.disabled=F.src!=='SIM';
+  document.querySelectorAll('#fmsSrc button').forEach(b=>b.classList.toggle('on',b.dataset.s===F.src));document.querySelectorAll('#fmsRate button').forEach(b=>{b.classList.toggle('on',+b.dataset.x===F.sim.x);b.disabled=F.src!=='SIM'});
+  const g=$('fmsGs');if(document.activeElement!==g){g.value=F.sim.gs||'';g.placeholder=String(Math.round(+PV.get('tas')||120))}
+  const L=legs();const t=L[F.act];const rem=remain(L,F.pos);$('fmsSt').textContent=(F.src==='SIM'?(F.sim.run?'飛行中 ×'+F.sim.x:'停止中'):'端末の GPS')+'　TO '+(t?t.id:'----')+(rem.to!=null?' '+nm(rem.to)+'NM':'')+'　GS '+Math.round(gsNow())+'kt'}
 function lskAlign(){const sc=$('fmsScr');if(!sc)return;const ln=sc.children;document.querySelectorAll('#fms .fz-lsks').forEach(col=>{const cb=col.getBoundingClientRect();
   col.querySelectorAll('.lsk').forEach((b,i)=>{const el=ln[(i+1)*2];if(!el)return;const r=el.getBoundingClientRect();const h=Math.max(30,Math.min(46,r.height*1.9));b.style.top=(r.top+r.height/2-cb.top-h/2)+'px';b.style.height=h+'px'})})}
 /* ---------- MFD 風の地図 ---------- */
@@ -976,7 +993,7 @@ function mapDraw(){const sv=$('fmsMap');if(!sv)return;const box=sv.getBoundingCl
   let s='';
   [1,0.5].forEach(f=>{s+=`<circle cx="${cx}" cy="${cy}" r="${F.rng*f*sc}" class="rr"/>`;s+=`<text x="${cx+F.rng*f*sc*0.71+3}" y="${cy-F.rng*f*sc*0.71-3}" class="rl">${F.rng*f}</text>`});
   {const sp0=staticPath(A);if(sp0){const k=missIdx(A,sp0);s+=`<path d="${pathD(sp0.pts,P,0,k)}" class="fp"/>`;if(k<sp0.pts.length-1)s+=`<path d="${pathD(sp0.pts,P,k,sp0.pts.length-1)}" class="ms"/>`}}
-  s+=patShapes(A,P,'hl','hl on');
+  s+=patShapes(A,P,'hl','hl on');s+=vMarks(A,P,'vt',12);
   // 代替飛行場
   const pl=activePlan();const ba=ap(pl.route.dst),aa=ap(pl.route.alt);if(ba&&aa){const a=P(ba.p),b=P(aa.p);s+=`<path d="M${pt(a)}L${pt(b)}" class="ms"/><text x="${b[0]+8}" y="${b[1]+4}" class="fl mi">${esc(pl.route.alt)}</text>`}
   if(Lm){let e='';Lm.forEach(l=>{if(!l.pos||l.seg==='MISS')return;e+=(e?'L':'M')+pt(P(l.pos))});if(e)s+=`<path d="${e}" class="md"/>`}
@@ -1018,8 +1035,7 @@ function arcDraw(sv,w,h){const A=legs();const pl=activePlan();const v=mv(pl);con
   if(F.dto&&F.dto.i===F.act){const q=P(F.dto.from);g+=`<text x="${q[0]+fs*0.7}" y="${q[1]-fs*0.2}" class="ac-am" font-size="${fs*1.2}">${F.vec&&F.vec.i===F.act?'VECTORS':'DIRECT'}</text>`}
   else if(A[F.act-1]&&A[F.act-1].pos&&flying()){const q=P(A[F.act-1].pos);g+=`<text x="${q[0]+fs*0.7}" y="${q[1]-fs*0.2}" class="ac-am" font-size="${fs*1.1}">${esc(A[F.act-1].id)}</text>`}
   // TOC・TOD
-  const rem=remain(A,own);const tt=tocTodN(A,rem,lvlFt(PV.get('lvl'))||5000);const along=dd=>{if(dd==null||dd<=0)return null;let p=own;for(let i=F.act;i<A.length;i++){const l=A[i];if(!l.pos)continue;const seg=gc(p,l.pos);if(dd<=seg)return dest(p,crs(p,l.pos),dd);dd-=seg;p=l.pos}return null};
-  [['TOC',tt.toc],['TOD',tt.tod]].forEach(([n,dd])=>{const q0=along(dd);if(!q0)return;const q=P(q0);g+=`<text x="${q[0]-fs*0.9}" y="${q[1]+fs*0.4}" class="ac-tx" font-size="${fs*1.1}" text-anchor="end" dominant-baseline="central">⊗${n}</text>`});
+  const rem=remain(A,own);g+=vMarks(A,P,'ac-tx',fs);
   // waypoint（4 つ角の星）
   const star=(x,y,r)=>`M${x},${y-r}L${x+r*0.28},${y-r*0.28}L${x+r},${y}L${x+r*0.28},${y+r*0.28}L${x},${y+r}L${x-r*0.28},${y+r*0.28}L${x-r},${y}L${x-r*0.28},${y-r*0.28}Z`;
   A.forEach((l,i)=>{if(!l.pos||l.hidden||(l.tmp==='srch'&&l.id!=='SP001'&&i!==F.act)||(i<F.act&&!(i===F.act-1&&!F.dto)))return;if(l.seg==='MISS'&&!F.missAct&&false)return;const q=P(l.pos);if(Math.hypot(q[0]-cx,q[1]-cy)>R*1.02)return;const on=i===F.act;const c=on?'ac-mg':(l.seg==='MISS'&&!F.missAct?'ac-cy':'ac-wt');
@@ -1058,7 +1074,14 @@ function build(){if(document.getElementById('fms'))return;
     <div class="fz-fk">${K('PERF','PERF')}${K('NAV','NAV')}${K('PREV','PREV')}${K('FPL','FPL')}${K('PROG','PROG')}${K('DIR','DIR')}${B()}
       ${K('MENU','MENU')}${K('DLK','DLK')}${K('NEXT','NEXT')}${B()}${B()}${K('RADIO','RADIO')}${B()}</div>
     <div class="fz-kp"><div class="fz-alg">${alpha}</div><div class="fz-nu"><div class="fz-nug">${num}</div><div class="fz-spc">${K('+/-','+/−','nu')}${K('/','/','nu')}</div></div></div></div>
-    <div class="fz-mfd"><svg id="fmsMap" aria-label="FMS の経路の地図"></svg><div class="fz-rng"><button type="button" data-r="-" aria-label="縮小">−</button><button type="button" data-r="+" aria-label="拡大">＋</button><button type="button" data-r="v" id="fmsView" aria-label="ARC 表示／計画全体（北が上）">PLAN</button></div></div>
+    <div class="fz-right"><div class="fz-mfd"><svg id="fmsMap" aria-label="FMS の経路の地図"></svg><div class="fz-rng"><button type="button" data-r="-" aria-label="縮小">−</button><button type="button" data-r="+" aria-label="拡大">＋</button><button type="button" data-r="v" id="fmsView" aria-label="ARC 表示／計画全体（北が上）">PLAN</button></div></div>
+    <div class="fz-sim" aria-label="エミュレーターの操作（実機にはない欄）"><div class="fz-sh"><b>エミュレーター操作</b><small>実機にはない欄です</small></div>
+      <div class="fz-sr"><div class="fz-seg" id="fmsSrc"><button type="button" data-s="SIM">模擬飛行</button><button type="button" data-s="GPS">端末の GPS</button></div>
+        <button type="button" id="fmsRun" class="fz-run">▶ 開始</button>
+        <div class="fz-seg" id="fmsRate">${[1,4,16,64].map(x=>`<button type="button" data-x="${x}">×${x}</button>`).join('')}</div></div>
+      <div class="fz-sr"><label class="fz-gs">対地速度 <input id="fmsGs" type="number" inputmode="numeric" min="30" max="300" step="5"> kt</label>
+        <button type="button" id="fmsRst">出発地に戻す</button><button type="button" id="fmsMsgB">メッセージ</button><button type="button" id="fmsHelpB">操作のヒント</button></div>
+      <div class="fz-st" id="fmsSt"></div></div></div>
     <div class="fz-log" id="fmsLog" hidden><div class="fz-lh"><b>操作ログ</b><span class="fz-cnt"></span><button type="button" id="fmsLogCp">コピー</button><button type="button" id="fmsLogClr">消す</button><button type="button" id="fmsLogX">閉じる</button></div><div class="fz-lg"></div></div></div>`;
   document.body.appendChild(el);
   let lp=null;
@@ -1076,7 +1099,12 @@ function build(){if(document.getElementById('fms'))return;
   $('fmsLogClr').onclick=()=>{F.log=[];F.t0=null;logDraw()};
   $('fmsLogCp').onclick=()=>{const t0=F.t0||0;const t=F.log.map(x=>{const s=Math.round((x.t-t0)/1000);return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}\t${KN[x.k]||x.k}\t${x.p}\t${x.sp||''}`}).join('\n');
     try{navigator.clipboard.writeText(t).then(()=>toast('操作ログをコピーしました'))}catch(e){}};
-  document.addEventListener('keydown',e=>{if(!F.open||e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
+  $('fmsSrc').onclick=e=>{const b=e.target.closest('button');if(!b)return;F.src=b.dataset.s;saveF();srcApply();if(F.src==='SIM'&&!F.pos){const L=legs();if(L[0]&&L[0].pos)F.pos=L[0].pos.slice()}draw()};
+  $('fmsRun').onclick=()=>{if(F.src!=='SIM')return toast('端末の GPS で動いています。模擬飛行に切り替えると開始できます','bad');F.sim.run?simStop():simStart();draw()};
+  $('fmsRate').onclick=e=>{const b=e.target.closest('button');if(!b)return;F.sim.x=+b.dataset.x;draw()};
+  $('fmsGs').onchange=e=>{const v=+e.target.value;if(v>=30&&v<=300)F.sim.gs=v;else{F.sim.gs=null;e.target.value=''}draw()};
+  $('fmsRst').onclick=()=>{simReset()};$('fmsMsgB').onclick=()=>go('MSG');$('fmsHelpB').onclick=()=>go('HELP');
+  document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='fmsGs')return;if(!F.open||e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
     if(/^[a-zA-Z0-9]$/.test(k)){key(k.toUpperCase());e.preventDefault()}else if(k==='.'||k==='/'){key(k);e.preventDefault()}else if(k===' '){key('SP');e.preventDefault()}else if(k==='-'){key('+/-');e.preventDefault()}
     else if(k==='Backspace'){key('CLR');e.preventDefault()}else if(k==='Delete'){key('DEL');e.preventDefault()}else if(k==='PageDown'){key('NEXT');e.preventDefault()}else if(k==='PageUp'){key('PREV');e.preventDefault()}else if(k==='Escape'){close()}});
   addEventListener('resize',()=>{if(F.open){fitScr();lskAlign();mapDraw()}});}
