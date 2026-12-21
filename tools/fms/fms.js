@@ -160,7 +160,7 @@ function legLine(ln,l,i,cum,opts){const L=opts.L||legs();const isFrom=i===F.act-
   if(F.holds[l.id]&&l.seg!=='ORIG')put(row(ln),Math.min(l.id.length,6),'H','h');
   if(cum&&cum[i]!=null&&!(i===0))put(row(ln),8,tcol(cum[i]/gsNow()*60),'g');
   if(i>0){const v=F.vc[l.id]||{};const alt=v.alt||l.alt;
-    if(l.seg==='APP'&&l.role==='MAPt'&&!v.alt){const B=ap(activePlan().route.dst);putR(row(ln),(+(PV.get('ang')||3)).toFixed(1)+'°/'+String(Math.round(((B&&B.e)||0)+50)).padStart(4,'0'),'c');return}
+    if(l.seg==='APP'&&l.role==='MAPt'&&!v.alt){const B=ap(activePlan().route.dst);putR(row(ln),(+(PV.get('ang')||3)).toFixed(1)+'°/'+String(Math.round((((B&&B.e)||0)+50)/10)*10).padStart(4,'0'),'c');return}
     if(alt)putR(lab(ln),(l.seg==='SID'||l.seg==='MISS'?'CLB':(['STAR','APP'].includes(l.seg)?'DES':(i<L.length/2?'CLB':'DES')))+' ','w');
     putR(row(ln),(v.spd||'---')+'/'+(alt||'-----'),alt||v.spd?'c':'w')}}
 const PAGES={};
