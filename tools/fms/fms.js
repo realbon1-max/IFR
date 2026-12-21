@@ -13,8 +13,8 @@ const F={open:false,page:'FPL',pg:0,sp:'',msgs:[],mod:null,log:[],t0:null,dirMod
   rng:20,hideMap:false,link:true,own:null,op:{},vc:{},holds:{},pat:{},hs:null,os:null,holdExit:false,perfOk:false,etd:'',missAct:false,hp:null,ofs:'',arrSurf:''};
 window.FMS=F;
 const LS='ifr-fms';
-try{const v=JSON.parse(localStorage.getItem(LS)||'{}');['rng','hideMap','src','link','own','op','vc','holds','pat','perfOk','etd'].forEach(k=>{if(v[k]!==undefined)F[k]=v[k]})}catch(e){}
-const saveF=()=>{try{localStorage.setItem(LS,JSON.stringify({rng:F.rng,hideMap:F.hideMap,src:F.src,link:F.link,own:F.own,op:F.op,vc:F.vc,holds:F.holds,pat:F.pat,perfOk:F.perfOk,etd:F.etd}))}catch(e){}};
+try{const v=JSON.parse(localStorage.getItem(LS)||'{}');['rng','hideMap','src','link','own','op','vc','holds','pat','perfOk','etd','lastPos'].forEach(k=>{if(v[k]!==undefined)F[k]=v[k]})}catch(e){}
+const saveF=()=>{try{localStorage.setItem(LS,JSON.stringify({rng:F.rng,hideMap:F.hideMap,src:F.src,link:F.link,own:F.own,op:F.op,vc:F.vc,holds:F.holds,pat:F.pat,lastPos:F.lastPos,perfOk:F.perfOk,etd:F.etd}))}catch(e){}};
 
 /* ---------- 計画の扱い ---------- */
 const clone=o=>JSON.parse(JSON.stringify(o));
@@ -451,16 +451,24 @@ PAGES.IDENT={draw(){title('NAV IDENT');const d=new Date();const mo=['JAN','FEB',
     let e='',n='';try{e=AIRAC_EFF;n=AIRAC_NEXT}catch(x){}putR(row(1),e?pad(dt(e).slice(0,5),5)+' '+dt(n).slice(0,5)+'/'+dt(n).slice(-2):'-----','g');
     put(lab(2),1,'UTC','w');put(row(2),0,String(d.getUTCHours()).padStart(2,'0')+String(d.getUTCMinutes()).padStart(2,'0')+'z','c');
     put(lab(3),1,'SW','w');put(row(3),0,'EMULATOR','g');putR(lab(3),'NDB ','w');putR(row(3),'JAPAN AIP','g');
-    put(row(6),0,'<MAINTENANCE','w');putR(row(6),'POS INIT>','w')},
+    put(row(6),0,'<MAINTENANCE','w');putR(row(6),'POS INIT>','w');if(!F.posOk)put(row(6),W-9,'POS INIT','h')},
   lsk(s,i){if(i===6){if(s==='R')go('POSI');else NA()}}};
-PAGES.POSI={draw(){title('POSITION INIT');const pl=activePlan();const A=ap(pl.route.dep);
-    put(lab(1),1,'LAST POS','w');put(row(1),0,F.lastPos?llTxt(F.lastPos):'---------------','c');putR(row(1),'LOAD','w');
-    put(lab(2),1,(pl.route.dep||'----')+' REF WPT','w');put(row(2),0,A?llTxt(A.p):'---------------','c');putR(row(2),'LOAD','w');
-    put(lab(3),1,'GPS 1 POS','w');put(row(3),0,F.gpsPos?llTxt(F.gpsPos):'---------------','c');putR(row(3),'LOAD','w');
-    if(F.pos){put(lab(4),1,'FMS POS','w');put(row(4),0,llTxt(F.pos),'g')}putR(row(6),'FLT PLAN>','w')},
-  lsk(s,i){if(s!=='R')return;if(i===6)return go('FPL',0);const pl=activePlan();const A=ap(pl.route.dep);
-    const p=i===1?F.lastPos:i===2?(A&&A.p):i===3?F.gpsPos:null;if(!p)return msg(i===3?'NO GPS':'INVALID ENTRY');if(F.src==='SIM'){simStop();F.pos=p.slice();F.act=1;F.dto=null;F.hs=null}draw()}};
-const llTxt=p=>{const f=(v,P,N,d)=>{const a=Math.abs(v),D=Math.floor(a),M=(a-D)*60;return P+String(D).padStart(d,'0')+'°'+M.toFixed(2).padStart(5,'0')};return f(p[0],p[0]>=0?'N':'S','',2)+' '+f(p[1],p[1]>=0?'E':'W','',3)};
+// POSITION INIT（マニュアル 4-7・4-8）：LAST POS／近くの空港の基準点（REF WPT）／GPS 1 POS のどれかを LOAD
+function refWpt(){if(F.refWpt&&F.refWpt.p)return F.refWpt;const base=F.lastPos||F.gpsPos;
+  if(base){let best=null,bd=3;for(const k of Object.keys(DB)){const A=ap(k);if(!A||!A.p)continue;const d=gc(base,A.p);if(d<=bd){bd=d;best=k}}if(best)return {id:best,p:ap(best).p}}
+  const pl=activePlan();const A=ap(pl.route.dep);return base?null:(A?{id:pl.route.dep,p:A.p}:null)}
+function gpsOne(){if(F.src==='GPS')return F.gpsPos||null;const L=legs();return L[0]&&L[0].pos?L[0].pos:null}
+PAGES.POSI={draw(){title('POSITION INIT');const rw=refWpt();const g=gpsOne();const ld=k=>F.posLd===k?'(LOADED) ':'';
+    put(lab(1),1,'LAST POS','w');putR(lab(1),ld(1),'g');put(row(1),0,F.lastPos?llTxt(F.lastPos):'--------------','c');if(F.lastPos)putR(row(1),'LOAD>','w');
+    put(lab(2),1,(rw?rw.id:'')+' REF WPT','w');putR(lab(2),ld(2),'g');put(row(2),0,rw?llTxt(rw.p):'□□□□□','c');if(rw)putR(row(2),'LOAD>','w');
+    put(lab(3),1,'GPS 1 POS','w');putR(lab(3),ld(3),'g');put(row(3),0,g?llTxt(g):'--------------','c');if(g)putR(row(3),'LOAD>','w');
+    put(row(6),0,'<POS SENSORS','w');if(F.posOk)putR(row(6),'FLT PLAN>','w')},
+  lsk(s,i){const sp=F.sp.trim().toUpperCase();
+    if(s==='L'&&i===6)return go('SIM');if(s==='R'&&i===6&&F.posOk)return go('FPL',0);
+    if(s==='L'&&i===2&&sp){if(sp==='*DELETE*'){F.refWpt=null;F.sp='';return draw()}const A=ap(sp);const p=A?A.p:fixPos(sp);if(!p)return msg('NOT IN DATA BASE');F.refWpt={id:sp,p};F.sp='';return draw()}
+    if(s!=='R'||i>3)return;const rw=refWpt();const p=i===1?F.lastPos:i===2?(rw&&rw.p):gpsOne();if(!p)return;
+    if(F.src==='SIM'){simStop();F.pos=p.slice();F.act=1;F.dto=null;F.hs=null;F.os=null;F.hdgT=null}F.posOk=true;F.posLd=i;draw()}};
+const llTxt=p=>{const f2=(v,P,d)=>{const a=Math.abs(v),D=Math.floor(a);let M=Math.round((a-D)*600)/10;let DD=D;if(M>=60){M=0;DD++}return P+String(DD).padStart(d,'0')+'°'+M.toFixed(1).padStart(4,'0')};return f2(p[0],p[0]>=0?'N':'S',2)+' '+f2(p[1],p[1]>=0?'E':'W',3);const f=(v,P,N,d)=>{const a=Math.abs(v),D=Math.floor(a),M=(a-D)*60;return P+String(D).padStart(d,'0')+'°'+M.toFixed(2).padStart(5,'0')};return f(p[0],p[0]>=0?'N':'S','',2)+' '+f(p[1],p[1]>=0?'E':'W','',3)};
 
 /* ---------- 模擬の位置（エミュレーター専用） ---------- */
 PAGES.SIM={draw(){title('POS SENSORS (EMU)');const p=F.pos;
@@ -591,7 +599,7 @@ function simTick(){const L=legs();if(!F.pos||!L[F.act]||!L[F.act].pos){simStop()
     const st={pos:F.pos,hdg:F.hdgT,act:F.act,from:F.dto&&F.dto.i===F.act?F.dto.from:null};
     const r=guide(st,L,gs,dt);F.pos=st.pos;F.hdgT=st.hdg;
     if(r==='seq'){if(F.dto&&F.dto.i===F.act)F.dto=null;const l=L[F.act];if(F.holds[l.id]&&!F.hs&&!l.tmp){F.hs={i:F.act,s:0};F.pos=l.pos.slice();continue}if(!advance(L))break}}
-  F.lastPos=F.pos&&F.pos.slice();draw()}
+  F.lastPos=F.pos&&F.pos.slice();if(Math.random()<0.05)saveF();draw()}
 function advance(L){const n=L[F.act+1];F.seqT=F.seqT||{};if(L[F.act])F.seqT[L[F.act].id]=Date.now();if(n&&(n.seg!=='MISS'||F.missAct)){F.act++;F.vec=null;return true}simStop();msg(L[F.act]&&L[F.act].role==='MAPt'?'MAP REACHED':'END OF FLT PLAN');return false}
 function srcApply(){if(F.src==='GPS'){simStop();if(!F.gpsW&&navigator.geolocation){F.gpsW=navigator.geolocation.watchPosition(g=>{F.gpsPos=[g.coords.latitude,g.coords.longitude];F.pos=F.gpsPos.slice();F.gpsGs=g.coords.speed!=null?g.coords.speed*1.94384:null;gpsSeq();draw()},()=>msg('NO GPS'),{enableHighAccuracy:true,maximumAge:2000})}}
   else if(F.gpsW!=null){navigator.geolocation.clearWatch(F.gpsW);F.gpsW=null}}
@@ -756,9 +764,9 @@ function build(){if(document.getElementById('fms'))return;
     else if(k==='Backspace'){key('CLR');e.preventDefault()}else if(k==='Delete'){key('DEL');e.preventDefault()}else if(k==='PageDown'){key('NEXT');e.preventDefault()}else if(k==='PageUp'){key('PREV');e.preventDefault()}else if(k==='Escape'){close()}});
   addEventListener('resize',()=>{if(F.open){fitScr();lskAlign();mapDraw()}});}
 function pgReady(){if(window.PGEO)return;if(window.fmPgLoad)window.fmPgLoad();let n=0;const t=setInterval(()=>{if(window.PGEO||++n>40){clearInterval(t);if(window.PGEO)draw()}},250)}
-function open(){build();pgReady();F.open=true;$('fms').hidden=false;document.documentElement.classList.add('fms-on');$('fmsHide').classList.toggle('on',F.hideMap);srcApply();fitScr();
+function open(){build();pgReady();F.open=true;$('fms').hidden=false;document.documentElement.classList.add('fms-on');$('fmsHide').classList.toggle('on',F.hideMap);srcApply();fitScr();if(!F.posOk){F.page='IDENT';F.pg=0}
   if(!F.pos&&F.src==='SIM'){const L=legs();if(L[0]&&L[0].pos)F.pos=L[0].pos.slice();F.act=Math.min(1,Math.max(0,L.length-1))}draw()}
-function close(){F.open=false;simStop();if(F.gpsW!=null){navigator.geolocation.clearWatch(F.gpsW);F.gpsW=null}const e=$('fms');if(e)e.hidden=true;document.documentElement.classList.remove('fms-on')}
+function close(){F.open=false;if(F.pos){F.lastPos=F.pos.slice();saveF()}simStop();if(F.gpsW!=null){navigator.geolocation.clearWatch(F.gpsW);F.gpsW=null}const e=$('fms');if(e)e.hidden=true;document.documentElement.classList.remove('fms-on')}
 window.fmsOpen=open;window.fmsLegs=()=>legs();
 function addBtn(){const fb=document.getElementById('fmBtn');if(!fb||document.getElementById('fmsBtn'))return;const b=document.createElement('button');b.className='sub';b.id='fmsBtn';b.type='button';b.innerHTML='<svg class="hic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h3M14 15h2"/></svg><span class="bl">FMS</span>';b.title='FMS エミュレーター（練習・ブリーフィング用）';b.onclick=open;fb.parentNode.insertBefore(b,fb.nextSibling)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addBtn);else addBtn();setTimeout(addBtn,800);
