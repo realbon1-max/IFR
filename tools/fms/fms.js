@@ -418,14 +418,14 @@ PAGES.ARR={draw(){const pl=plan(),P=pl.proc;title('ARRIVAL');putR(lab(1),'AIRPOR
     put(row(3),0,'<STAR','w');if(P.star&&P.arrMode==='star'){const E=entriesFor(ap(pl.route.dst).star,P.star);const e=[...E.rw,...E.tr][P.starE];const tn=e&&(e[10]||'');put(lab(4),1,pad((tn&&!/ARRIVAL/.test(tn)?tn+'.':'')+P.star.replace(/-RNAV$/,''),22),'g')}
     put(row(6),0,'<REVIEW','w');putR(row(6),'ACTIVATE>','w')},
   lsk(s,i){const sp=F.sp.trim();if(s==='R'){if(i===6)activate();return}
-    if(sp==='*DELETE*'){const P=pend().proc;if(i===2){P.app='';if(!P.star)P.arrMode='star'}else if(i===3){P.star='';P.starE=0;P.arrMode=P.app?'full':'star'}F.sp='';return draw()}
+    if(sp==='*DELETE*'){const P=pend().proc;if(i===1){F.arrSurf='';const A=ap(plan().route.dst);const x=(A.iac||[]).find(q=>q.n===P.app);if(x){P.app='';if(!P.star)P.arrMode='star'}}else if(i===2){P.app='';if(!P.star)P.arrMode='star'}else if(i===3){P.star='';P.starE=0;P.arrMode=P.app?'full':'star'}F.sp='';return draw()}
     if(i===1)go('ASURF');else if(i===2)go('APPR');else if(i===3)go('STAR');else if(i===6)review('ARR')}};
 PAGES.ASURF={draw(){const pl=plan(),A=ap(pl.route.dst);const rw=(A&&A.rw||[]).map(r=>({t:r.id,v:r.id}));pages(Math.max(1,Math.ceil(rw.length/4)));
     title(pl.route.dst+' SURFACES',F.pg,F._pages);put(lab(1),1,'RUNWAY','w');putR(lab(1),'HELIPAD ','w');F._o={};
-    for(let k=0;k<4;k++){const o=rw[F.pg*4+k];if(!o)break;put(row(k+1),0,'<'+o.t,o.v===arrRw(pl)?'g':'w');F._o['L'+(k+1)]=o}putR(row(6),'ARRIVAL>','w')},
+    const act=arrRw(activePlan());for(let k=0;k<4;k++){const o=rw[F.pg*4+k];if(!o)break;const sel=o.v===arrRw(pl);put(row(k+1),0,'<'+o.t+(sel&&F.mod&&o.v!==act?' (SEL)':o.v===act?' (ACT)':''),sel?'g':'w');F._o['L'+(k+1)]=o}putR(row(6),'ARRIVAL>','w')},
   lsk(s,i){if(s==='R'&&i===6)return go('ARR');const o=F._o[s+i];if(!o)return;const pl=pend();const A=ap(pl.route.dst);const x=(A.iac||[]).find(q=>q.n===pl.proc.app);
     if(x&&x.rw!==o.v){pl.proc.app='';if(!pl.proc.star)pl.proc.arrMode='star'}F.arrSurf=o.v;go('ARR')}};
-PAGES.APPR={draw(){const pl=plan(),A=ap(pl.route.dst);const o=(A&&A.iac||[]).map(x=>({t:appType(x.n).replace(/\s+/g,''),sub:x.rw,v:x.n}));pages(Math.max(1,Math.ceil(o.length/10)));
+PAGES.APPR={draw(){const pl=plan(),A=ap(pl.route.dst);const sf=F.arrSurf;const o=(A&&A.iac||[]).filter(x=>!sf||String(x.rw)===String(sf)).map(x=>({t:appType(x.n).replace(/\s+/g,''),sub:x.rw,v:x.n}));pages(Math.max(1,Math.ceil(o.length/10)));
     title(pl.route.dst+' APPROACH',F.pg,F._pages);F._o={};
     for(let k=0;k<10;k++){const q=o[F.pg*10+k];if(!q)break;const side=k<5?'L':'R';const ln=1+(k%5);const on=q.v===pl.proc.app;
       if(side==='L'){put(row(ln),0,'<'+pad(q.t,10),on?'g':'w');put(lab(ln+1),1,q.sub,on?'g':'w')}else{putR(row(ln),pad(q.t,10)+'>',on?'g':'w');putR(lab(ln+1),q.sub+' ',on?'g':'w')}F._o[side+ln]=q}
