@@ -8,7 +8,7 @@
 作り直し：アプリをローカルで開ける状態にして `node build.js http://localhost:8765/`（../../uncertain.js を書く）。
 hoistops/ifr にも check.html と uncertain.js をコピーする。
 
-# 回帰テスト（変更のたびに必ず通す）
+# 回帰テスト（変更のたびに必ず通す。配信の前に fms_keys.js の 5 状態をすべて通すこと）
 
 - `node fms_vs_app.js http://localhost:8765/`：全飛行場・全進入・全 STAR で、FMS の進入の fix の並びがアプリの経路図の線と同じかを確かめる。
   違いが残る進入は fms_mismatch.json に書き出し、build.js で照合ページの「不確定」に入る。NG の数が増えたら配信しない。

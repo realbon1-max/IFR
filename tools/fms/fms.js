@@ -527,6 +527,11 @@ PAGES.RAIM={draw(){title('PREDICTIVE RAIM');const R=raimS();const pl=activePlan(
       else if(i===2){if(!(ap(sp)||fixPos(sp)))return msg('NOT IN DATA BASE');R.pid=sp}
       else{const v=+sp;if(!(v>=0.01&&v<=9.99))return msg('INVALID ENTRY');R.prnp=v}
       F.sp='';raimCalc('P');return draw()}}};
+function raimGrid(t,prns,key){const v=d=>raimAt(t+d*60000,prns,key);const P=(ln,side,txt,val)=>{const q=txt+' '+val;side==='L'?put(ln,1,q,rcol(val)):putR(ln,q+' ',rcol(val))};
+  put(lab(2),1,'-15MIN','w');put(row(2),0,v(-15),rcol(v(-15)));putR(lab(2),'+5MIN ','w');putR(row(2),v(5),rcol(v(5)));
+  P(lab(3),'L','-10',v(-10));put(row(3),0,'-5  '+v(-5),rcol(v(-5)));P(lab(3),'R','+10',v(10));putR(row(3),'+15 '+v(15),rcol(v(15)))}
+function prnPage(arr,k){put(lab(1),1,'DESELECTED SATELLITES','w');[[2,'L',0],[2,'R',1],[3,'L',2],[3,'R',3]].forEach(([ln,sd,j])=>{put(lab(ln),sd==='L'?1:13,'PRN','w');const t=arr[j]?String(arr[j]).padStart(2,'0'):'--';sd==='L'?put(row(ln),0,t,'c'):putR(row(ln),t,'c')})}
+function prnLsk(arr,k,s,i){if(i!==2&&i!==3)return;const j=(i-2)*2+(s==='R'?1:0);const sp=F.sp.trim();if(!sp)return;if(sp==='*DELETE*')arr[j]='';else{const n=+sp;if(!(n>=1&&n<=32&&/^\d+$/.test(sp)))return msg('INVALID ENTRY');arr[j]=String(n)}F.sp='';raimCalc(k);draw()}
 PAGES.DRAIM={draw(){pages(2);title('DESTINATION RAIM',F.pg,2);const R=raimS();const pl=activePlan();
     if(F.pg===0){const e=raimEta();put(lab(1),1,'DEST','w');put(row(1),0,pl.route.dst||'----','c');putR(lab(1),'ETA  RAIM ','w');
       if(raimBusy('D')){putC(row(4),'COMPUTING RAIM','w')}else if(e){const v=raimAt(e,R.prnD,'D'+pl.route.dst);putR(row(1),zt(e)+' '+v,rcol(v));raimGrid(e,R.prnD,'D'+pl.route.dst)}else putR(row(1),'----Z','w')}
