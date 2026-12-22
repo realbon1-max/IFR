@@ -114,15 +114,8 @@ html.fms-on,html.fms-on body{overflow:hidden}
   #fms .fz-bar>*{flex:0 0 auto}#fms .fz-bar .sp{display:none}
   #fms .fz-bar b{font-size:14px}
   #fms .fz-bar button{min-height:36px;padding:0 10px;font-size:12.5px;white-space:nowrap}
-  /* MCDU の画面（LSK 付き）は上に残し、下へスクロールするとキーの代わりに地図が見える */
-  #fms .fz-body{gap:0}
-  #fms .fz-mcdu{display:contents}
-  #fms .fz-bez,#fms .fz-fk,#fms .fz-kp{background:#33383e;padding:8px 10px;max-width:560px;width:100%;margin:0 auto;box-sizing:border-box}
-  #fms .fz-bez{position:sticky;top:0;z-index:3;border-radius:14px 14px 0 0;box-shadow:0 6px 10px -6px #000c}
-  #fms .fz-fk{padding-top:4px}
-  #fms .fz-kp{border-radius:0 0 14px 14px;margin-bottom:8px}
+  /* エミュレーターの欄は地図の下へ畳んで置く（MCDU のすぐ下に地図） */
   #fms .fz-sim{order:0}
-  #fms .fz-mfd{flex:0 0 max(260px,calc(100dvh - var(--fzScrH,330px) - var(--fzBarH,48px) - 70px))}
   #fms .fz-qk{display:inline-flex}
   #fms .fz-rng button{min-width:44px}
   #fms .fz-sim .fz-sh{cursor:pointer;min-height:32px;align-items:center}
