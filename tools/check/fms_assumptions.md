@@ -20,7 +20,7 @@
 - 選択肢は進入のミニマ表から作る：LPV/LP の行があれば LPV、LNAV/VNAV か LNAV の行があれば LNAV/VNAV（マニュアル p.379：LNAV の MDA もこの種類で飛ぶ）、RNP AR は「RNP 0.xx」の行ごと。
 - 初期値：LPV があれば LPV（p.377）。なければ最も低いミニマの RNP 値（p.389）。DA の比較は H 区分（なければ A 区分）の数値で行う（推定）。
 - LPV を選んだときの RNP 値は 0.30 と表示（推定。LPV は角度の偏位で飛ぶので実機の表示は不明）。
-- LPV のチャンネル番号（p.378）はアプリにデータがないため表示しない。
+- LPV のチャンネル番号（p.378）：AIP の進入チャートの「MSAS CH」と FAS DATA BLOCK の Reference path ID を、ARRIVAL の 5R（LPV CH/REF）と APPROACH MINIMA TYPE に表示（2026-12-22。表示位置は推定）。LP だけの進入（RJDA）は LP と表示。
 - 選んだ RNP 値は、進入中の RNP（PROGRESS の RNP=）に使う。
 - PREDICT LPV UNAVAIL：LPV 選択中、FAF より手前の進入区間で、5 分先の目的地 RAIM 予測が UNAVAIL なら 1 回だけ出す（p.380 の条件を模擬）。
 

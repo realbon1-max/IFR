@@ -49,7 +49,7 @@
 | FLIGHT SUMMARY・FLIGHT SUMMARY OUTPUT | ◎ | MCDU ON で着陸 15 秒後に自動表示、STORAGE ON で SAVE（テキストを保存）、PRINTER ON で PRINT |
 
 ## 7 章 SBAS（LPV）
-| APPROACH MINIMA TYPE・LPV/LNAV/VNAV の選択・LPV の警報 | ○ | 2026-12-22：ARRIVAL 2R の RNAV MIN、選択ページ、RNP AR の RNP 値選択、PREDICT LPV UNAVAIL。LPV のチャンネル番号はデータがないため出さない |
+| APPROACH MINIMA TYPE・LPV/LNAV/VNAV の選択・LPV の警報 | ○ | 2026-12-22：ARRIVAL 2R の RNAV MIN、選択ページ、RNP AR の RNP 値選択、PREDICT LPV UNAVAIL。LPV のチャンネル番号と Reference path ID（AIP の FAS データ、51 進入すべて）を表示 |
 
 ## 8 章 RNP
 | RNP SETTINGS・RNP 表示・EPU・RNP のメッセージ | ○ | |
