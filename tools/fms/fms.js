@@ -891,7 +891,7 @@ PAGES.AIRD={draw(){title('AIR DATA');const alt=lvlFt(PV.get('lvl'))||0;const tas
 
 /* --- SEARCH・SUSPEND・INTERCEPT --- */
 PAGES.SRCH={draw(){title('SEARCH PATTERNS');['SQUARE','SECTOR','LADDER','PARALLEL'].forEach((t,k)=>put(row(k+1),0,'<'+t,'w'));put(row(6),0,'<CANCEL','w')},
-  lsk(s,i){if(s!=='L')return;if(i===6){X.sr=null;return go('FPL',0)}const t=['SQUARE','SECTOR','LADDER','PARALLEL'][i-1];if(!t||!X.sr)return;Object.assign(X.sr,{t,dir:'R',sp:t==='PARALLEL'?1:2,w:t==='SECTOR'?30:t==='PARALLEL'?6:2,len:t==='SECTOR'?10:t==='SQUARE'?16:10,spd:90});go('SRCHD')}};
+  lsk(s,i){if(s!=='L')return;if(i===6){X.sr=null;return go('FPL',0)}const t=['SQUARE','SECTOR','LADDER','PARALLEL'][i-1];if(!t||!X.sr)return;Object.assign(X.sr,{t,dir:'R',sp:t==='PARALLEL'||t==='LADDER'?1:2,w:t==='SECTOR'?30:t==='PARALLEL'||t==='LADDER'?6:2,len:t==='SECTOR'?10:t==='SQUARE'?16:10,spd:90});go('SRCHD')}};
 PAGES.SRCHD={draw(){const r=X.sr;if(!r||!r.t){F.page='SRCH';return PAGES.SRCH.draw()}title(r.t+' SEARCH');put(lab(1),1,'START POS','w');put(row(1),0,r.id,'w');put(lab(2),1,'TURN DIR','w');put(row(2),0,'<','w');put(row(2),1,'LEFT',r.dir==='L'?'g':'w');put(row(2),6,'RIGHT',r.dir==='R'?'g':'w');
     putR(lab(2),(r.t==='LADDER'||r.t==='PARALLEL'?'PTRN TRK':'INIT TRK')+' ','w');putR(row(2),d3(r.trk)+'°','c');
     const lbl={SQUARE:['SPACE<--LEG-->INIT LEN','MAX RADIUS'],SECTOR:['RADIAL SPACE    ANGLE','RADIUS'],LADDER:['LEG SPACE  PTRN WIDTH','PTRN LENGTH'],PARALLEL:['LEG SPACE  PTRN WIDTH','PTRN LENGTH']}[r.t];
@@ -907,8 +907,11 @@ PAGES.SRCHD={draw(){const r=X.sr;if(!r||!r.t){F.page='SRCH';return PAGES.SRCH.dr
 function srchPts(S,o,v){const T=(o.trk+v+360)%360;const sg=o.dir==='L'?-1:1;const P=[];let p=S;
   if(o.t==='SQUARE'){let h=T,len=o.sp,k=0;while(P.length<40){p=dest(p,h,len);P.push(p);if(gc(S,p)>o.len)break;h=(h+90*sg+360)%360;k++;if(k%2===0)len+=o.sp}}
   else if(o.t==='SECTOR'){let h=T;for(let k=0;k<9;k++){p=dest(p,h,o.len);P.push(p);h=(h+120*sg+360)%360;if(k%3===2)h=(h+o.w*sg+360)%360}}
-  else if(o.t==='LADDER'){const n=Math.max(1,Math.floor(o.len/o.sp));let side=1;for(let k=0;k<=n;k++){p=dest(p,(T+90*sg*side+360)%360,o.w);P.push(p);if(k<n){p=dest(p,T,o.sp);P.push(p)}side=-side}}
-  else{const n=Math.max(1,Math.floor(o.w/o.sp));let dir=1;for(let k=0;k<=n;k++){p=dest(p,dir>0?T:(T+180)%360,o.len);P.push(p);if(k<n){p=dest(p,(T+90*sg+360)%360,o.sp);P.push(p)}dir=-dir}}
+  // マニュアル 6-157〜6-163：幅は初期針路の線の左右に半分ずつ振る
+  else if(o.t==='LADDER'){const n=Math.max(1,Math.ceil(o.len/o.sp));const R=(T+90*sg+360)%360,Lh=(T-90*sg+360)%360;
+    p=dest(p,R,o.w/2);P.push(p);let side=-1;for(let k=0;k<n;k++){p=dest(p,T,o.sp);P.push(p);p=dest(p,side<0?Lh:R,o.w);P.push(p);side=-side}}
+  else{const n=Math.max(1,Math.floor(o.w/o.sp));const R=(T+90*sg+360)%360,Lh=(T-90*sg+360)%360;
+    p=dest(p,Lh,o.w/2);P.push(p);let dir=1;for(let k=0;k<=n;k++){p=dest(p,dir>0?T:(T+180)%360,o.len);P.push(p);if(k<n){p=dest(p,R,o.sp);P.push(p)}dir=-dir}}
   return P.slice(0,40)}
 // INTERCEPT（マニュアル 11-4〜11-9）：FROM の fix から出る方位線と、TO の fix に入る方位線の交点に *RRxx を入れる
 PAGES.INTC={draw(){const x=X.ic;if(!x){F.page='FPL';return PAGES.FPL.draw()}title('INTERCEPT');put(lab(1),1,'FROM '+x.from,'w');put(row(1),0,(x.r1!=null?d3(x.r1):'---')+'° RAD/CRS'+(x.r1==null?' OR HDG SEL>':''),x.r1!=null?'c':'w');
