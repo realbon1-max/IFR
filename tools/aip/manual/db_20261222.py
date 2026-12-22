@@ -42,3 +42,30 @@ for e in sid[2]:
     if e[0] == ['36']: e[1] = ['MBE007002', 'HAPPO']; e[8] = [None, None]
 put('DB', DB)
 open(P, 'w', encoding='utf-8').write(h); print('ok2', sid[2])
+
+# 3 回目：途中の点を waypoint にしない。チャートの旋回の線を ARCP（RW18>HAPPO：滑走路から最初の fix までの経路の形）として持たせ、
+#  計算の経路はその点を通るが fix としては HAPPO だけにする（sidCalc は最初の fix の前を 'RW'+滑走路 として ARCP を引く）
+h = open(P, encoding='utf-8').read()
+NAV = load('NAV')
+for k in ('MBE007003', 'MBE007002', 'MBE103003', 'MBE118003'): NAV['F'].pop(k, None)
+put('NAV', NAV)
+G = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'pgeo.js')
+g = open(G, encoding='utf-8').read(); g = json.loads(g[g.index('{'):].rstrip().rstrip(';'))
+a = g['RJAF']['SID|HAPPO']['L'][0][1]; la = lo = 0; pts = []
+for i in range(0, len(a), 2): la += a[i]; lo += a[i + 1]; pts.append([round(la / 1e5, 5), round(lo / 1e5, 5)])
+curve = pts[2:]            # 1・2 点目は滑走路と上昇（2700FT まで）の区間。最後の点が R007 への会合点
+arc = curve[::3]
+if arc[-1] != curve[-1]: arc.append(curve[-1])
+ARCP = load('ARCP')
+ARCP.setdefault('RJAF', {})['RW18>HAPPO'] = arc
+put('ARCP', ARCP)
+DB = load('DB')
+sid = next(q for q in DB['RJAF']['sid'] if q[0] == 'HAPPO')
+for e in sid[2]:
+    if e[0] in (['18'], ['36']): e[1] = ['HAPPO']; e[8] = [None]
+    if e[0] == ['18']:
+        # 上昇区間の長さはチャートの線（DER から旋回の始まりまで）。旋回の向きは ARCP の点で決まるので指定しない
+        import math
+        e[6] = round(math.hypot(pts[1][0] - pts[0][0], (pts[1][1] - pts[0][1]) * math.cos(math.radians(pts[0][0]))) * 60, 2); e[4] = None
+put('DB', DB)
+open(P, 'w', encoding='utf-8').write(h); print('ok3', len(arc), sid[2])
