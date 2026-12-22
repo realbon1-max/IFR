@@ -13,3 +13,5 @@ hoistops/ifr にも check.html と uncertain.js をコピーする。
 - `node fms_vs_app.js http://localhost:8765/`：全飛行場・全進入・全 STAR で、FMS の進入の fix の並びがアプリの経路図の線と同じかを確かめる。
   違いが残る進入は fms_mismatch.json に書き出し、build.js で照合ページの「不確定」に入る。NG の数が増えたら配信しない。
 - `node fas_check.js http://localhost:8765/`：LPV/LP のミニマがある進入すべてに、同じ版のチャートの MSAS チャンネルと FAS データがあるかを確かめる（NG が 1 つでもあれば配信しない）。
+
+- `node fms_buttons.js`：FMS の地図の列で ▶・×n を押しても縮尺が変わらず、−／＋は効くこと（2026-12-22 の不具合の再発防止）。

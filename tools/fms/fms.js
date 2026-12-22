@@ -1425,7 +1425,8 @@ function build(){if(document.getElementById('fms'))return;
   el.addEventListener('pointerup',e=>{const b=e.target.closest('[data-k]');document.querySelectorAll('#fms .dn').forEach(x=>x.classList.remove('dn'));if(!b)return;if(b.dataset.k==='CLR'){if(lp==='done'){lp=null;return}clearTimeout(lp);lp=null}key(b.dataset.k)});
   el.addEventListener('pointercancel',()=>{clearTimeout(lp);lp=null});
   el.addEventListener('contextmenu',e=>{if(e.target.closest('.fz-mcdu'))e.preventDefault()});
-  el.querySelector('.fz-rng').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.r==='v'){F.view=F.view==='plan'?'own':'plan';b.textContent=F.view==='plan'?'ARC':'PLAN';mapDraw();return}
+  el.querySelector('.fz-rng').onclick=e=>{const b=e.target.closest('button');if(!b||!b.dataset.r)return;// ▶・×n（同じ列の模擬飛行ボタン）は縮尺を変えない
+    if(b.dataset.r==='v'){F.view=F.view==='plan'?'own':'plan';b.textContent=F.view==='plan'?'ARC':'PLAN';mapDraw();return}
     if(b.dataset.r==='f'){F.view='plan';F.pv=null;$('fmsView').textContent='ARC';mapDraw();return}
     if(F.view==='plan'||!F.pos){planZoom(b.dataset.r==='+'?2:0.5);return}arcStep(b.dataset.r==='+'?-1:1)};
   mapGest($('fmsMap'));
@@ -1438,7 +1439,7 @@ function build(){if(document.getElementById('fms'))return;
   $('fmsLogClr').onclick=()=>{F.log=[];F.t0=null;logDraw()};
   $('fmsLogCp').onclick=()=>{const t0=F.t0||0;const t=F.log.map(x=>{const s=Math.round((x.t-t0)/1000);return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}\t${KN[x.k]||x.k}\t${x.p}\t${x.sp||''}`}).join('\n');
     try{navigator.clipboard.writeText(t).then(()=>toast('操作ログをコピーしました'))}catch(e){}};
-  $('fmsSrc').onclick=e=>{const b=e.target.closest('button');if(!b)return;F.src=b.dataset.s;saveF();srcApply();if(F.src==='SIM'&&!F.pos){const L=legs();if(L[0]&&L[0].pos)F.pos=L[0].pos.slice()}draw()};
+  $('fmsSrc').onclick=e=>{const b=e.target.closest('button');if(!b||!b.dataset.s)return;F.src=b.dataset.s;saveF();srcApply();if(F.src==='SIM'&&!F.pos){const L=legs();if(L[0]&&L[0].pos)F.pos=L[0].pos.slice()}draw()};
   $('fmsRun').onclick=()=>{if(F.src!=='SIM')return toast('端末の GPS で動いています。模擬飛行に切り替えると開始できます','bad');F.sim.run?simStop():simStart();draw()};
   $('fmsQRun').onclick=()=>$('fmsRun').click();
   $('fmsMot').onclick=()=>{motPush();draw()};$('fmsGa').onclick=()=>{if(F.mot)return motCancel(true);const L=legs();if(L.some(l=>l.seg==='MISS')&&!F.missAct){F.missAct=true;F.spdGA=true;draw()}else msg('INVALID ENTRY')};
@@ -1446,7 +1447,7 @@ function build(){if(document.getElementById('fms'))return;
   $('fmsSimH').onclick=()=>{const p=el.querySelector('.fz-sim');const o=p.classList.toggle('open');p.querySelector('.fz-tg').textContent=o?'▴ 閉じる':'▾ 開く'};
   const fzSz=()=>{const sc=el.querySelector('.fz-bez'),br=el.querySelector('.fz-bar');if(sc)el.style.setProperty('--fzScrH',sc.offsetHeight+'px');if(br)el.style.setProperty('--fzBarH',br.offsetHeight+'px')};fzSz();addEventListener('resize',()=>setTimeout(fzSz,50));setTimeout(fzSz,300);
   $('fmsQRate').onclick=()=>{const X=[1,4,16,64];F.sim.x=X[(X.indexOf(F.sim.x)+1)%X.length];draw()};
-  $('fmsRate').onclick=e=>{const b=e.target.closest('button');if(!b)return;F.sim.x=+b.dataset.x;draw()};
+  $('fmsRate').onclick=e=>{const b=e.target.closest('button');if(!b||!b.dataset.x)return;F.sim.x=+b.dataset.x;draw()};
   $('fmsGs').onchange=e=>{const v=+e.target.value;if(v>=30&&v<=300)F.sim.gs=v;else{F.sim.gs=null;e.target.value=''}draw()};
   $('fmsRst').onclick=()=>{simReset()};$('fmsMsgB').onclick=()=>go('MSG');$('fmsHelpB').onclick=()=>go('HELP');
   document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='fmsGs')return;if(!F.open||e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
