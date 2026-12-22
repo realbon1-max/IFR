@@ -615,6 +615,10 @@ function toggleLink(){if(F.link){F.own=appPlan();F.link=false}else{F.link=true}F
 /* ---------- その他のページ（マニュアルの各章に合わせた画面。データがないものは推定・空欄） ---------- */
 const X={};                                   // ページ間の受け渡し
 const navaids=()=>Object.entries(NAV.F).filter(([k,v])=>v[2]===1&&/^[A-Z]{2,3}$/.test(k));
+// 無線施設の周波数（アプリに入っている AIP の飛行場の無線施設だけ。ない局は ---.--）
+function navFreq(id,p){try{const L=(typeof AIPX!=='undefined'&&AIPX.nav||[]).filter(x=>x[0]===id&&x[4]);if(!L.length)return null;let b=L[0];if(p&&L.length>1){let bd=1e9;L.forEach(x=>{const d=gc(p,[x[2],x[3]]);if(d<bd){bd=d;b=x}})}return {f:(+b[4]).toFixed(2),ch:b[5]||'',k:b[1]}}catch(e){return null}}
+function navByFreq(f,p){try{const L=(AIPX.nav||[]).filter(x=>x[4]&&Math.abs(+x[4]-f)<0.001);if(!L.length)return null;let b=L[0],bd=1e9;if(p)L.forEach(x=>{const d=gc(p,[x[2],x[3]]);if(d<bd){bd=d;b=x}});return b[0]||null}catch(e){return null}}
+function navTune(n,id){const q=navFreq(id,F.pos);F['nav'+n]=id;F.radio['nav'+n]=q?q.f:'---.--';saveF();return q}
 function closestNav(p,n){if(!p)return [];return navaids().map(([k,v])=>({id:k,p:[v[0],v[1]],d:gc(p,[v[0],v[1]])})).sort((a,b)=>a.d-b.d).slice(0,n)}
 const mvTxt=v=>Math.abs(Math.round(v))+'°'+(v<0?'W':'E');
 const llIn=t=>{const m=String(t).replace(/\s/g,'').match(/^([NS])(\d{2})(\d{2}(?:\.\d+)?)?([EW])(\d{3})(\d{2}(?:\.\d+)?)?$/);if(!m)return null;
@@ -736,13 +740,15 @@ PAGES.VORDME={draw(){pages(2);title('VOR/DME '+(F.pg+1),F.pg,2);putR(lab(1),'BRG
 
 /* --- NAV 1／NAV 2（近い局 10）・RADIO・DATALINK --- */
 F.radio=F.radio||{com1:'118.70',com2:'121.50',nav1:'---.--',nav2:'---.--',adf:'----',xpdr:'2000'};
-PAGES.NAVT={draw(){const n=X.nv||1;title('NAV '+n);F._o={};closestNav(F.pos,10).forEach((q,k)=>{const side=k<5?'L':'R';const ln=1+(k%5);const on=(n===1?F.nav1:F.nav2)===q.id;const t=q.id+' '+q.d.toFixed(0)+'NM';
+PAGES.NAVT={draw(){const n=X.nv||1;title('NAV '+n);F._o={};closestNav(F.pos,10).forEach((q,k)=>{const side=k<5?'L':'R';const ln=1+(k%5);const on=(n===1?F.nav1:F.nav2)===q.id;const fq=navFreq(q.id,q.p);const t=q.id+' '+q.d.toFixed(0)+'NM';if(fq){if(k<5)put(lab(ln),1,fq.f,'c');else putR(lab(ln),fq.f+' ','c')}
       if(side==='L')put(row(ln),0,'<'+t,on?'g':'w');else putR(row(ln),t+'>',on?'g':'w');F._o[side+ln]=q.id});put(row(6),0,'<PROGRESS','w');putR(row(6),'TUNED>','w')},
-  lsk(s,i){const n=X.nv||1;if(i===6){if(s==='L')return go('PROG',0);return msg((n===1?F.nav1:F.nav2)||'AUTOTUNE')}const id=F._o[s+i];if(!id)return;if(n===1)F.nav1=id;else F.nav2=id;go('PROG',0)}};
+  lsk(s,i){const n=X.nv||1;if(i===6){if(s==='L')return go('PROG',0);return msg((n===1?F.nav1:F.nav2)||'AUTOTUNE')}const id=F._o[s+i];if(!id)return;const q=navTune(n,id);if(!q)msg('FREQ NOT IN DB');go('PROG',0)}};
 PAGES.RADIO={draw(){title('RADIO');const r=F.radio;put(lab(1),1,'COM 1','w');put(row(1),0,r.com1,'g');putR(lab(1),'COM 2 ','w');putR(row(1),r.com2,'g');
-    put(lab(2),1,'NAV 1','w');put(row(2),0,(F.nav1?F.nav1+' ':'')+r.nav1,'g');putR(lab(2),'NAV 2 ','w');putR(row(2),(F.nav2?F.nav2+' ':'')+r.nav2,'g');
+    put(lab(2),1,'NAV 1','w');const nf=n=>{const v=r['nav'+n];if(v&&v!=='---.--')return v;const q=F['nav'+n]&&navFreq(F['nav'+n],F.pos);return q?q.f:'---.--'};put(row(2),0,(F.nav1?F.nav1+' ':'')+nf(1),'g');putR(lab(2),'NAV 2 ','w');putR(row(2),(F.nav2?F.nav2+' ':'')+nf(2),'g');putC(row(4),'NAV: IDENT OR FREQ','w');
     put(lab(3),1,'ADF','w');put(row(3),0,r.adf,'g');putR(lab(3),'XPDR ','w');putR(row(3),r.xpdr,'g');putC(row(5),'(EMULATOR: NO AUDIO)','w')},
-  lsk(s,i){const sp=F.sp.trim();if(!sp)return;const k={L1:'com1',R1:'com2',L2:'nav1',R2:'nav2',L3:'adf',R3:'xpdr'}[s+i];if(!k)return;
+  lsk(s,i){const sp=F.sp.trim().toUpperCase();if(!sp)return;const k={L1:'com1',R1:'com2',L2:'nav1',R2:'nav2',L3:'adf',R3:'xpdr'}[s+i];if(!k)return;
+    if((k==='nav1'||k==='nav2')&&/^[A-Z]{2,4}$/.test(sp)){if(!fixPos(sp)&&!navFreq(sp))return msg('NOT IN DATA BASE');const q=navTune(k==='nav1'?1:2,sp);F.sp='';if(!q)msg('FREQ NOT IN DB');return draw()}
+    if((k==='nav1'||k==='nav2')&&/^1[01]\d\.\d{1,2}$/.test(sp)){const v=+sp;if(v<108||v>117.95)return msg('INVALID ENTRY');const n=k==='nav1'?1:2;F['nav'+n]=navByFreq(v,F.pos)||'';F.radio[k]=v.toFixed(2);F.sp='';saveF();return draw()}
     const ok=k==='xpdr'?/^[0-7]{4}$/.test(sp):k==='adf'?/^\d{3,4}(\.\d)?$/.test(sp):/^1[1-3]\d\.\d{1,3}$/.test(sp);if(!ok)return msg('INVALID ENTRY');F.radio[k]=k.startsWith('com')||k.startsWith('nav')?(+sp).toFixed(2):sp;F.sp='';draw()}};
 PAGES.DLK={draw(){title('DATALINK');put(row(1),0,'<FPL REQUEST','w');put(row(2),0,'<WEATHER REQUEST','w');put(row(3),0,'<MESSAGES','w');put(lab(5),1,'STATUS','w');put(row(5),0,'NO COMM (EMULATOR)','a')},
   lsk(s,i){if(s==='L'&&i<=3)msg('NO COMM')}};
