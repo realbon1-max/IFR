@@ -16,3 +16,5 @@ hoistops/ifr にも check.html と uncertain.js をコピーする。
 
 - `node fms_buttons.js`：FMS の地図の列で ▶・×n を押しても縮尺が変わらず、−／＋は効くこと（2026-12-22 の不具合の再発防止）。
 - `node fms_offset.js`：STAR の最初の fix へ向かう直行区間でオフセットが入り、手前で OFFSET CANCEL NEXT WPT が出て、通過で消え、STAR の中では INVALID ENTRY になること。
+- `node fms_keys.js empty|ground|enr|app|mot`：状態ごとに全ページを開き、全 LSK を 8 種類の入力で押す。例外・PAGE ERROR が 0 であること（a1_*.json に結果）。
+- `node fms_fly_all.js`：全飛行場の全進入・STAR・SID を模擬飛行で最後まで飛ばす。止まる・回り続ける・位置が壊れる・例外が 0 であること。「区間が作れない」はアプリの手順データに fix がないもの（2026-12-22 時点で 29 件：RJTY・RODN の SID、REVERSAL など、RJTF の「IAC」）。
