@@ -166,3 +166,21 @@ html.fms-on,html.fms-on body{overflow:hidden}
 #fms .k.nu{box-shadow:inset 0 1px 0 #50565d,inset 0 -2px 0 #0006,0 2px 0 #0009}
 #fms .k.al.fn2{background:linear-gradient(#34383d,#1b1e21);color:#f2f4f6}
 #fms .k .bx{display:inline-block;padding:0 .22em;border:1.5px solid #f2f4f6;border-radius:2px;line-height:1.15}
+/* カーソルの枠（RADIO） */
+#fms .kx{color:#3fe36b;outline:1.5px solid #f2f5f7;outline-offset:0}
+/* BRT／DIM のロッカー（ファンクションキーの右） */
+#fms .fz-fk{grid-template-columns:repeat(7,1fr) .82fr}
+#fms .fz-rock{grid-column:8;grid-row:1 / span 2;display:flex;flex-direction:column;border-radius:7px;overflow:hidden;border:1px solid #050607;box-shadow:0 2px 0 #0009}
+#fms .fz-rock .k.rk{flex:1;min-height:0;border:0;border-radius:0;background:linear-gradient(#3a3f45,#24282c);font-size:11.5px;letter-spacing:.04em}
+#fms .fz-rock .k.rk+.k.rk{border-top:1px solid #0b0d0f}
+/* 同心ノブ（+/− と / の下） */
+#fms .fz-knob{position:relative;width:100%;max-width:74px;aspect-ratio:1/1;justify-self:center;margin-top:4px;touch-action:none;cursor:grab;border-radius:50%;outline:none}
+#fms .fz-knob:focus-visible{box-shadow:0 0 0 2px #33d6e6}
+#fms .fz-knob .ko{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(#2b2f34 0 6deg,#15181b 6deg 12deg);box-shadow:inset 0 0 0 3px #0a0c0e,0 3px 6px #000a;border:2px solid #c9ced3}
+#fms .fz-knob .ko::after{content:'';position:absolute;inset:16%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#30353a,#121416)}
+#fms .fz-knob .ki{position:absolute;left:50%;top:50%;width:52%;height:52%;border-radius:50%;transform:translate(-50%,-50%);background:repeating-conic-gradient(#33383d 0 8deg,#1a1d20 8deg 16deg);box-shadow:0 2px 4px #000c,inset 0 0 0 2px #0b0d0f}
+#fms .fz-knob .ki::after{content:'';position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3a4045,#16191c)}
+#fms .fz-knob .ki::before{content:'';position:absolute;left:50%;top:6%;width:2px;height:22%;margin-left:-1px;background:#c9ced3;z-index:1;border-radius:1px}
+#fms .fz-nu .fz-knob{grid-column:1 / -1;justify-self:end;width:min(104px,28vw);max-width:none;margin:2px 4px 0 0}
+#fms .fz-knob .ko{border:2px solid #9aa1a8}
+#fms .fz-knob .ki{width:56%;height:56%;box-shadow:0 3px 6px #000d,inset 0 0 0 2px #0b0d0f,0 0 0 1.5px #6b7178}
