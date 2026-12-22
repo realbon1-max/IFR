@@ -1427,7 +1427,7 @@ function arcDraw(sv,w,h){const A=legs();const pl=activePlan();const v=mv(pl);con
 
 /* ---------- 画面の組み立て ---------- */
 function build(){if(document.getElementById('fms'))return;
-  const K=(k,t,c)=>`<button type="button" class="k ${c||''}" data-k="${k}">${t}</button>`;const B=()=>`<button type="button" class="k bl" data-k="BLANK" aria-label="（なし）" tabindex="-1"></button>`;
+  const K=(k,t,c)=>`<button type="button" class="k ${c||''}" data-k="${k}">${['N','S','E','W','PREV','NEXT'].includes(k)?`<span class="bx">${t}</span>`:t}</button>`;/* 実機は N・S・E・W・PREV・NEXT の文字が白い枠で囲まれている */const B=()=>`<button type="button" class="k bl" data-k="BLANK" aria-label="（なし）" tabindex="-1"></button>`;
   const lsk=s=>[1,2,3,4,5,6].map(i=>`<button type="button" class="lsk" data-k="LSK${s}${i}" aria-label="LSK ${i}${s}"></button>`).join('');
   const alpha='ABCDEFGHIJKLMNOPQR'.split('').map(c=>K(c,c,'al')).join('')+'<span></span>'+'STUVW'.split('').map(c=>K(c,c,'al')).join('')+'<span></span>'+['X','Y','Z'].map(c=>K(c,c,'al')).join('')+K('DEL','DEL','al fn2')+K('CLR','CLR','al fn2');
   const num=['1','2','3','4','5','6','7','8','9'].map(c=>K(c,c,'nu')).join('')+K('SP','SP','nu')+K('0','0','nu')+K('.','•','nu');
