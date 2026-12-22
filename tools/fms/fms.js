@@ -716,7 +716,7 @@ PAGES.MENU={draw(){title('MCDU MENU');put(row(1),0,'<FMS 1','w');put(lab(1),1,'A
   lsk(s,i){if(s!=='L')return;if(i===1)go('FPL',0);else if(i===2)go('DLK');else if(i===3)go('MAINT',0);else if(i===4)go('IDENT');else if(i===5)go('MCDUM')}};
 PAGES.MCDUST={draw(){title('MCDU STATUS');put(lab(1),1,'MCDU','w');put(row(1),0,'MCDU 1  NORMAL','g');put(lab(2),1,'FMS','w');put(row(2),0,'FMS 1   '+(F.opm||'SINGLE'),'g');put(lab(3),1,'DISPLAY','w');put(row(3),0,'BRT AUTO','g');put(row(6),0,'<RETURN','w')},
   lsk(s,i){if(s==='L'&&i===6)go('MCDUM')}};
-PAGES.MSG={draw(){title('MESSAGES');F.msgs.slice(0,5).forEach((m,k)=>{put(row(k+1),0,pad(m.t,18),'a');putR(lab(k+1),new Date(m.at).toISOString().slice(11,16)+'Z ','w')});if(!F.msgs.length)put(row(1),0,'NO MESSAGES','w');
+PAGES.MSG={draw(){title('MESSAGES');F.msgs.slice(0,5).forEach((m,k)=>{put(row(k+1),0,pad(m.t,18),'w');putR(lab(k+1),new Date(m.at).toISOString().slice(11,16)+'Z ','w')});if(!F.msgs.length)put(row(1),0,'NO MESSAGES','w');
     put(row(6),0,'<FLT PLAN');putR(row(6),'CLEAR>')},
   lsk(s,i){if(i===6){if(s==='L')go('FPL',0);else{F.msgs=[];draw()}}}};
 PAGES.HELP={draw(){title('KEY HELP');const t=['WPT: TYPE + LSK(INSERT)','AWY: Y11.AGRIS + LSK','DEL + LSK = DELETE','ALT: /9000A + RIGHT LSK','DIR + LSK = DIRECT TO','HOLD: DIR,<PATTERN,<HOLD','PBD: RYUTO/270/8 + LSK','P//D: RYUTO//8 + LSK',' ON RYUTO LINE: BEFORE',' LATER LINE: AFTER (EST)'];
@@ -1314,7 +1314,7 @@ function logDraw(){const el=document.getElementById('fmsLog');if(!el||el.hidden)
 const NEED={ORBIT:()=>F.pp,RADIAL:()=>F.pp,PCDR:()=>F.pp,HOLD:()=>F.hp,INTC:()=>X.ic,DTRANS:()=>{const A=ap(plan().route.dep);return A&&plan().proc.sid},STRANS:()=>{const A=ap(plan().route.dst);return A&&plan().proc.star},WINDT:()=>X.wtid&&legs().some(l=>l.id===X.wtid),PWPT:()=>X.pw};
 function pageOk(){const n=NEED[F.page];if(n&&!n()){F.page='FPL';F.pg=0;return false}return true}
 function draw(){F._dn=(F._dn||0)+1;if(!F.open)return;blank();pageOk();const P=PAGES[F.page]||PAGES.FPL;try{P.draw()}catch(e){console.error(e);put(2,0,'PAGE ERROR','a')}try{plxApply()}catch(e){}
-  const sp=F.flash||F.sp;put(13,0,pad(sp,W),F.flash?'a':(F.sp.startsWith('*')?'w':'w'));
+  const sp=F.flash||F.sp;put(13,0,pad(sp,W),'w');// スクラッチパッドのメッセージは白（実機）
   const html=SCR.map((r,ri)=>{let h='',cur=null,buf='';const flush=()=>{if(buf)h+=`<span class="k${cur}">${esc(buf)}</span>`;buf=''};
     for(let i=0;i<W;i++){if(r.k[i]!==cur){flush();cur=r.k[i]}buf+=r.c[i]}flush();return `<div class="ln${r.s?' sm':''}${ri===13?' spd':''}">${h}</div>`}).join('');
   $('fmsScr').innerHTML=html;lskAlign();
