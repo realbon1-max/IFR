@@ -24,3 +24,21 @@ if not any(e[0] == ['36'] for e in ents):
     ents.append([['36'], ['HAPPO'], None, None, None, 0, None, 'HAPPO TWO DEPARTURE', [None]])
 put('DB', DB)
 open(P, 'w', encoding='utf-8').write(h); print('ok', ents)
+
+# 2 回目：チャートの形（RWY18 は南へ上昇→左旋回→北西へ進み MBE R007 に会合）に合わせる
+#  会合点として MBE R007 2NM 付近（チャートの線が R007 に入る点 36.1951N 137.919E）を fix に加える
+h = open(P, encoding='utf-8').read()
+NAV = load('NAV')
+NAV['F'].pop('MBE007003', None)
+NAV['F']['MBE007002'] = [36.1951, 137.919, 0]
+# 左旋回を終えて北西（HDG322°）に向く点（チャートの線から）
+NAV['F']['MBE103003'] = [36.152, 137.9742, 0]
+NAV['F']['MBE118003'] = [36.1369, 137.9828, 0]  # 左旋回のいちばん東
+put('NAV', NAV)
+DB = load('DB')
+sid = next(q for q in DB['RJAF']['sid'] if q[0] == 'HAPPO')
+for e in sid[2]:
+    if e[0] == ['18']: e[1] = ['MBE118003', 'MBE103003', 'MBE007002', 'HAPPO']; e[8] = ['L', 'L', 'L', None]
+    if e[0] == ['36']: e[1] = ['MBE007002', 'HAPPO']; e[8] = [None, None]
+put('DB', DB)
+open(P, 'w', encoding='utf-8').write(h); print('ok2', sid[2])
