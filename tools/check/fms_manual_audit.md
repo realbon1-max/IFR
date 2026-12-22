@@ -1,20 +1,20 @@
 # FMS エミュレーター：マニュアル（Honeywell FMS for AW139, REV 0 Nov 2012）との照合
 
 状態：◎＝マニュアルどおり　○＝あるが一部簡略　△＝画面だけ・動きなし　×＝ない
-（2026-12-22 時点。直したら更新する）
+（2026-12-22 第3弾まで反映。直したら更新する）
 
 ## 3 章 操作の基本
 | 機能 | 状態 | メモ |
 |---|---|---|
 | MCDU の画面・LSK・キー・スクラッチパッド・色分け | ◎ | |
-| BRT/DIM（明るさ） | × | 画面の明るさ調整 |
+| BRT/DIM（明るさ） | × | 画面の明るさ（実機のつまみ。エミュレーターでは端末側で調整） |
 | CLR 長押し・DEL | ◎ | |
 
 ## 4 章 運用例（出発前〜着陸）
 | 機能 | 状態 | メモ |
 |---|---|---|
 | NAV IDENT → POS INIT → FPL → PERF INIT → DEPARTURE → ARRIVAL の流れ | ○ | |
-| ALTERNATE FPL（代替飛行計画）・ALTERNATE プロンプト | ○ | 2026-12-22：ALTERNATE（6L）で代替へ向かう区間を足すようにした。代替までの経路（VIA.TO）は未対応 |
+| ALTERNATE FPL（代替飛行計画）・ALTERNATE プロンプト | ◎ | ALTERNATE（6L）で代替へ向かう区間を足す。代替までの経路を VIA.TO で入れ、代替飛行場を VIA.TO に入れて閉じる |
 | MISSED APRCH ページ・MISSED APPR プロンプト | ◎ | |
 | 着陸後の CLEAR FPL | ◎ | 2026-12-22 追加 |
 
@@ -38,14 +38,15 @@
 | CONVERSION 1〜4 | ○ | |
 | PATTERNS：HOLD・PROCEDURE TURN・FLYOVER・ORBIT・RADIAL・SUSPEND | ○ | |
 | SEARCH：SQUARE・SECTOR・LADDER・PARALLEL | ○ | LADDER の幅に旋回分を足していない |
-| MOT（Mark on Target） | × | |
+| SPECIAL MISSIONS（ORBIT・RADIAL の可否） | ◎ | FLIGHT CONFIG 4R。初期値は ON（マニュアルは OFF、救難仕様として ON：推定） |
+| MOT（Mark on Target） | ○ | FHAF・HOV・MOTxx・DISCONTINUITY・SUSxx、MOT MODE、CANCEL→SUSPEND→RESUME、TU、飛行番号と文字、PILOT WPT に保存、RNP 表示を消す。電波高度・AHRS の条件は模擬なし。旋回経路は簡略 |
 | NAV IDENT・MAINTENANCE・OPERATING MODE | ○ | |
-| FAILED SENSORS・TRUE/MAG 切替・HIGH LATITUDE | × | |
-| FMS SETUP・FLIGHT CONFIG・ENGINEER DATA・RETURN TO SERVICE | △/× | FMS SETUP のみ |
+| FAILED SENSORS・TRUE/MAG 切替・HIGH LATITUDE | ○ | TRUE/MAG（MAINTENANCE 3/3 の 2R、表示に T）。極地の出入りメッセージとオフセット解除。FAILED SENSORS は常に NONE |
+| FMS SETUP・FLIGHT CONFIG・ENGINEER DATA・RETURN TO SERVICE | ○ | BANK FACTOR（旋回に反映）・FPL AUTO PAGE・ORG/DEST DISPLAY・FUNCTION KEY PAGING・TEMP COMP CONFIG。ENGINEER DATA は NT DATA・FPL WPTS・VN DATA・CLEAR CDB・DB VERIFY が動く。DEBUG・DB HELP・RM・QUERY は NOT AVAILABLE |
 | POSITION INIT | ◎ | |
 | CROSSING POINTS（PPOS DIR・PT ABEAM・CROSS RADIAL・LAT/LON） | ◎ | |
-| DATA LOAD（クロスロード） | △ | |
-| FLIGHT SUMMARY・FLIGHT SUMMARY OUTPUT | ○/× | OUTPUT なし |
+| DATA LOAD（クロスロード）・CONFIRM YES/NO | ○ | CUSTOM DB・AIRCRAFT DB の TO/FROM FMS 2 と確認。SINGLE のときは FMS 2 NOT AVAILABLE |
+| FLIGHT SUMMARY・FLIGHT SUMMARY OUTPUT | ◎ | MCDU ON で着陸 15 秒後に自動表示、STORAGE ON で SAVE（テキストを保存）、PRINTER ON で PRINT |
 
 ## 7 章 SBAS（LPV）
 | APPROACH MINIMA TYPE・LPV/LNAV/VNAV の選択・LPV の警報 | ○ | 2026-12-22：ARRIVAL 2R の RNAV MIN、選択ページ、RNP AR の RNP 値選択、PREDICT LPV UNAVAIL。LPV のチャンネル番号はデータがないため出さない |
@@ -61,8 +62,8 @@
 | 手順の中への waypoint の挿入 | ◎ | 2026-12-22 |
 | 一時 waypoint：*LL・*PBD・*RR・*PD | ◎ | *PD の手前・先の区別は推定 |
 | LNAV・VNAV（VPATH・VFLCH・VGP）・TEMP COMP・MDA TEMP COMP | ○ | 2026-12-22：MDA TEMP COMP（TEMP COMP の最終ページ、0〜9999 以外は INVALID ENTRY） |
-| CHANGE ACT LEG・CONFIRM | × | |
-| SPEED COMMAND（速度の自動・制限・手動・保護） | × | |
+| CHANGE ACT LEG・CONFIRM | ○ | 飛行中に TO を消すと確認画面、実行で次の waypoint へ直行（画面の文面は推定） |
+| SPEED COMMAND（速度の自動・制限・手動・保護） | ○ | 自動（出発・上昇・巡航・降下・進入・復行）、地点の速度制限、手動速度（エミュレーター欄）、LATCHED（1R に *DELETE* で解除）。VMO などの保護は模擬なし |
 
 ## 10 章 PROGRESS
 | PROGRESS 1〜3・VNAV DATA・AIR DATA | ○ | |
@@ -72,9 +73,9 @@
 | DIRECT-TO・PATTERN | ◎ | |
 | INTERCEPT（ラジアル／コース） | ◎ | |
 | INTERCEPT（HDG SEL） | ○ | 今の航跡で交点を作る簡略 |
-| INTERCEPT（DME アーク） | × | |
+| INTERCEPT（DME アーク） | ◎ | 進入のアークを区間として飛ぶ。アーク終点に *INTERCEPT* → ラジアルか HDG SEL → *INTxx。交わらないと NO CRS TO ARC INTERCEPT |
 
 ## 12〜14 章
 | MCDU の入力形式 | ○ | |
 | メッセージ一覧 | ○ | 一部のみ |
-| PARALLAX ADJUST | × | |
+| PARALLAX ADJUST | ◎ | MCDU MENU → MCDU MAINTENANCE → PARALLAX。UP/DOWN/LEFT/RIGHT、RETURN で保存 |
