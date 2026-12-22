@@ -140,3 +140,8 @@ html.fms-on,html.fms-on body{overflow:hidden}
   #fms .fz-qk::before{content:none}
   #fms #fmsQRun,#fms #fmsQRate{flex:1 1 0}
 }
+
+/* 地図の記号（Primus EPIC 6-97・6-98）：無線施設は緑、飛行場・ヘリポートはシアン */
+#fms #fmsMap .sy-nv{fill:none;stroke:#3fe36b;stroke-width:1.6}#fms #fmsMap .sy-dot{fill:#3fe36b}#fms #fmsMap .sy-nvl{fill:#3fe36b}
+#fms #fmsMap .sy-ap{fill:none;stroke:#33d6e6;stroke-width:1.8}#fms #fmsMap .sy-apl{fill:#33d6e6}#fms #fmsMap .sy-hp{fill:#33d6e6}#fms #fmsMap .sy-ht{fill:#0b0f1c;font-weight:700}
+#fms #fmsMap .ac-sym.ac-am{fill:none;stroke:#ffd21f}
