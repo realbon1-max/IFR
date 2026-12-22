@@ -48,11 +48,11 @@
 | FLIGHT SUMMARY・FLIGHT SUMMARY OUTPUT | ○/× | OUTPUT なし |
 
 ## 7 章 SBAS（LPV）
-| APPROACH MINIMA TYPE・LPV/LNAV/VNAV の選択・LPV の警報 | × | |
+| APPROACH MINIMA TYPE・LPV/LNAV/VNAV の選択・LPV の警報 | ○ | 2026-12-22：ARRIVAL 2R の RNAV MIN、選択ページ、RNP AR の RNP 値選択、PREDICT LPV UNAVAIL。LPV のチャンネル番号はデータがないため出さない |
 
 ## 8 章 RNP
 | RNP SETTINGS・RNP 表示・EPU・RNP のメッセージ | ○ | |
-| PREDICTIVE RAIM・DESTINATION RAIM・PILOT SELECT RAIM | ○/× | PREDICTIVE のみ |
+| PREDICTIVE RAIM・DESTINATION RAIM・PILOT SELECT RAIM | ○ | 2026-12-22：ページ構成・PRN 除外・COMPUTING RAIM・着陸で PRN 消去はマニュアルどおり。予測の結果は模擬 |
 
 ## 9 章 FLIGHT PLAN
 | 機能 | 状態 | メモ |
@@ -60,7 +60,7 @@
 | 計画の作成・保存・呼び出し・航空路の入力 | ◎ | |
 | 手順の中への waypoint の挿入 | ◎ | 2026-12-22 |
 | 一時 waypoint：*LL・*PBD・*RR・*PD | ◎ | *PD の手前・先の区別は推定 |
-| LNAV・VNAV（VPATH・VFLCH・VGP）・TEMP COMP・MDA TEMP COMP | ○/× | MDA TEMP COMP なし |
+| LNAV・VNAV（VPATH・VFLCH・VGP）・TEMP COMP・MDA TEMP COMP | ○ | 2026-12-22：MDA TEMP COMP（TEMP COMP の最終ページ、0〜9999 以外は INVALID ENTRY） |
 | CHANGE ACT LEG・CONFIRM | × | |
 | SPEED COMMAND（速度の自動・制限・手動・保護） | × | |
 
