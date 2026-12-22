@@ -863,8 +863,8 @@ PAGES.FMSUPD={draw(){title('FMS UPDATE');put(lab(1),1,'FMS POSITION','w');put(ro
 PAGES.GPSST={draw(){pages(2);title('GPS 1 STATUS',F.pg,2);const g=F.src==='GPS'?F.gpsPos:F.pos;
     if(F.pg===0){putC(lab(1),'GPS POSITION','w');putC(row(1),g?llTxt(g):'NO DATA','g');put(lab(2),1,'GRD SPD='+Math.round(gsNow()),'w');putR(lab(2),'GPS ALT ','w');putR(row(2),String(lvlFt(PV.get('lvl'))||0),'g');
       putC(lab(3),'MILES FR FMS POS','w');const d=g&&F.pos?gc(g,F.pos):0;putC(row(3),'TOTAL '+d.toFixed(1),'g');put(row(6),0,'<POS SENSORS','w');putR(row(6),'PRED RAIM>','w')}
-    else{put(lab(1),1,'SATELLITES','w');put(row(1),0,g?'TRACKED 9  USED 8':'0','g');put(lab(2),1,'HIL','w');put(row(2),0,g?'0.05NM':'----','g');put(lab(3),1,'MODE','w');put(row(3),0,g?'NAV':'ACQ','g');put(row(6),0,'<POS SENSORS','w')}},
-  lsk(s,i){if(i!==6)return;if(s==='L')return go('POSS');if(F.pg===0)return go('RAIM')}};
+    else{put(lab(1),1,'SATELLITES','w');put(row(1),0,g?'TRACKED 9  USED 8':'0','g');put(lab(2),1,'HIL','w');put(row(2),0,g?'0.05NM':'----','g');put(lab(3),1,'MODE','w');put(row(3),0,g?'NAV':'ACQ','g');put(row(6),0,'<POS SENSORS','w');putR(row(6),'PRED RAIM>','w')}},
+  lsk(s,i){if(i!==6)return;if(s==='L')return go('POSS');return go('RAIM')}};
 
 PAGES.VORDME={draw(){pages(2);title('VOR/DME '+(F.pg+1),F.pg,2);putR(lab(1),'BRG  DIST','w');const v=mv(activePlan());const tuned=F.pg===0?F.nav1:F.nav2;
     closestNav(F.pos,3).forEach((n,k)=>{put(row(k+1),0,(tuned===n.id?' ':'u')+n.id,'g');put(row(k+1),5,'---.--','c');putR(row(k+1),d3(magOf(crs(n.p,F.pos),v))+' '+n.d.toFixed(1).padStart(5),'g')});
