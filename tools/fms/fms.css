@@ -122,3 +122,21 @@ html.fms-on,html.fms-on body{overflow:hidden}
   #fms .fz-sim .fz-sh small{display:none}#fms .fz-tg{display:inline}
   #fms .fz-sim:not(.open)>.fz-sr{display:none}
 }
+/* 地図の下のボタン：文字が折り返さないように。スマホでは小さめにして1行に収める */
+#fms .fz-rng{flex-wrap:nowrap;align-items:center;max-width:calc(100% - 16px)}
+#fms .fz-rng button{white-space:nowrap;flex:0 0 auto}
+@media (max-width:520px){
+  #fms .fz-rng{gap:5px;left:6px;bottom:6px}
+  #fms .fz-rng button{min-width:40px;height:38px;padding:0 8px;font-size:15px;border-radius:7px}
+  #fms .fz-qk{gap:5px;margin-left:2px;padding-left:6px}
+}
+/* スマホ縦：地図の下のボタンは地図に重ねず、地図の下に1列で並べる（等幅・折り返さない） */
+@media (max-width:900px) and (orientation:portrait){
+  #fms .fz-mfd{display:flex;flex-direction:column}
+  #fms #fmsMap{flex:1 1 auto;min-height:0}
+  #fms .fz-rng{position:static;max-width:none;width:100%;box-sizing:border-box;padding:6px;gap:6px;background:#0b1016;border-top:1px solid #26303a}
+  #fms .fz-rng button{flex:1 1 0;min-width:0;height:40px;padding:0 4px;font-size:15px;overflow:hidden;text-overflow:clip}
+  #fms .fz-qk{display:contents}
+  #fms .fz-qk::before{content:none}
+  #fms #fmsQRun,#fms #fmsQRate{flex:1 1 0}
+}
