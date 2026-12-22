@@ -776,7 +776,7 @@ PAGES.XRAD={draw(){title('CROSS RADIAL');const x=X.xp;put(lab(1),1,'WAYPOINT  CR
       if(!r){x.def=null;return msg('NO CROSSING POINT FOUND')}x.q=r;x.d=Math.round(gc(x.p,r));x.def=x.id+'/'+x.r.toFixed(1)+'/'+x.d}draw()}};
 PAGES.XLL={draw(){title('CROSS LAT/LON');const x=X.xp;put(lab(1),1,'LAT OR LON','w');put(row(1),0,x.t||'-------','c');if(x.def)xLine(x.def,x.q);put(row(6),0,'<CROSS PTS','w')},
   lsk(s,i){const sp=F.sp.trim().toUpperCase();const x=X.xp;if(s==='L'&&i===6)return go('XPTS');if(s==='L'&&i===2&&x.def){F.sp=x.def;return draw()}
-    if(s==='L'&&i===1&&sp){const m=sp.match(/^([NSEW])(\d{2,3})(\d{2})?$/);if(!m)return msg('INVALID ENTRY');const val=(+m[2]+(m[3]?+m[3]/60:0))*(m[1]==='S'||m[1]==='W'?-1:1);const lat=/[NS]/.test(m[1]);
+    if(i===1&&sp){const m=sp.match(/^([NSEW])(\d{2,3})(\d{2})?$/);if(!m)return msg('INVALID ENTRY');const val=(+m[2]+(m[3]?+m[3]/60:0))*(m[1]==='S'||m[1]==='W'?-1:1);const lat=/[NS]/.test(m[1]);
       const r=alongFind((a,c)=>{const fa=(lat?a[0]:a[1])-val,fc=(lat?c[0]:c[1])-val;return fa*fc<=0?c:null});x.t=sp;F.sp='';if(!r){x.def=null;return msg('NO CROSSING POINT FOUND')}
       x.q=r;const f2=(v,P,N,d)=>(v>=0?P:N)+String(Math.floor(Math.abs(v))).padStart(d,'0')+((Math.abs(v)%1)*60).toFixed(2).padStart(5,'0');x.def=f2(r[0],'N','S',2)+f2(r[1],'E','W',3);draw()}}};
 
