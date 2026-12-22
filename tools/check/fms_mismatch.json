@@ -1,0 +1,79 @@
+[
+ {
+  "a": "RJCC",
+  "k": "APP",
+  "c": "VOR A",
+  "n": "VOR A",
+  "why": "アプリの経路図の線と FMS の進入の fix が合っていない（アプリ側が進入の fix を一部しか持っていない）。例：NAVER 1A ARRIVAL：CHE 0.8NM"
+ },
+ {
+  "a": "RJAH",
+  "k": "APP",
+  "c": "TACAN A",
+  "n": "TACAN A",
+  "why": "アプリの経路図の線と FMS の進入の fix が合っていない（アプリ側が進入の fix を一部しか持っていない）。例：DAIGO：NAKAH 15.1NM"
+ },
+ {
+  "a": "RJAH",
+  "k": "APP",
+  "c": "VOR B",
+  "n": "VOR B",
+  "why": "アプリの経路図の線と FMS の進入の fix が合っていない（アプリ側が進入の fix を一部しか持っていない）。例：DAIGO：NAKAH 15.1NM"
+ },
+ {
+  "a": "RJAH",
+  "k": "APP",
+  "c": "VOR RWY21L",
+  "n": "VOR RWY21L",
+  "why": "アプリの経路図の線と FMS の進入の fix が合っていない（アプリ側が進入の fix を一部しか持っていない）。例：DAIGO：IF 3NM"
+ },
+ {
+  "a": "RJAH",
+  "k": "APP",
+  "c": "VOR RWY21R",
+  "n": "VOR RWY21R",
+  "why": "アプリの経路図の線と FMS の進入の fix が合っていない（アプリ側が進入の fix を一部しか持っていない）。例：DAIGO：IF 2.8NM"
+ },
+ {
+  "a": "RJNA",
+  "k": "APP",
+  "c": "TACAN A",
+  "n": "TACAN A",
+  "why": "アプリの経路図の線と FMS の進入の fix が合っていない（アプリ側が進入の fix を一部しか持っていない）。例：EXPOH NORTH ARRIVAL：SHATI 9.2NM、EXPOH SOUTH ARRIVAL：SHATI 8.7NM、SHINO ARRIVAL：SHATI 9.6NM"
+ },
+ {
+  "a": "RJNA",
+  "k": "APP",
+  "c": "VOR A",
+  "n": "VOR A",
+  "why": "アプリの経路図の線と FMS の進入の fix が合っていない（アプリ側が進入の fix を一部しか持っていない）。例：EXPOH NORTH ARRIVAL：YADAR 12.8NM、EXPOH SOUTH ARRIVAL：YADAR 12.8NM、SHINO ARRIVAL：YADAR 4.1NM"
+ },
+ {
+  "a": "RJNK",
+  "k": "APP",
+  "c": "TACAN A",
+  "n": "TACAN A",
+  "why": "アプリの経路図の線と FMS の進入の fix が合っていない（アプリ側が進入の fix を一部しか持っていない）。例：KOMATSU WEST ARRIVAL：UGARA 25.2NM、HIMMY WEST ARRIVAL：UGARA 25.2NM、IMIZU WEST ARRIVAL：UGARA 25.2NM"
+ },
+ {
+  "a": "RJFN",
+  "k": "APP",
+  "c": "ILS Z or LOC Z RWY28",
+  "n": "ILS Z or LOC Z RWY28",
+  "why": "アプリの経路図の線と FMS の進入の fix が合っていない（アプリ側が進入の fix を一部しか持っていない）。例：TENSO：ZARON 1.4NM"
+ },
+ {
+  "a": "RJFS",
+  "k": "APP",
+  "c": "ILS or LOC RWY29",
+  "n": "ILS or LOC RWY29",
+  "why": "アプリの経路図の線と FMS の進入の fix が合っていない（アプリ側が進入の fix を一部しか持っていない）。例：IRPIN NORTH ARRIVAL：SGE 1NM、IRPIN SOUTH ARRIVAL：SGE 1NM"
+ },
+ {
+  "a": "ROAH",
+  "k": "APP",
+  "c": "VOR A or TACAN B",
+  "n": "VOR A or TACAN B",
+  "why": "アプリの経路図の線と FMS の進入の fix が合っていない（アプリ側が進入の fix を一部しか持っていない）。例：ENTOK NORTH ARRIVAL：EISAR 8.8NM、GUPTI SOUTH ARRIVAL：OLVAL 14.4NM、ENTOK SOUTH ARRIVAL：OLVAL 11.1NM"
+ }
+]

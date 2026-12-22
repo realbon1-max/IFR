@@ -10,6 +10,7 @@ const auto=await p.evaluate(()=>{const o=[];const W={unpub:'公示されてい�
     o.push({a,k:k.toUpperCase(),c:r[5]||r[0],n:r[0],why:why.join('／')+'。経路：'+(r[2]||[]).map(e=>e[1].join('-')).join('、')})}return o});
 await b.close();
 const man=JSON.parse(fs.readFileSync(path.join(__dirname,'manual.json'),'utf8'));
-const U={};for(const x of [...auto,...man]){const k=x.a+'|'+x.k+'|'+x.c;(U[k]=U[k]||[]).push({n:x.n,why:x.why,t:x.t||''})}
+let mis=[];try{mis=JSON.parse(fs.readFileSync(path.join(__dirname,'fms_mismatch.json'),'utf8'))}catch(e){}
+const U={};for(const x of [...auto,...man,...mis]){const k=x.a+'|'+x.k+'|'+x.c;(U[k]=U[k]||[]).push({n:x.n,why:x.why,t:x.t||''})}
 const js='/* 照合ページ用：不確定な手順（推定・補完・近似したもの）。tools/check/build.js が作る */\nwindow.CKU='+JSON.stringify(U)+';\n';
 fs.writeFileSync(path.join(__dirname,'..','..','uncertain.js'),js);console.log(Object.keys(U).length,'charts',auto.length+man.length,'items')})();
