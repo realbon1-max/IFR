@@ -1058,6 +1058,7 @@ function mapDraw(){const sv=$('fmsMap');if(!sv)return;const box=sv.getBoundingCl
     s+=`<text x="${q[0]+8}" y="${q[1]+4}" class="fl${on?' on':''}${mi?' mi':''}">${esc(l.id)}${alt?`<tspan class="fa" x="${q[0]+8}" dy="12">${esc(alt)}</tspan>`:''}</text>`});
   if(F.pos){const q=P(F.pos);let tr=0;const l=A[F.act];if(F.hdgT!=null&&flying())tr=F.hdgT;else if(l&&l.pos)tr=crs(F.pos,l.pos);s+=`<g transform="translate(${q[0]},${q[1]}) rotate(${tr})"><path d="M0,-11L7,8L0,4L-7,8Z" class="own"/></g>`}
   s+=`<text x="10" y="18" class="mt">${F.mod?'選択中（ACTIVATE 前）は水色の破線':'ACTIVE'}・北が上・${rngTxt(F.rng)}NM${F.view==='plan'?(F.pv?'・手動（全体で戻す）':'・計画全体'):''}${F.link?'':'・練習用の計画'}</text>`;
+  if(F.src==='SIM'&&F.sim.run){const t=A[F.act];const rr=remain(A,F.pos);s+=`<text x="10" y="38" class="mt" style="fill:#3fe36b">飛行中 ×${F.sim.x}（×1 は実際の速さ：${Math.round(gsNow())}kt）${t?' → '+esc(t.id)+(rr.to!=null?' '+rr.to.toFixed(1)+'NM':''):''}</text>`}
   sv.innerHTML=s}
 
 /* ---------- MFD の ARC 表示（実機の地図画面に似せた機首方位が上の表示） ---------- */
