@@ -246,9 +246,15 @@ PAGES.FPL={draw(){const pl=activePlan();const L=legs();const it=fplItems(L);cons
       if(l.tmp==='pin'&&F.pins&&F.pins[l.pinOf]){F.pins[l.pinOf]=F.pins[l.pinOf].filter(x=>x!==l.id);if(!F.pins[l.pinOf].length)delete F.pins[l.pinOf];saveF();F.sp='';return draw()}
       if(l.seg==='ENR'&&l.ei!=null)return edit(pl=>enrDelete(pl,l.ei));return msg('INVALID DELETE')}
     // fix の挿入（選んだ行の前に入る）
+    // 一時 waypoint の定義をそのまま入れる（マニュアル 9-3：緯度経度 *LL・地点/方位/距離 *PBD・地点/方位/地点/方位 *RR）
+    if(/\//.test(sp)||llIn(sp)){const pi=placeIn(sp);if(!pi||!pi.def)return msg('INVALID ENTRY');const pre=llIn(sp)?'LL':/^[A-Z0-9]{2,5}\/\d{1,3}(?:\.\d)?T?\/[A-Z0-9]{2,5}\//.test(sp)?'RR':'PBD';const id=tmpWpt(pre,pi.p,pi.def);F.sp='';
+      if(l.seg==='ENR'&&l.ei!=null)return edit(pl=>enrInsert(pl,l.ei,id));
+      if(l.seg==='SID'){const lastSid=L.filter(x=>x.seg==='SID').pop();return edit(pl=>enrInsert(pl,0,id,lastSid&&lastSid.id))}
+      if(li===L.slot&&slotIsEntry(L,li)){const lastSid=L.filter(x=>x.seg==='SID').pop();return edit(pl=>enrInsert(pl,enrList(pl.route.rte).length,id,lastSid&&lastSid.id))}
+      if(procPin(l,id))return draw();return msg('INVALID ENTRY')}
     if(l.seg==='ENR'&&l.ei!=null)return edit(pl=>enrInsert(pl,l.ei,sp));
     if(l.seg==='SID'){const lastSid=L.filter(x=>x.seg==='SID').pop();return edit(pl=>enrInsert(pl,0,sp,lastSid&&lastSid.id))}
-    if(li===L.slot){const lastSid=L.filter(x=>x.seg==='SID').pop();return edit(pl=>enrInsert(pl,enrList(pl.route.rte).length,sp,lastSid&&lastSid.id))}
+    if(li===L.slot&&slotIsEntry(L,li)){const lastSid=L.filter(x=>x.seg==='SID').pop();return edit(pl=>enrInsert(pl,enrList(pl.route.rte).length,sp,lastSid&&lastSid.id))}
     if(/STAR|APP|MISS/.test(l.seg)){if(!fixPos(sp)&&!F.pw[sp])return msg('NOT IN DATA BASE');if(procPin(l,sp)){F.sp='';return draw()}}
     msg('INVALID ENTRY')}};
 function fpl6(L){const o={};const rem=remain(L,F.pos);
@@ -655,6 +661,10 @@ F.pw=F.pw||{};
 function pwApply(){try{for(const [k,v] of Object.entries(F.pw))NAV.F[k]=[v.p[0],v.p[1],0]}catch(e){}}
 function pwAdd(id,p,def,tmp){F.pw[id]={p,def:def||'',tmp:!!tmp};pwApply();saveF()}
 // 手順（SID・STAR・進入）の fix の前に waypoint を入れる（航空路の区間と同じように、手順の中でも挿入できる）
+// FPL の「到着の最初の行」に入れるとき：その行が STAR の入口なら航空路の最後に足す。
+//  STAR の入口が航空路の最後の fix と同じでまとまっているとき（例：TERAD）は、その行（2 番目の fix）の前に手順の中として入れる
+function slotIsEntry(L,li){const l=L[li];if(!l||l.seg==='DEST')return true;const p=L[li-1];if(!p||!p.pos)return true;
+  try{const pl=activePlan();const st=withPlan(pl,()=>{const C=routeCalc();return C&&C.arr&&C.arr.fixes&&C.arr.fixes[0]});return !(st&&st===p.id&&st!==l.id)}catch(e){return true}}
 function procPin(l,id){if(!l||l.tmp||!/SID|STAR|APP|MISS/.test(l.seg))return false;const pl0=activePlan(),P0=pl0.proc||{};const pk=[pl0.route.dep,pl0.route.dst,P0.sid,P0.star,P0.app].join('|');
   if(F.pinsKey!==pk){F.pins={};F.pinsKey=pk}F.pins=F.pins||{};(F.pins[l.id]=F.pins[l.id]||[]).push(id);saveF();return true}
 function tmpWpt(pref,p,def){let n=1;while(NAV.F[pref+String(n).padStart(2,'0')]||F.pw[pref+String(n).padStart(2,'0')])n++;const id=pref+String(n).padStart(2,'0');pwAdd(id,p,def,true);return id}
