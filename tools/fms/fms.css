@@ -102,3 +102,30 @@ html.fms-on,html.fms-on body{overflow:hidden}
 #fms .k.al{border-radius:5px}
 #fms .k.al.fn2{font-size:clamp(10px,2.9vw,13px)}
 #fms .fz-spc .k.nu{width:91%}
+
+/* 地図の拡大・縮小の横の小さな模擬飛行の操作（スマホ縦で、MCDU の画面と地図を同時に見るため） */
+#fms .fz-qk{display:none;gap:6px;margin-left:4px;padding-left:8px;border-left:1px dashed #66707a}
+#fms .fz-qk button.on{background:#e5484d;border-color:#e5484d}
+#fms .fz-qk button:disabled{opacity:.4}
+#fms .fz-tg{display:none;margin-left:auto;font-style:normal;color:#9aa4ad;font-size:12px}
+@media (max-width:900px) and (orientation:portrait){
+  #fms .fz-bar{flex-wrap:nowrap;overflow-x:auto;min-height:0;padding-top:calc(env(safe-area-inset-top) + 4px);padding-bottom:4px;gap:6px;scrollbar-width:none}
+  #fms .fz-bar::-webkit-scrollbar{display:none}
+  #fms .fz-bar>*{flex:0 0 auto}#fms .fz-bar .sp{display:none}
+  #fms .fz-bar b{font-size:14px}
+  #fms .fz-bar button{min-height:36px;padding:0 10px;font-size:12.5px;white-space:nowrap}
+  /* MCDU の画面（LSK 付き）は上に残し、下へスクロールするとキーの代わりに地図が見える */
+  #fms .fz-body{gap:0}
+  #fms .fz-mcdu{display:contents}
+  #fms .fz-bez,#fms .fz-fk,#fms .fz-kp{background:#33383e;padding:8px 10px;max-width:560px;width:100%;margin:0 auto;box-sizing:border-box}
+  #fms .fz-bez{position:sticky;top:0;z-index:3;border-radius:14px 14px 0 0;box-shadow:0 6px 10px -6px #000c}
+  #fms .fz-fk{padding-top:4px}
+  #fms .fz-kp{border-radius:0 0 14px 14px;margin-bottom:8px}
+  #fms .fz-sim{order:0}
+  #fms .fz-mfd{flex:0 0 max(260px,calc(100dvh - var(--fzScrH,330px) - var(--fzBarH,48px) - 70px))}
+  #fms .fz-qk{display:inline-flex}
+  #fms .fz-rng button{min-width:44px}
+  #fms .fz-sim .fz-sh{cursor:pointer;min-height:32px;align-items:center}
+  #fms .fz-sim .fz-sh small{display:none}#fms .fz-tg{display:inline}
+  #fms .fz-sim:not(.open)>.fz-sr{display:none}
+}

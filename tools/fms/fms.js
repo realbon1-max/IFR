@@ -1008,7 +1008,8 @@ function fitScr(){const sc=$('fmsScr');if(!sc)return;sc.style.fontSize='';const 
 function simUI(){const r=$('fmsRun');if(!r)return;r.textContent=F.sim.run?'■ 停止':'▶ 開始';r.classList.toggle('on',F.sim.run);r.disabled=F.src!=='SIM';
   document.querySelectorAll('#fmsSrc button').forEach(b=>b.classList.toggle('on',b.dataset.s===F.src));document.querySelectorAll('#fmsRate button').forEach(b=>{b.classList.toggle('on',+b.dataset.x===F.sim.x);b.disabled=F.src!=='SIM'});
   const g=$('fmsGs');if(document.activeElement!==g){g.value=F.sim.gs||'';g.placeholder=String(Math.round(+PV.get('tas')||120))}
-  const L=legs();const t=L[F.act];const rem=remain(L,F.pos);$('fmsSt').textContent=(F.src==='SIM'?(F.sim.run?'飛行中 ×'+F.sim.x:'停止中'):'端末の GPS')+'　TO '+(t?t.id:'----')+(rem.to!=null?' '+nm(rem.to)+'NM':'')+'　GS '+Math.round(gsNow())+'kt'}
+  const L=legs();const t=L[F.act];const rem=remain(L,F.pos);$('fmsSt').textContent=(F.src==='SIM'?(F.sim.run?'飛行中 ×'+F.sim.x:'停止中'):'端末の GPS')+'　TO '+(t?t.id:'----')+(rem.to!=null?' '+nm(rem.to)+'NM':'')+'　GS '+Math.round(gsNow())+'kt';
+  {const q=$('fmsQRun');if(q){q.textContent=F.sim.run?'■':'▶';q.classList.toggle('on',F.sim.run);q.disabled=F.src!=='SIM';const x=$('fmsQRate');x.textContent='×'+F.sim.x;x.disabled=F.src!=='SIM'}}}
 function lskAlign(){const sc=$('fmsScr');if(!sc)return;const ln=sc.children;document.querySelectorAll('#fms .fz-lsks').forEach(col=>{const cb=col.getBoundingClientRect();
   col.querySelectorAll('.lsk').forEach((b,i)=>{const el=ln[(i+1)*2];if(!el)return;const r=el.getBoundingClientRect();const h=Math.max(30,Math.min(46,r.height*1.9));b.style.top=(r.top+r.height/2-cb.top-h/2)+'px';b.style.height=h+'px'})})}
 /* ---------- MFD 風の地図 ---------- */
@@ -1124,8 +1125,8 @@ function build(){if(document.getElementById('fms'))return;
     <div class="fz-fk">${K('PERF','PERF')}${K('NAV','NAV')}${K('PREV','PREV')}${K('FPL','FPL')}${K('PROG','PROG')}${K('DIR','DIR')}${B()}
       ${K('MENU','MENU')}${K('DLK','DLK')}${K('NEXT','NEXT')}${B()}${B()}${K('RADIO','RADIO')}${B()}</div>
     <div class="fz-kp"><div class="fz-alg">${alpha}</div><div class="fz-nu"><div class="fz-nug">${num}</div><div class="fz-spc">${K('+/-','+/−','nu')}${K('/','/','nu')}</div></div></div></div>
-    <div class="fz-right"><div class="fz-mfd"><svg id="fmsMap" aria-label="FMS の経路の地図"></svg><div class="fz-rng"><button type="button" data-r="-" aria-label="縮小">−</button><button type="button" data-r="+" aria-label="拡大">＋</button><button type="button" data-r="v" id="fmsView" aria-label="ARC 表示／計画全体（北が上）">PLAN</button><button type="button" data-r="f" aria-label="計画全体を表示">全体</button></div></div>
-    <div class="fz-sim" aria-label="エミュレーターの操作（実機にはない欄）"><div class="fz-sh"><b>エミュレーター操作</b><small>実機にはない欄です</small></div>
+    <div class="fz-right"><div class="fz-mfd"><svg id="fmsMap" aria-label="FMS の経路の地図"></svg><div class="fz-rng"><button type="button" data-r="-" aria-label="縮小">−</button><button type="button" data-r="+" aria-label="拡大">＋</button><button type="button" data-r="v" id="fmsView" aria-label="ARC 表示／計画全体（北が上）">PLAN</button><button type="button" data-r="f" aria-label="計画全体を表示">全体</button><span class="fz-qk" aria-label="模擬飛行（実機にはない）"><button type="button" id="fmsQRun" aria-label="模擬飛行の開始・停止">▶</button><button type="button" id="fmsQRate" aria-label="模擬飛行の倍速">×1</button></span></div></div>
+    <div class="fz-sim" aria-label="エミュレーターの操作（実機にはない欄）"><div class="fz-sh" id="fmsSimH"><b>エミュレーター操作</b><small>実機にはない欄です</small><i class="fz-tg" aria-hidden="true">▾ 開く</i></div>
       <div class="fz-sr"><div class="fz-seg" id="fmsSrc"><button type="button" data-s="SIM">模擬飛行</button><button type="button" data-s="GPS">端末の GPS</button></div>
         <button type="button" id="fmsRun" class="fz-run">▶ 開始</button>
         <div class="fz-seg" id="fmsRate">${[1,4,16,64].map(x=>`<button type="button" data-x="${x}">×${x}</button>`).join('')}</div></div>
@@ -1154,6 +1155,10 @@ function build(){if(document.getElementById('fms'))return;
     try{navigator.clipboard.writeText(t).then(()=>toast('操作ログをコピーしました'))}catch(e){}};
   $('fmsSrc').onclick=e=>{const b=e.target.closest('button');if(!b)return;F.src=b.dataset.s;saveF();srcApply();if(F.src==='SIM'&&!F.pos){const L=legs();if(L[0]&&L[0].pos)F.pos=L[0].pos.slice()}draw()};
   $('fmsRun').onclick=()=>{if(F.src!=='SIM')return toast('端末の GPS で動いています。模擬飛行に切り替えると開始できます','bad');F.sim.run?simStop():simStart();draw()};
+  $('fmsQRun').onclick=()=>$('fmsRun').click();
+  $('fmsSimH').onclick=()=>{const p=el.querySelector('.fz-sim');const o=p.classList.toggle('open');p.querySelector('.fz-tg').textContent=o?'▴ 閉じる':'▾ 開く'};
+  const fzSz=()=>{const sc=el.querySelector('.fz-bez'),br=el.querySelector('.fz-bar');if(sc)el.style.setProperty('--fzScrH',sc.offsetHeight+'px');if(br)el.style.setProperty('--fzBarH',br.offsetHeight+'px')};fzSz();addEventListener('resize',()=>setTimeout(fzSz,50));setTimeout(fzSz,300);
+  $('fmsQRate').onclick=()=>{const X=[1,4,16,64];F.sim.x=X[(X.indexOf(F.sim.x)+1)%X.length];draw()};
   $('fmsRate').onclick=e=>{const b=e.target.closest('button');if(!b)return;F.sim.x=+b.dataset.x;draw()};
   $('fmsGs').onchange=e=>{const v=+e.target.value;if(v>=30&&v<=300)F.sim.gs=v;else{F.sim.gs=null;e.target.value=''}draw()};
   $('fmsRst').onclick=()=>{simReset()};$('fmsMsgB').onclick=()=>go('MSG');$('fmsHelpB').onclick=()=>go('HELP');
