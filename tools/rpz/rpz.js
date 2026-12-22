@@ -12,7 +12,7 @@ const pl=a=>{let d=0;for(let i=1;i<a.length;i++)if(a[i-1]&&a[i])d+=gc(a[i-1],a[i
 const fp=f=>{try{return fixPos(f)}catch(e){return null}};
 // 公示直行経路か航空路で直接つながっているか
 function linked(a,b){if(!a||!b)return false;if(a===b)return true;try{const D=window.DIR||(typeof DIR!=='undefined'?DIR:null);if(D&&((D[a]||[]).some(d=>d.to===b)||(D[b]||[]).some(d=>d.to===a)))return true}catch(e){}
-  try{const R=(typeof NAV!=='undefined'&&NAV.R)||{};for(const k in R){const P=R[k].p;const i=P.indexOf(a);if(i>=0&&(P[i+1]===b||P[i-1]===b))return true}}catch(e){}return false}
+  try{const R=(typeof NAV!=='undefined'&&NAV.R)||{};for(const k in R){const P=R[k].p;if(P.includes(a)&&P.includes(b))return true}}catch(e){}return false}
 
 // 今の計画の状態を調べる
 function state(){const P=procSel();const R=S.route;const A=ap(R.dep),B=ap(R.dst);let C=null;try{C=routeCalc()}catch(e){}
