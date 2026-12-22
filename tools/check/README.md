@@ -15,3 +15,4 @@ hoistops/ifr にも check.html と uncertain.js をコピーする。
 - `node fas_check.js http://localhost:8765/`：LPV/LP のミニマがある進入すべてに、同じ版のチャートの MSAS チャンネルと FAS データがあるかを確かめる（NG が 1 つでもあれば配信しない）。
 
 - `node fms_buttons.js`：FMS の地図の列で ▶・×n を押しても縮尺が変わらず、−／＋は効くこと（2026-12-22 の不具合の再発防止）。
+- `node fms_offset.js`：STAR の最初の fix へ向かう直行区間でオフセットが入り、手前で OFFSET CANCEL NEXT WPT が出て、通過で消え、STAR の中では INVALID ENTRY になること。
