@@ -49,3 +49,8 @@ html.rpzmv-lock,html.rpzmv-lock body{overflow:hidden}
 .rpzmv-f .rpz-ops{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
 .rpzmv-f .rpz-op{min-height:40px;padding:5px 8px}
 @media (max-height:520px){.rpzmv-strip{display:none}.rpzmv-h{padding-top:calc(env(safe-area-inset-top,0px) + 4px);padding-bottom:4px}.rpzmv-top{margin:0}.rpzmv-f{max-height:34vh}.rpzmv-f .rpz-op small{display:none}.rpzmv-f .rpz-op{min-height:40px}}
+.rpzmv-tip{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin:0 0 6px}.rpzmv-tip span{flex:1;min-width:0}
+.rpzmv-undo{font:inherit;font-size:12px;font-weight:700;min-height:36px;padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+.rpzmv #mapPanel:not(:empty){position:fixed;left:0;right:0;bottom:var(--rpzf,0px);z-index:2;max-height:46vh;overflow:auto;background:var(--paper);border-top:2px solid var(--sky);padding:4px 10px 8px;box-shadow:0 -6px 18px rgba(0,0,0,.35)}
+.rpzmv #mapPanel .mpanel{margin:0}
+.rpzmv-pcx{display:none}.rpzmv .rpzmv-pcx{display:block;float:right;font:inherit;font-size:16px;min-width:40px;min-height:40px;margin:2px 0 0 8px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
