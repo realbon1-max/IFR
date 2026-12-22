@@ -189,3 +189,7 @@ html.fms-on,html.fms-on body{overflow:hidden}
 #fms .fz-rock{grid-row:1}
 #fms .fz-mcdu > .fz-knob{position:absolute;margin:0;max-width:none;z-index:2}
 #fms .fz-nu .fz-knob{display:none}
+/* 文字ごとの大小（実機：プロンプト・単位は小さい文字。字の幅は同じ） */
+#fms .fz-scr i.zs,#fms .fz-scr i.zl{display:inline-block;font-style:normal;transform-origin:50% 72%}
+#fms .fz-scr i.zs{transform:scale(.78)}
+#fms .fz-scr i.zl{transform:scale(1.28)}
