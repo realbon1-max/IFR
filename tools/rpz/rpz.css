@@ -38,7 +38,7 @@ html.rpzmv-lock,html.rpzmv-lock body{overflow:hidden}
 .rpzmv-top{display:flex;align-items:center;gap:6px;margin-bottom:4px}
 .rpzmv-top>b{font-size:14px;color:var(--ink)}
 .rpzmv-st{font-size:12px;font-weight:700;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rpzmv-st.bad{color:var(--no)}.rpzmv-st.miss{color:var(--cau)}.rpzmv-st.ok{color:var(--go)}
-.rpzmv-set,.rpzmv-x{font:inherit;font-size:13px;min-height:40px;padding:4px 12px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.rpzmv-set,.rpzmv-x{font:inherit;font-size:13px;min-height:40px;padding:4px 10px;white-space:nowrap;flex:none;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .rpzmv-top>b{white-space:nowrap}.rpzmv-x{font-weight:700}
 .rpzmv-strip .rpz-h{display:none}
 .rpzmv-body{flex:1 1 auto;overflow:auto;position:relative;-webkit-overflow-scrolling:touch}

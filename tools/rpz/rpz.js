@@ -10,6 +10,9 @@ const short=s=>String(s||'').replace(/-RNAV$/,'').replace(/ DEPARTURE| ARRIVAL/,
 const appS=n=>String(n||'').replace(/ or (LOC|LDA|NDB|VOR)( [A-Z])?/,'').replace(/\s*\(.*\)/,'').replace(/RWY\s*/,'').replace(/\s+/g,'');
 const pl=a=>{let d=0;for(let i=1;i<a.length;i++)if(a[i-1]&&a[i])d+=gc(a[i-1],a[i]);return d};
 const fp=f=>{try{return fixPos(f)}catch(e){return null}};
+// 公示直行経路か航空路で直接つながっているか
+function linked(a,b){if(!a||!b)return false;if(a===b)return true;try{const D=window.DIR||(typeof DIR!=='undefined'?DIR:null);if(D&&((D[a]||[]).some(d=>d.to===b)||(D[b]||[]).some(d=>d.to===a)))return true}catch(e){}
+  try{const R=(typeof NAV!=='undefined'&&NAV.R)||{};for(const k in R){const P=R[k].p;const i=P.indexOf(a);if(i>=0&&(P[i+1]===b||P[i-1]===b))return true}}catch(e){}return false}
 
 // 今の計画の状態を調べる
 function state(){const P=procSel();const R=S.route;const A=ap(R.dep),B=ap(R.dst);let C=null;try{C=routeCalc()}catch(e){}
@@ -29,9 +32,9 @@ function state(){const P=procSel();const R=S.route;const A=ap(R.dep),B=ap(R.dst)
   // つながりの確認
   const gaps=[];
   const sidEnd=C&&C.sid&&C.sid.sidEnd||'';
-  if(!vfrD&&P.sid&&sidEnd&&pts.length&&sidEnd!==pts[0]&&!pts.includes(sidEnd)){const a=fp(sidEnd),b=fp(pts[0]);gaps.push({at:'sid',a,b,from:sidEnd,to:pts[0],d:a&&b?gc(a,b):null,msg:'SID の出口から航空路の最初の fix まで、公示されていない直行になっています'});p.sid.bad=p.enr.bad=true}
+  if(!vfrD&&P.sid&&sidEnd&&pts.length&&sidEnd!==pts[0]&&!pts.includes(sidEnd)&&!linked(sidEnd,pts[0])){const a=fp(sidEnd),b=fp(pts[0]);gaps.push({at:'sid',a,b,from:sidEnd,to:pts[0],d:a&&b?gc(a,b):null,msg:'SID の出口から航空路の最初の fix まで、公示されていない直行になっています'});p.sid.bad=p.enr.bad=true}
   const last=pts[pts.length-1];let stE=null;try{const E=entriesFor(B.star||[],P.star);stE=[...E.rw,...E.tr][P.starE||0]}catch(e){}const st0=stE&&stE[1]&&stE[1][0];
-  if(!vfrA&&starOn&&st0&&last&&st0!==last&&!pts.includes(st0)){const a=fp(last),b=fp(st0);gaps.push({at:'star',a,b,from:last,to:st0,d:a&&b?gc(a,b):null,msg:'航空路の最後の fix から STAR の入口まで、公示されていない直行になっています'});p.enr.bad=p.star.bad=true}
+  if(!vfrA&&starOn&&st0&&last&&st0!==last&&!pts.includes(st0)&&!linked(last,st0)){const a=fp(last),b=fp(st0);gaps.push({at:'star',a,b,from:last,to:st0,d:a&&b?gc(a,b):null,msg:'航空路の最後の fix から STAR の入口まで、公示されていない直行になっています'});p.enr.bad=p.star.bad=true}
   const starEnd=starFx[starFx.length-1];
   if(!vfrA&&starOn&&x&&starEnd&&appFx.length&&!appFx.includes(starEnd)&&!(C.arr.appFix||[]).some(f=>f[0]===starEnd)){const a=fp(starEnd),b=fp(appFx[0]);gaps.push({at:'app',a,b,from:starEnd,to:appFx[0],d:a&&b?gc(a,b):null,msg:'STAR の終わりが進入方式の fix につながっていません'});p.star.bad=p.app.bad=true}
   // 距離の帯（出発〜SID出口／航空路／STAR／進入）
@@ -122,7 +125,7 @@ function mvRender(st){const o=mvEl();const body=o.querySelector('.rpzmv-body');c
   if(mb&&mb.parentNode!==body){body.querySelectorAll('#mapBox').forEach(x=>{if(x!==mb)x.remove()});body.appendChild(mb);if(MV.vb&&MAP){MAP.vb=MV.vb;MV.vb=null}setTimeout(mvSize,0)}
   o.querySelector('.rpzmv-strip').innerHTML=stripHTML(st).replace(/<button type="button" class="rpz-mapb"[^>]*>[^<]*<\/button>/,'');
   const miss=['rw','sid','enr','star','app'].filter(k=>!st.p[k].ok).map(k=>st.p[k].t);
-  o.querySelector('.rpzmv-st').textContent=st.gaps.length?'つながっていない所 '+st.gaps.length+' か所':miss.length?'未選択：'+miss.join('・'):'ルートができました';
+  o.querySelector('.rpzmv-st').textContent=st.gaps.length?'未接続 '+st.gaps.length+' か所':miss.length?'未選択：'+miss.join('・'):'ルートができました';
   o.querySelector('.rpzmv-st').className='rpzmv-st '+(st.gaps.length?'bad':miss.length?'miss':'ok');
   const hasR=!!(S.route.rte||'').trim();const tip=`<div class="rpzmv-tip"><span>${hasR?'航空路の線や fix をタップすると、経路の続きを足せます':st.P.sid?'航空路の線をタップすると、SID の出口（'+esc((st.C&&st.C.sid&&st.C.sid.sidEnd)||'')+'）から経路を延ばせます':'航空路の線や fix をタップすると、そこから経路を始められます'}</span>${hasR?'<button type="button" class="rpzmv-undo" data-rpzact="undo">↶ 1区間戻す</button>':''}</div>`;
   o.querySelector('.rpzmv-f').innerHTML=tip+nextHTML(st,true);
