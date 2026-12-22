@@ -29,11 +29,11 @@ function state(){const P=procSel();const R=S.route;const A=ap(R.dep),B=ap(R.dst)
   // つながりの確認
   const gaps=[];
   const sidEnd=C&&C.sid&&C.sid.sidEnd||'';
-  if(!vfrD&&P.sid&&sidEnd&&pts.length&&sidEnd!==pts[0]&&!pts.includes(sidEnd)){const a=fp(sidEnd),b=fp(pts[0]);gaps.push({at:'sid',from:sidEnd,to:pts[0],d:a&&b?gc(a,b):null,msg:'SID の出口から航空路の最初の fix まで、公示されていない直行になっています'});p.sid.bad=p.enr.bad=true}
+  if(!vfrD&&P.sid&&sidEnd&&pts.length&&sidEnd!==pts[0]&&!pts.includes(sidEnd)){const a=fp(sidEnd),b=fp(pts[0]);gaps.push({at:'sid',a,b,from:sidEnd,to:pts[0],d:a&&b?gc(a,b):null,msg:'SID の出口から航空路の最初の fix まで、公示されていない直行になっています'});p.sid.bad=p.enr.bad=true}
   const last=pts[pts.length-1];let stE=null;try{const E=entriesFor(B.star||[],P.star);stE=[...E.rw,...E.tr][P.starE||0]}catch(e){}const st0=stE&&stE[1]&&stE[1][0];
-  if(!vfrA&&starOn&&st0&&last&&st0!==last&&!pts.includes(st0)){const a=fp(last),b=fp(st0);gaps.push({at:'star',from:last,to:st0,d:a&&b?gc(a,b):null,msg:'航空路の最後の fix から STAR の入口まで、公示されていない直行になっています'});p.enr.bad=p.star.bad=true}
+  if(!vfrA&&starOn&&st0&&last&&st0!==last&&!pts.includes(st0)){const a=fp(last),b=fp(st0);gaps.push({at:'star',a,b,from:last,to:st0,d:a&&b?gc(a,b):null,msg:'航空路の最後の fix から STAR の入口まで、公示されていない直行になっています'});p.enr.bad=p.star.bad=true}
   const starEnd=starFx[starFx.length-1];
-  if(!vfrA&&starOn&&x&&starEnd&&appFx.length&&!appFx.includes(starEnd)&&!(C.arr.appFix||[]).some(f=>f[0]===starEnd)){const a=fp(starEnd),b=fp(appFx[0]);gaps.push({at:'app',from:starEnd,to:appFx[0],d:a&&b?gc(a,b):null,msg:'STAR の終わりが進入方式の fix につながっていません'});p.star.bad=p.app.bad=true}
+  if(!vfrA&&starOn&&x&&starEnd&&appFx.length&&!appFx.includes(starEnd)&&!(C.arr.appFix||[]).some(f=>f[0]===starEnd)){const a=fp(starEnd),b=fp(appFx[0]);gaps.push({at:'app',a,b,from:starEnd,to:appFx[0],d:a&&b?gc(a,b):null,msg:'STAR の終わりが進入方式の fix につながっていません'});p.star.bad=p.app.bad=true}
   // 距離の帯（出発〜SID出口／航空路／STAR／進入）
   const depP=A&&A.p,dstP=B&&B.p;const seg=[];
   const sidPts=[depP,...sidFx.map(fp)].filter(Boolean);const enrPts=pts.map(fp).filter(Boolean);const starPts=starFx.map(fp).filter(Boolean);const appPts=appFx.map(fp).filter(Boolean);
@@ -54,7 +54,7 @@ function stripHTML(st){const order=['dep','rw','sid','enr','star','app','dst'];c
     return `<button type="button" class="rpz-pc ${cls}" data-rpz="${k}" aria-label="${o.t}：${o.bad?'つながっていない':o.ok?(o.v||'決定'):'未選択'}"><span class="rpz-t"><i aria-hidden="true">${ic}</i>${o.t}</span><span class="rpz-v">${esc(o.ok||o.bad?(o.v||'—'):'未選択')}</span></button>`};
   const sum=st.seg.reduce((a,s)=>a+(s.d||0),0)||1;
   const bar=st.seg.map(s=>`<i class="rpz-sg ${s.bad?'bad':s.ok?(s.none?'none':'ok'):'miss'}" style="flex:${Math.max(0.04,(s.d||0)/sum).toFixed(3)}"></i>`).join('');
-  return `<div class="rpz-h"><b>ルートの組み立て</b><span class="rpz-n${n===7?' done':''}">${n} / 7</span>${st.tot?`<span class="rpz-d">約${Math.round(st.tot)}NM</span>`:''}</div>
+  return `<div class="rpz-h"><b>ルートの組み立て</b><span class="rpz-n${n===7?' done':''}">${n} / 7</span>${st.tot?`<span class="rpz-d">約${Math.round(st.tot)}NM</span>`:''}<button type="button" class="rpz-mapb" data-rpzmap="1" aria-label="航空路図で経路を見る">🗺 航空路図</button></div>
     <div class="rpz-row">${order.map(pc).join('')}</div>${st.seg.length?`<div class="rpz-bar" aria-hidden="true">${bar}</div>`:''}`}
 function opt(label,sub,act,extra){return `<button type="button" class="rpz-op" data-rpzact="${esc(act)}"${extra||''}><b>${esc(label)}</b>${sub?`<small>${esc(sub)}</small>`:''}</button>`}
 function nextHTML(st){const p=st.p,P=st.P;const R=S.route;
@@ -91,15 +91,58 @@ function act(a){const [k,i,s2]=a.split('|');const P=procSel();
   if(k==='star'){const o=RZ.star[+i];if(!o)return;P.star=o.star;P.starE=o.starE;P.arrMode='star';P.starNo=0;try{plViewReset('star')}catch(x){}return done('STAR を「'+o.name+'」にしました')}
   if(k==='starno'){P.star='';P.starE=0;P.arrMode='full';P.starNo=1;try{plViewReset('arrMode')}catch(x){}return done('STAR を使わないことにしました')}
   if(k==='app'){const o=RZ.app[+i];if(!o)return;P.app=o.x.n;try{plViewReset('app')}catch(x){}return done('進入方式を「'+o.x.n+'」にしました')}}
-function render(){const box=$('rpz'),nx=$('rpzNext');if(!box||!nx)return;const on=PANES.includes(S.tab);box.hidden=nx.hidden=!on;if(!on)return;
+function render(){const box=$('rpz'),nx=$('rpzNext');if(!box||!nx)return;const on=PANES.includes(S.tab);box.hidden=nx.hidden=!on;
+  if(!on&&!MV.open)return;
   let st;try{st=state()}catch(e){console.error(e);box.hidden=nx.hidden=true;return}
-  box.innerHTML=stripHTML(st);nx.innerHTML=nextHTML(st);place()}
+  if(on){box.innerHTML=stripHTML(st);nx.innerHTML=nextHTML(st);place()}
+  if(MV.open)mvRender(st)}
+
+/* ---------- 航空路図で見る（全画面） ---------- */
+const MV={open:false};
+function mvEl(){let o=$('rpzMap');if(o)return o;o=document.createElement('div');o.id='rpzMap';o.className='rpzmv';o.hidden=true;o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','航空路図で経路を見る');
+  o.innerHTML='<div class="rpzmv-h"><div class="rpzmv-top"><b>航空路図</b><span class="rpzmv-st"></span><button type="button" class="rpzmv-set" aria-expanded="false">設定</button><button type="button" class="rpzmv-x" aria-label="閉じる">✕ 閉じる</button></div><div class="rpzmv-strip"></div></div><div class="rpzmv-body"></div><div class="rpzmv-f"></div>';
+  document.body.appendChild(o);
+  o.querySelector('.rpzmv-x').onclick=mvClose;
+  o.querySelector('.rpzmv-set').onclick=e=>{const on=o.classList.toggle('setopen');e.currentTarget.setAttribute('aria-expanded',on);mvSize()};
+  o.addEventListener('click',e=>{const pc=e.target.closest('[data-rpz]');if(pc){const st=state();const q=st.p[pc.dataset.rpz];mvClose();if(!q)return;if(!q.ok||q.bad){goTo(PANES.includes(S.tab)?null:'enr','#rpzNext');return}goTo(q.go,q.sel);return}
+    const op=e.target.closest('[data-rpzact]');if(op){const a=op.dataset.rpzact;if(/^(go|sug|fms)/.test(a))mvClose();act(a)}});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&MV.open)mvClose()});
+  addEventListener('resize',()=>{if(MV.open)mvSize()});
+  return o}
+function mvOpen(){const o=mvEl();MV.open=true;MV.y=scrollY;o.hidden=false;document.documentElement.classList.add('rpzmv-lock');
+  if(!$('mapBox')){try{renderAll()}catch(e){}}
+  render();setTimeout(()=>{mvSize();mvFit()},30)}
+function mvClose(){const o=$('rpzMap');MV.open=false;const mb=$('mapBox');const home=$('rteMap');if(mb&&home&&!home.contains(mb))home.appendChild(mb);
+  if(o){o.hidden=true;o.classList.remove('setopen')}document.documentElement.classList.remove('rpzmv-lock');
+  const sv=$('mapSvg');if(sv)sv.style.height='';try{MAP&&MAP.apply&&MAP.apply()}catch(e){}if(MV.y!=null)scrollTo(0,MV.y);render()}
+function mvRender(st){const o=mvEl();const body=o.querySelector('.rpzmv-body');const mb=$('mapBox');
+  if(mb&&mb.parentNode!==body){body.querySelectorAll('#mapBox').forEach(x=>{if(x!==mb)x.remove()});body.appendChild(mb);setTimeout(mvSize,0)}
+  o.querySelector('.rpzmv-strip').innerHTML=stripHTML(st).replace(/<button type="button" class="rpz-mapb"[^>]*>[^<]*<\/button>/,'');
+  const miss=['rw','sid','enr','star','app'].filter(k=>!st.p[k].ok).map(k=>st.p[k].t);
+  o.querySelector('.rpzmv-st').textContent=st.gaps.length?'つながっていない所 '+st.gaps.length+' か所':miss.length?'未選択：'+miss.join('・'):'ルートができました';
+  o.querySelector('.rpzmv-st').className='rpzmv-st '+(st.gaps.length?'bad':miss.length?'miss':'ok');
+  o.querySelector('.rpzmv-f').innerHTML=nextHTML(st);
+  MV.gaps=st.gaps;mvGaps();mvWatch()}
+function mvSize(){const o=$('rpzMap');if(!o||!MV.open)return;const sv=$('mapSvg');if(!sv)return;const h=o.querySelector('.rpzmv-h').offsetHeight,f=o.querySelector('.rpzmv-f').offsetHeight;
+  const avail=Math.max(220,innerHeight-h-f-(o.classList.contains('setopen')?0:0));sv.style.height=avail+'px';try{MAP&&MAP.apply&&MAP.apply()}catch(e){}}
+function mvFit(){try{const sv=$('mapSvg');const C=MAP&&MAP.C;if(!sv||!C)return;const pts=(C.path&&C.path.length?C.path:[ap(S.route.dep)&&ap(S.route.dep).p,ap(S.route.dst)&&ap(S.route.dst).p]).filter(Boolean);if(!pts.length)return;
+  const xs=pts.map(PX),ys=pts.map(PY);let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);const pad=Math.max(x1-x0,y1-y0)*.12+15;x0-=pad;x1+=pad;y0-=pad;y1+=pad;
+  const ar=(sv.clientHeight||300)/(sv.clientWidth||300);let w=x1-x0,h=y1-y0;if(h/w>ar)w=h/ar;else h=w*ar;const cx=(x0+x1)/2,cy=(y0+y1)/2;
+  MAP.vb={x:cx-w/2,y:cy-h/2,w,h};MAP.key=mapKey(C);MAP.apply&&MAP.apply()}catch(e){console.error(e)}}
+// つながっていない所を地図に赤い点線で重ねる
+function mvGaps(){const sv=$('mapSvg');if(!sv)return;const old=sv.querySelector('g.rpz-gap');if(old)old.remove();if(!MV.open||!MV.gaps||!MV.gaps.length)return;
+  const ns='http://www.w3.org/2000/svg';const g=document.createElementNS(ns,'g');g.setAttribute('class','rpz-gap');let h='';
+  for(const q of MV.gaps){if(!q.a||!q.b)continue;const x1=PX(q.a),y1=PY(q.a),x2=PX(q.b),y2=PY(q.b);const mx=(x1+x2)/2,my=(y1+y2)/2;
+    h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--no)" stroke-width="4" stroke-dasharray="8 6" vector-effect="non-scaling-stroke" opacity=".95"/>`+
+       `<g style="transform:translate(${mx}px,${my}px) scale(var(--k,1))"><rect x="-38" y="-11" width="76" height="20" rx="4" fill="var(--no)"/><text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">未接続 ${q.d!=null?Math.round(q.d)+'NM':''}</text></g>`}
+  g.innerHTML=h;sv.appendChild(g)}
+function mvWatch(){const sv=$('mapSvg');if(!sv||sv._rpzw)return;sv._rpzw=1;new MutationObserver(()=>{if(MV.open&&!sv.querySelector('g.rpz-gap'))mvGaps()}).observe(sv,{childList:true})}
 function place(){const t=$('tabs'),b=$('rpz');if(!t||!b)return;const cs=getComputedStyle(t);if(cs.position==='sticky'){b.style.top=(parseFloat(cs.top)||0)+t.offsetHeight+'px'}else b.style.top='0px'}
 function init(){if($('rpz'))return;const t=$('tabs');if(!t)return;
   const b=document.createElement('div');b.id='rpz';b.className='rpz';b.setAttribute('role','region');b.setAttribute('aria-label','ルートの組み立て');
   const n=document.createElement('div');n.id='rpzNext';n.className='rpz-next';n.setAttribute('aria-live','polite');
   t.after(b);b.after(n);
-  b.addEventListener('click',e=>{const pc=e.target.closest('[data-rpz]');if(!pc)return;const st=state();const o=st.p[pc.dataset.rpz];if(!o)return;
+  b.addEventListener('click',e=>{if(e.target.closest('[data-rpzmap]')){mvOpen();return}const pc=e.target.closest('[data-rpz]');if(!pc)return;const st=state();const o=st.p[pc.dataset.rpz];if(!o)return;
     if(!o.ok||o.bad){goTo(null,'#rpzNext');return}goTo(o.go,o.sel)});
   n.addEventListener('click',e=>{const op=e.target.closest('[data-rpzact]');if(op)act(op.dataset.rpzact)});
   const ra=window.renderAll;if(typeof ra==='function'){window.renderAll=function(){const r=ra.apply(this,arguments);try{render()}catch(e){console.error(e)}return r};try{renderAll=window.renderAll}catch(e){}}
