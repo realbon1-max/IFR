@@ -184,3 +184,8 @@ html.fms-on,html.fms-on body{overflow:hidden}
 #fms .fz-nu .fz-knob{grid-column:1 / -1;justify-self:end;width:min(104px,28vw);max-width:none;margin:2px 4px 0 0}
 #fms .fz-knob .ko{border:2px solid #9aa1a8}
 #fms .fz-knob .ki{width:56%;height:56%;box-shadow:0 3px 6px #000d,inset 0 0 0 2px #0b0d0f,0 0 0 1.5px #6b7178}
+/* ノブを実機の位置へ（RADIO の右、BRT／DIM の下） */
+#fms .fz-mcdu{position:relative}
+#fms .fz-rock{grid-row:1}
+#fms .fz-mcdu > .fz-knob{position:absolute;margin:0;max-width:none;z-index:2}
+#fms .fz-nu .fz-knob{display:none}

@@ -1216,6 +1216,13 @@ function knobTurn(ring,step){if(F.page!=='RADIO'){F.kro=(F.kro||0)+(ring==='o'?s
   else if(b==='xpdr'){const o=String(r.xpdr||'2000').padStart(4,'0');let hi=parseInt(o.slice(0,2),8),lo=parseInt(o.slice(2),8);if(ring==='o')hi=(hi+step+64)%64;else lo=(lo+step+64)%64;r.xpdr=hi.toString(8).padStart(2,'0')+lo.toString(8).padStart(2,'0')}
   if(ring==='o')F.kro=(F.kro||0)+step*24;else F.kri=(F.kri||0)+step*24;saveF();knobUI();draw()}
 function knobUI(){const k=document.getElementById('fmsKnob');if(!k)return;k.querySelector('.ko').style.transform=`rotate(${F.kro||0}deg)`;k.querySelector('.ki').style.transform=`translate(-50%,-50%) rotate(${F.kri||0}deg)`;k.setAttribute('aria-valuetext',F.page==='RADIO'?(F.tbox||'com1').toUpperCase()+' '+(F.radio[F.tbox||'com1']||''):'RADIO ページで使う')}
+// ノブの位置と大きさ（実機の写真：RADIO の右・BRT／DIM の下、7 列目からロッカーの右端までの幅。数字キーはノブの下から）
+function knobLayout(){const k=document.getElementById('fmsKnob'),m=document.querySelector('#fms .fz-mcdu');if(!k||!m)return;const fk=m.querySelector('.fz-fk'),nu=m.querySelector('.fz-nu'),rock=m.querySelector('.fz-rock');if(!fk||!nu||!rock)return;
+  const keys=fk.querySelectorAll(':scope > .k');const c7=keys[6],r2=keys[7];if(!c7||!r2)return;nu.style.paddingTop='0px';
+  const M=m.getBoundingClientRect(),A=c7.getBoundingClientRect(),B=r2.getBoundingClientRect(),Rk=rock.getBoundingClientRect(),N=nu.getBoundingClientRect();
+  const D=Math.round(Math.min(Rk.right-A.left,(Rk.right-A.left)));const top=B.top-M.top+m.scrollTop-2;const left=Rk.right-M.left-D;
+  k.style.width=D+'px';k.style.height=D+'px';k.style.left=left+'px';k.style.top=top+'px';
+  const bottom=B.top-2+D;nu.style.paddingTop=Math.max(0,Math.round(bottom+8-N.top))+'px'}
 function knobInit(){const k=document.getElementById('fmsKnob');if(!k)return;let st=null;
   const ang=e=>{const b=k.getBoundingClientRect();return Math.atan2(e.clientY-(b.top+b.height/2),e.clientX-(b.left+b.width/2))*180/Math.PI};
   const ringOf=e=>{const b=k.getBoundingClientRect();const d=Math.hypot(e.clientX-(b.left+b.width/2),e.clientY-(b.top+b.height/2));return d<b.width*0.29?'i':'o'};
@@ -1224,6 +1231,7 @@ function knobInit(){const k=document.getElementById('fmsKnob');if(!k)return;let 
   k.addEventListener('pointerup',e=>{if(st&&!st.moved){const b=k.getBoundingClientRect();knobTurn(st.ring,e.clientX<b.left+b.width/2?-1:1)}st=null});
   k.addEventListener('pointercancel',()=>{st=null});
   k.addEventListener('wheel',e=>{e.preventDefault();knobTurn(e.shiftKey?'i':ringOf(e),e.deltaY<0?1:-1)},{passive:false});
+  knobLayout();setTimeout(knobLayout,50);window.addEventListener('resize',()=>knobLayout());try{new ResizeObserver(()=>knobLayout()).observe(document.querySelector('#fms .fz-mcdu'))}catch(x){}
   k.addEventListener('keydown',e=>{const m={ArrowUp:['o',1],ArrowDown:['o',-1],ArrowRight:['i',1],ArrowLeft:['i',-1]}[e.key];if(m){e.preventDefault();knobTurn(m[0],m[1])}});knobUI()}
 function plxApply(){const el=document.getElementById('fmsScr');if(!el)return;const p=F.plx||{x:0,y:0};el.style.transform=p.x||p.y?`translate(${p.x*2}px,${p.y*2}px)`:'';el.style.filter=F.brt&&F.brt!==1?`brightness(${F.brt})`:''}
 // DATA LOAD（クロスロード）と CONFIRM YES／NO（マニュアル 6-204〜6-207）
@@ -1466,8 +1474,8 @@ function build(){if(document.getElementById('fms'))return;
     <button type="button" id="fmsLink"></button><button type="button" id="fmsLogB">操作ログ</button><button type="button" id="fmsHide">地図を隠す</button><button type="button" id="fmsFly">飛行モードで見る</button><button type="button" id="fmsClose">閉じる</button></div>
   <div class="fz-body"><div class="fz-mcdu"><div class="fz-bez"><div class="fz-lsks l">${lsk('L')}</div><div class="fz-scr" id="fmsScr" aria-live="polite"></div><div class="fz-lsks r">${lsk('R')}</div></div>
     <div class="fz-fk">${K('PERF','PERF')}${K('NAV','NAV')}${K('PREV','PREV')}${K('FPL','FPL')}${K('PROG','PROG')}${K('DIR','DIR')}${B()}
-      ${K('MENU','MENU')}${K('DLK','DLK')}${K('NEXT','NEXT')}${B()}${B()}${K('RADIO','RADIO')}${B()}<div class="fz-rock" role="group" aria-label="画面の明るさ（BRT／DIM）"><button type="button" class="k rk" data-k="BRT">BRT</button><button type="button" class="k rk" data-k="DIM">DIM</button></div></div>
-    <div class="fz-kp"><div class="fz-alg">${alpha}</div><div class="fz-nu"><div class="fz-nug">${num}</div><div class="fz-spc">${K('+/-','+/−','nu')}${K('/','/','nu')}</div><div class="fz-knob" id="fmsKnob" role="slider" tabindex="0" aria-label="同心ノブ（RADIO ページの枠の値を変える。外側：上の桁、内側：下の桁）" aria-valuetext=""><div class="ko"></div><div class="ki"></div></div></div></div></div>
+      ${K('MENU','MENU')}${K('DLK','DLK')}${K('NEXT','NEXT')}${B()}${B()}${K('RADIO','RADIO')}<div class="fz-rock" role="group" aria-label="画面の明るさ（BRT／DIM）"><button type="button" class="k rk" data-k="BRT">BRT</button><button type="button" class="k rk" data-k="DIM">DIM</button></div></div>
+    <div class="fz-kp"><div class="fz-alg">${alpha}</div><div class="fz-nu"><div class="fz-nug">${num}</div><div class="fz-spc">${K('+/-','+/−','nu')}${K('/','/','nu')}</div></div></div><div class="fz-knob" id="fmsKnob" role="slider" tabindex="0" aria-label="同心ノブ（RADIO ページの枠の値を変える。外側：上の桁、内側：下の桁）" aria-valuetext=""><div class="ko"></div><div class="ki"></div></div></div>
     <div class="fz-right"><div class="fz-mfd"><svg id="fmsMap" aria-label="FMS の経路の地図"></svg><div class="fz-rng"><button type="button" data-r="-" aria-label="縮小">−</button><button type="button" data-r="+" aria-label="拡大">＋</button><button type="button" data-r="v" id="fmsView" aria-label="ARC 表示／計画全体（北が上）">PLAN</button><button type="button" data-r="f" aria-label="計画全体を表示">全体</button><button type="button" id="fmsMapM" aria-haspopup="true" aria-expanded="false" aria-label="地図の表示の入／切（無線施設・飛行場・識別符号）">MAP</button><span class="fz-qk" aria-label="模擬飛行（実機にはない）"><button type="button" id="fmsQRun" aria-label="模擬飛行の開始・停止">▶</button><button type="button" id="fmsQRate" aria-label="模擬飛行の倍速">×1</button></span></div><div class="fz-mapm" id="fmsMapMenu" hidden role="menu" aria-label="地図の表示"><b>MAP</b><button type="button" data-m="nav" role="menuitemcheckbox">NAVAIDS</button><button type="button" data-m="apt" role="menuitemcheckbox">AIRPORTS</button><button type="button" data-m="ids" role="menuitemcheckbox">IDENTS</button></div></div>
     <div class="fz-sim" aria-label="エミュレーターの操作（実機にはない欄）"><div class="fz-sh" id="fmsSimH"><b>エミュレーター操作</b><small>実機にはない欄です</small><i class="fz-tg" aria-hidden="true">▾ 開く</i></div>
       <div class="fz-sr"><div class="fz-seg" id="fmsSrc"><button type="button" data-s="SIM">模擬飛行</button><button type="button" data-s="GPS">端末の GPS</button></div>
@@ -1518,7 +1526,7 @@ function build(){if(document.getElementById('fms'))return;
     else if(k==='Backspace'){key('CLR');e.preventDefault()}else if(k==='Delete'){key('DEL');e.preventDefault()}else if(k==='PageDown'){key('NEXT');e.preventDefault()}else if(k==='PageUp'){key('PREV');e.preventDefault()}else if(k==='Escape'){close()}});
   addEventListener('resize',()=>{if(F.open){fitScr();lskAlign();mapDraw()}});}
 function pgReady(){if(window.PGEO)return;if(window.fmPgLoad)window.fmPgLoad();let n=0;const t=setInterval(()=>{if(window.PGEO||++n>40){clearInterval(t);if(window.PGEO)draw()}},250)}
-function open(){pwApply();build();pgReady();F.open=true;$('fms').hidden=false;document.documentElement.classList.add('fms-on');$('fmsHide').classList.toggle('on',F.hideMap);srcApply();fitScr();if(!F.posOk){F.page='IDENT';F.pg=0}
+function open(){pwApply();build();pgReady();F.open=true;$('fms').hidden=false;setTimeout(()=>{try{knobLayout()}catch(e){}},30);document.documentElement.classList.add('fms-on');$('fmsHide').classList.toggle('on',F.hideMap);srcApply();fitScr();if(!F.posOk){F.page='IDENT';F.pg=0}
   if(!F.pos&&F.src==='SIM'){const L=legs();if(L[0]&&L[0].pos)F.pos=L[0].pos.slice();F.act=Math.min(1,Math.max(0,L.length-1))}draw()}
 function close(){F.open=false;if(F.pos){F.lastPos=F.pos.slice();saveF()}simStop();if(F.gpsW!=null){navigator.geolocation.clearWatch(F.gpsW);F.gpsW=null}const e=$('fms');if(e)e.hidden=true;document.documentElement.classList.remove('fms-on')}
 window.fmsOpen=open;window.fmsLegs=()=>legs();window.fmsDbg={entriesFor:(a,b)=>entriesFor(a,b),tick:()=>simTick(),simStop:()=>simStop(),reset:()=>simReset(),PV,PAGES,go,key,X,F:()=>F,draw:()=>mapDraw()};
