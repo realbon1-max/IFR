@@ -986,18 +986,36 @@ function simUI(){const r=$('fmsRun');if(!r)return;r.textContent=F.sim.run?'■ �
 function lskAlign(){const sc=$('fmsScr');if(!sc)return;const ln=sc.children;document.querySelectorAll('#fms .fz-lsks').forEach(col=>{const cb=col.getBoundingClientRect();
   col.querySelectorAll('.lsk').forEach((b,i)=>{const el=ln[(i+1)*2];if(!el)return;const r=el.getBoundingClientRect();const h=Math.max(30,Math.min(46,r.height*1.9));b.style.top=(r.top+r.height/2-cb.top-h/2)+'px';b.style.height=h+'px'})})}
 /* ---------- MFD 風の地図 ---------- */
+const MPV={};const RSTEP=[2.5,5,10,20,40,80,160];
+function rngTxt(v){return v>=10?String(Math.round(v)):v>=1?String(Math.round(v*10)/10):v.toFixed(2)}
+// 計画表示（北が上）の拡大・縮小と移動。ARC 表示は距離の段を切り替える
+function planZoom(f){if(!MPV.c)return;F.pv={c:(F.pv&&F.pv.c)||MPV.c,r:Math.max(1,Math.min(640,(F.pv?F.pv.r:MPV.r)/f))};mapDraw()}
+function planPan(dx,dy){if(!MPV.c||!MPV.sc)return;const c=(F.pv&&F.pv.c)||MPV.c;F.pv={c:[c[0]+dy/(60*MPV.sc),c[1]-dx/(60*MPV.sc*MPV.k)],r:F.pv?F.pv.r:MPV.r};mapDraw()}
+function arcStep(d){let i=RSTEP.indexOf(F.rng);if(i<0)i=RSTEP.findIndex(r=>r>=F.rng);if(i<0)i=3;i=Math.max(0,Math.min(RSTEP.length-1,i+d));F.rng=RSTEP[i];saveF();mapDraw()}
+function mapGest(sv){if(sv._g)return;sv._g=1;sv.style.touchAction='none';const pts=new Map();let last=null,pinch=null,acc=1;
+  const isPlan=()=>F.view==='plan'||!F.pos;
+  sv.addEventListener('pointerdown',e=>{try{sv.setPointerCapture(e.pointerId)}catch(x){}pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===1)last=[e.clientX,e.clientY];if(pts.size===2){const [a,b]=[...pts.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);acc=1}});
+  sv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);
+    if(pts.size>=2&&pinch){const [a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);const f=d/pinch;
+      if(isPlan()){if(Math.abs(f-1)>0.02){planZoom(f);pinch=d}}else{acc=f;if(acc>1.5){arcStep(-1);pinch=d}else if(acc<0.67){arcStep(1);pinch=d}}return}
+    if(pts.size===1&&last&&isPlan()){const dx=e.clientX-last[0],dy=e.clientY-last[1];if(Math.abs(dx)+Math.abs(dy)>1){planPan(dx,dy);last=[e.clientX,e.clientY]}}});
+  const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(pts.size===1)last=[...pts.values()][0];if(!pts.size)last=null};
+  sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',up);
+  sv.addEventListener('wheel',e=>{e.preventDefault();if(isPlan())planZoom(e.deltaY<0?1.25:0.8);else arcStep(e.deltaY<0?-1:1)},{passive:false});
+  sv.addEventListener('dblclick',()=>{if(isPlan()){F.pv=null;mapDraw()}})}
 function mapDraw(){const sv=$('fmsMap');if(!sv)return;const box=sv.getBoundingClientRect();const w=box.width||400,h=box.height||400;sv.setAttribute('viewBox',`0 0 ${w} ${h}`);
   if(F.hideMap){sv.innerHTML=`<text x="${w/2}" y="${h/2}" text-anchor="middle" class="mt">地図を隠しています（審査・訓練）</text>`;return}
   sv.classList.toggle('arc',F.view!=='plan'&&!!F.pos);
   if(F.view!=='plan'&&F.pos)return arcDraw(sv,w,h);
   const A=legs();const Lm=F.mod?legsOf(F.mod):null;
   let c=F.pos||(A.find(l=>l.pos)||{}).pos||(ap(activePlan().route.dep)||{}).p;
-  if(F.view==='plan'){const pts=(Lm||A).filter(l=>l.pos&&l.seg!=='MISS').map(l=>l.pos);if(pts.length>1){const la=pts.map(q=>q[0]),lo=pts.map(q=>q[1]);c=[(Math.min(...la)+Math.max(...la))/2,(Math.min(...lo)+Math.max(...lo))/2];
+  if(F.view==='plan'&&F.pv&&F.pv.c){c=F.pv.c;F.rng=F.pv.r}
+  else if(F.view==='plan'){const pts=(Lm||A).filter(l=>l.pos&&l.seg!=='MISS').map(l=>l.pos);if(pts.length>1){const la=pts.map(q=>q[0]),lo=pts.map(q=>q[1]);c=[(Math.min(...la)+Math.max(...la))/2,(Math.min(...lo)+Math.max(...lo))/2];
     const ext=Math.max(...pts.map(q=>gc(c,q)));F.rng=[5,10,20,40,80,160,320].find(r=>r*0.95>=ext)||320}}if(!c){sv.innerHTML=`<text x="${w/2}" y="${h/2}" text-anchor="middle" class="mt">FLT PLAN なし</text>`;return}
-  const cx=w/2,cy=F.pos&&F.view!=='plan'?h*0.62:h/2;const sc=(Math.min(w,h)*0.42)/F.rng;const k=Math.cos(c[0]*Math.PI/180);
+  const cx=w/2,cy=F.pos&&F.view!=='plan'?h*0.62:h/2;const sc=(Math.min(w,h)*0.42)/F.rng;const k=Math.cos(c[0]*Math.PI/180);MPV.c=c;MPV.sc=sc;MPV.k=k;MPV.r=F.rng;
   const P=p=>[cx+(p[1]-c[1])*60*k*sc,cy-(p[0]-c[0])*60*sc];const pt=q=>q[0].toFixed(1)+','+q[1].toFixed(1);
   let s='';
-  [1,0.5].forEach(f=>{s+=`<circle cx="${cx}" cy="${cy}" r="${F.rng*f*sc}" class="rr"/>`;s+=`<text x="${cx+F.rng*f*sc*0.71+3}" y="${cy-F.rng*f*sc*0.71-3}" class="rl">${F.rng*f}</text>`});
+  [1,0.5].forEach(f=>{s+=`<circle cx="${cx}" cy="${cy}" r="${F.rng*f*sc}" class="rr"/>`;s+=`<text x="${cx+F.rng*f*sc*0.71+3}" y="${cy-F.rng*f*sc*0.71-3}" class="rl">${rngTxt(F.rng*f)}</text>`});
   {const sp0=staticPath(A);if(sp0){const k=missIdx(A,sp0);s+=`<path d="${pathD(sp0.pts,P,0,k)}" class="fp"/>`;if(k<sp0.pts.length-1)s+=`<path d="${pathD(sp0.pts,P,k,sp0.pts.length-1)}" class="ms"/>`}}
   s+=patShapes(A,P,'hl','hl on');s+=vMarks(A,P,'vt',12);
   // 代替飛行場
@@ -1012,7 +1030,7 @@ function mapDraw(){const sv=$('fmsMap');if(!sv)return;const box=sv.getBoundingCl
     const alt=(F.vc[l.id]&&F.vc[l.id].alt)||l.alt;
     s+=`<text x="${q[0]+8}" y="${q[1]+4}" class="fl${on?' on':''}${mi?' mi':''}">${esc(l.id)}${alt?`<tspan class="fa" x="${q[0]+8}" dy="12">${esc(alt)}</tspan>`:''}</text>`});
   if(F.pos){const q=P(F.pos);let tr=0;const l=A[F.act];if(F.hdgT!=null&&flying())tr=F.hdgT;else if(l&&l.pos)tr=crs(F.pos,l.pos);s+=`<g transform="translate(${q[0]},${q[1]}) rotate(${tr})"><path d="M0,-11L7,8L0,4L-7,8Z" class="own"/></g>`}
-  s+=`<text x="10" y="18" class="mt">${F.mod?'選択中（ACTIVATE 前）は水色の破線':'ACTIVE'}・北が上・${F.rng}NM${F.view==='plan'?'・計画全体':''}${F.link?'':'・練習用の計画'}</text>`;
+  s+=`<text x="10" y="18" class="mt">${F.mod?'選択中（ACTIVATE 前）は水色の破線':'ACTIVE'}・北が上・${rngTxt(F.rng)}NM${F.view==='plan'?(F.pv?'・手動（全体で戻す）':'・計画全体'):''}${F.link?'':'・練習用の計画'}</text>`;
   sv.innerHTML=s}
 
 /* ---------- MFD の ARC 表示（実機の地図画面に似せた機首方位が上の表示） ---------- */
@@ -1080,7 +1098,7 @@ function build(){if(document.getElementById('fms'))return;
     <div class="fz-fk">${K('PERF','PERF')}${K('NAV','NAV')}${K('PREV','PREV')}${K('FPL','FPL')}${K('PROG','PROG')}${K('DIR','DIR')}${B()}
       ${K('MENU','MENU')}${K('DLK','DLK')}${K('NEXT','NEXT')}${B()}${B()}${K('RADIO','RADIO')}${B()}</div>
     <div class="fz-kp"><div class="fz-alg">${alpha}</div><div class="fz-nu"><div class="fz-nug">${num}</div><div class="fz-spc">${K('+/-','+/−','nu')}${K('/','/','nu')}</div></div></div></div>
-    <div class="fz-right"><div class="fz-mfd"><svg id="fmsMap" aria-label="FMS の経路の地図"></svg><div class="fz-rng"><button type="button" data-r="-" aria-label="縮小">−</button><button type="button" data-r="+" aria-label="拡大">＋</button><button type="button" data-r="v" id="fmsView" aria-label="ARC 表示／計画全体（北が上）">PLAN</button></div></div>
+    <div class="fz-right"><div class="fz-mfd"><svg id="fmsMap" aria-label="FMS の経路の地図"></svg><div class="fz-rng"><button type="button" data-r="-" aria-label="縮小">−</button><button type="button" data-r="+" aria-label="拡大">＋</button><button type="button" data-r="v" id="fmsView" aria-label="ARC 表示／計画全体（北が上）">PLAN</button><button type="button" data-r="f" aria-label="計画全体を表示">全体</button></div></div>
     <div class="fz-sim" aria-label="エミュレーターの操作（実機にはない欄）"><div class="fz-sh"><b>エミュレーター操作</b><small>実機にはない欄です</small></div>
       <div class="fz-sr"><div class="fz-seg" id="fmsSrc"><button type="button" data-s="SIM">模擬飛行</button><button type="button" data-s="GPS">端末の GPS</button></div>
         <button type="button" id="fmsRun" class="fz-run">▶ 開始</button>
@@ -1095,7 +1113,10 @@ function build(){if(document.getElementById('fms'))return;
   el.addEventListener('pointerup',e=>{const b=e.target.closest('[data-k]');document.querySelectorAll('#fms .dn').forEach(x=>x.classList.remove('dn'));if(!b)return;if(b.dataset.k==='CLR'){if(lp==='done'){lp=null;return}clearTimeout(lp);lp=null}key(b.dataset.k)});
   el.addEventListener('pointercancel',()=>{clearTimeout(lp);lp=null});
   el.addEventListener('contextmenu',e=>{if(e.target.closest('.fz-mcdu'))e.preventDefault()});
-  el.querySelector('.fz-rng').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.r==='v'){F.view=F.view==='plan'?'own':'plan';b.textContent=F.view==='plan'?'ARC':'PLAN';mapDraw();return}F.view='own';$('fmsView').textContent='PLAN';const R=[2.5,5,10,20,40,80,160];let i=R.indexOf(F.rng);if(i<0)i=3;i=Math.max(0,Math.min(R.length-1,i+(b.dataset.r==='+'?-1:1)));F.rng=R[i];saveF();mapDraw()};
+  el.querySelector('.fz-rng').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.r==='v'){F.view=F.view==='plan'?'own':'plan';b.textContent=F.view==='plan'?'ARC':'PLAN';mapDraw();return}
+    if(b.dataset.r==='f'){F.view='plan';F.pv=null;$('fmsView').textContent='ARC';mapDraw();return}
+    if(F.view==='plan'||!F.pos){planZoom(b.dataset.r==='+'?2:0.5);return}arcStep(b.dataset.r==='+'?-1:1)};
+  mapGest($('fmsMap'));
   $('fmsClose').onclick=close;
   $('fmsLink').onclick=toggleLink;
   $('fmsHide').onclick=()=>{F.hideMap=!F.hideMap;saveF();$('fmsHide').classList.toggle('on',F.hideMap);mapDraw()};
