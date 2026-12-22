@@ -13,8 +13,8 @@ const F={open:false,page:'FPL',pg:0,sp:'',msgs:[],mod:null,log:[],t0:null,dirMod
   rng:20,hideMap:false,link:true,own:null,op:{},vc:{},holds:{},pat:{},hs:null,os:null,holdExit:false,perfOk:false,etd:'',missAct:false,hp:null,ofs:'',arrSurf:''};
 window.FMS=F;
 const LS='ifr-fms';
-try{const v=JSON.parse(localStorage.getItem(LS)||'{}');['rng','hideMap','src','link','own','op','vc','holds','pat','perfOk','etd','lastPos','pw','fpls','wt','radio','rnpM','pd','fs','pins','pinsKey','minSel','mdaPub','raim','cfg','trueHdg','plx','arcInt','altR','motF','motL','motTo'].forEach(k=>{if(v[k]!==undefined)F[k]=v[k]})}catch(e){}
-const saveF=()=>{try{localStorage.setItem(LS,JSON.stringify({rng:F.rng,hideMap:F.hideMap,src:F.src,link:F.link,own:F.own,op:F.op,vc:F.vc,holds:F.holds,pat:F.pat,lastPos:F.lastPos,pw:F.pw,fpls:F.fpls,wt:F.wt,radio:F.radio,pins:F.pins,pinsKey:F.pinsKey,rnpM:F.rnpM,pd:F.pd,fs:F.fs,perfOk:F.perfOk,etd:F.etd,minSel:F.minSel,mdaPub:F.mdaPub,raim:F.raim,cfg:F.cfg,trueHdg:F.trueHdg,plx:F.plx,arcInt:F.arcInt,altR:F.altR,motF:F.motF,motL:F.motL,motTo:F.motTo}))}catch(e){}};
+try{const v=JSON.parse(localStorage.getItem(LS)||'{}');['rng','hideMap','src','link','own','op','vc','holds','pat','perfOk','etd','lastPos','pw','fpls','wt','radio','rnpM','pd','fs','pins','pinsKey','minSel','mdaPub','raim','cfg','trueHdg','plx','arcInt','altR','motF','motL','motTo','mapOpt'].forEach(k=>{if(v[k]!==undefined)F[k]=v[k]})}catch(e){}
+const saveF=()=>{try{localStorage.setItem(LS,JSON.stringify({rng:F.rng,hideMap:F.hideMap,src:F.src,link:F.link,own:F.own,op:F.op,vc:F.vc,holds:F.holds,pat:F.pat,lastPos:F.lastPos,pw:F.pw,fpls:F.fpls,wt:F.wt,radio:F.radio,pins:F.pins,pinsKey:F.pinsKey,rnpM:F.rnpM,pd:F.pd,fs:F.fs,perfOk:F.perfOk,etd:F.etd,minSel:F.minSel,mdaPub:F.mdaPub,raim:F.raim,cfg:F.cfg,trueHdg:F.trueHdg,plx:F.plx,arcInt:F.arcInt,altR:F.altR,motF:F.motF,motL:F.motL,motTo:F.motTo,mapOpt:F.mapOpt}))}catch(e){}};
 
 /* ---------- 計画の扱い ---------- */
 const clone=o=>JSON.parse(JSON.stringify(o));
@@ -1315,6 +1315,7 @@ function mapGest(sv){if(sv._g)return;sv._g=1;sv.style.touchAction='none';const p
 /* --- 地図の無線施設・飛行場の記号（Primus EPIC パイロットガイド 6-97・6-98） ---
    無線施設：自機に近い 10 局（緑、識別符号は右）。飛行場・ヘリポート：近い 10 か所（シアン）。飛行計画の waypoint になっているものは重ねて描かない */
 let NVS=null;
+const MO=()=>{F.mapOpt=F.mapOpt||{};const o=F.mapOpt;['nav','apt','ids'].forEach(k=>{if(o[k]==null)o[k]=true});return o};
 function navSet(){if(NVS)return NVS;const G={};(typeof AIPX!=='undefined'&&AIPX.nav||[]).forEach(x=>{const id=x[0];if(!id||x[2]==null)return;const q=[+x[2],+x[3]];let g=(G[id]=G[id]||[]).find(o=>gc(o.p,q)<1.5);if(!g){g={id,p:q,t:{}};G[id].push(g)}g.t[x[1]]=1});
   const out=[];Object.values(G).forEach(a=>a.forEach(g=>{const t=g.t;const vor=t.VOR||t['VOR/DME']||t.VORTAC,dme=t.DME||t.TACAN||t['VOR/DME']||t.VORTAC;out.push({id:g.id,p:g.p,k:vor&&dme?'VD':vor?'V':dme?'D':(t.NDB?'N':'VD')})}));
   navaids().forEach(([k,v])=>{if(!out.some(o=>o.id===k&&gc(o.p,[v[0],v[1]])<1.5))out.push({id:k,p:[v[0],v[1]],k:'VD',est:1})});NVS=out;return out}
@@ -1335,8 +1336,8 @@ function mapSyms(A,P,ctr,r,fsz,vis){if(!ctr)return '';const wp=new Set();A.forEa
   const lab=(q,id)=>{const wd=id.length*fsz*0.62;const C=[[q[0]+r+3,q[1]+fsz*0.35,'start'],[q[0]+r+3,q[1]+fsz*1.35,'start'],[q[0]-r-3,q[1]+fsz*0.35,'end'],[q[0]-r-3,q[1]+fsz*1.35,'end']];
     const hit=(x0,x1,y)=>used.some(u=>Math.abs(u[1]-y)<fsz*0.9&&!(x1<u[0]||x0>u[0]+u[2]));let pick=C[0];for(const c of C){const x0=c[2]==='end'?c[0]-wd:c[0];if(!hit(x0,x0+wd,c[1])){pick=c;break}}
     const x0=pick[2]==='end'?pick[0]-wd:pick[0];used.push([x0,pick[1],wd]);return `x="${pick[0].toFixed(1)}" y="${pick[1].toFixed(1)}" text-anchor="${pick[2]}"`};
-  Object.keys(DB).filter(k=>DB[k].p&&!wp.has(k)).map(k=>({k,d:gc(ctr,DB[k].p)})).sort((a,b)=>a.d-b.d).slice(0,10).forEach(o=>{const q=P(DB[o.k].p);if(!vis(q))return;const heli=/HELI|ヘリポート/i.test(DB[o.k].n||'');s+=symApt(heli,q[0],q[1],r)+`<text ${lab(q,o.k)} class="sy-apl" font-size="${fsz}">${esc(o.k)}</text>`});
-  navSet().filter(o=>!wp.has(o.id)).map(o=>({o,d:gc(ctr,o.p)})).sort((a,b)=>a.d-b.d).slice(0,10).forEach(({o})=>{const q=P(o.p);if(!vis(q))return;s+=symNav(o.k,q[0],q[1],r)+`<text ${lab(q,o.id)} class="sy-nvl" font-size="${fsz}">${esc(o.id)}</text>`});
+  const mo=MO();(mo.apt?Object.keys(DB):[]).filter(k=>DB[k].p&&!wp.has(k)).map(k=>({k,d:gc(ctr,DB[k].p)})).sort((a,b)=>a.d-b.d).slice(0,10).forEach(o=>{const q=P(DB[o.k].p);if(!vis(q))return;const heli=/HELI|ヘリポート/i.test(DB[o.k].n||'');s+=symApt(heli,q[0],q[1],r)+(mo.ids?`<text ${lab(q,o.k)} class="sy-apl" font-size="${fsz}">${esc(o.k)}</text>`:'')});
+  (mo.nav?navSet():[]).filter(o=>!wp.has(o.id)).map(o=>({o,d:gc(ctr,o.p)})).sort((a,b)=>a.d-b.d).slice(0,10).forEach(({o})=>{const q=P(o.p);if(!vis(q))return;s+=symNav(o.k,q[0],q[1],r)+(mo.ids?`<text ${lab(q,o.id)} class="sy-nvl" font-size="${fsz}">${esc(o.id)}</text>`:'')});
   return s}
 function mapDraw(){const sv=$('fmsMap');if(!sv)return;const box=sv.getBoundingClientRect();const w=box.width||400,h=box.height||400;sv.setAttribute('viewBox',`0 0 ${w} ${h}`);
   if(F.hideMap){sv.innerHTML=`<text x="${w/2}" y="${h/2}" text-anchor="middle" class="mt">地図を隠しています（審査・訓練）</text>`;return}
@@ -1364,7 +1365,7 @@ function mapDraw(){const sv=$('fmsMap');if(!sv)return;const box=sv.getBoundingCl
     if(/^RW/.test(l.id)||l.ap)s+=`<circle cx="${q[0]}" cy="${q[1]}" r="5" class="apt${on?' on':''}"/>`;
     else s+=`<path d="M${q[0]},${q[1]-6}L${q[0]+5.5},${q[1]+4}L${q[0]-5.5},${q[1]+4}Z" class="fx${on?' on':''}${mi?' mi':''}"/>`;
     const alt=(F.vc[l.id]&&F.vc[l.id].alt)||l.alt;
-    s+=`<text x="${q[0]+8}" y="${q[1]+4}" class="fl${on?' on':''}${mi?' mi':''}">${esc(l.id)}${alt?`<tspan class="fa" x="${q[0]+8}" dy="12">${esc(alt)}</tspan>`:''}</text>`});
+    if(MO().ids)s+=`<text x="${q[0]+8}" y="${q[1]+4}" class="fl${on?' on':''}${mi?' mi':''}">${esc(l.id)}${alt?`<tspan class="fa" x="${q[0]+8}" dy="12">${esc(alt)}</tspan>`:''}</text>`});
   if(F.pos){const q=P(F.pos);let tr=0;const l=A[F.act];if(F.hdgT!=null&&flying())tr=F.hdgT;else if(l&&l.pos)tr=crs(F.pos,l.pos);s+=`<g transform="translate(${q[0]},${q[1]}) rotate(${tr})"><path d="M0,-11L7,8L0,4L-7,8Z" class="own"/></g>`}
   if(F.ofs){const O=ofsLegs(A).filter((l,i)=>i>=F.act-1&&l.seg==='ENR'&&l.pos);if(O.length>1)s+=`<path d="M${O.map(l=>pt(P(l.pos))).join('L')}" fill="none" stroke="#ff4fd8" stroke-width="2" stroke-dasharray="8 6"/>`}
   s+=`<text x="10" y="18" class="mt">${F.mod?'選択中（ACTIVATE 前）は水色の破線':'ACTIVE'}・北が上・${rngTxt(F.rng)}NM${F.view==='plan'?(F.pv?'・手動（全体で戻す）':'・計画全体'):''}${F.link?'':'・練習用の計画'}</text>`;
@@ -1404,7 +1405,7 @@ function arcDraw(sv,w,h){const A=legs();const pl=activePlan();const v=mv(pl);con
   A.forEach((l,i)=>{if(!l.pos||l.hidden||(l.tmp==='srch'&&l.id!=='SP001'&&i!==F.act)||(i<F.act&&!(i===F.act-1&&!F.dto)))return;if(l.seg==='MISS'&&!F.missAct&&false)return;const q=P(l.pos);if(Math.hypot(q[0]-cx,q[1]-cy)>R*1.02)return;const on=i===F.act;const c=on?'ac-mg':(i===F.act-1&&flying()?'ac-am':(l.seg==='MISS'&&!F.missAct?'ac-cy':'ac-wt'));
     const r=fs*0.75;if(/^RW/.test(l.id)&&l.ap){const rw=rwyOf(l.ap,l.id.slice(2));const q2=rw&&rw.t?P(dest(rw.t,rw.b,(rw.l||2000)/1852)):null;g+=q2?`<path d="M${pt(q)}L${pt(q2)}" class="ac-rw ${c}"/>`:'';g+=`<circle cx="${q[0]}" cy="${q[1]}" r="${r*0.7}" class="ac-sym ${c}"/>`}
     else g+=`<path d="${star(q[0],q[1],r)}" class="ac-sym ${c}"/>`+(foMark(l)?`<circle cx="${q[0]}" cy="${q[1]}" r="${r*1.25}" class="ac-sym ${c}"/>`:'');
-    g+=`<text x="${q[0]+r+3}" y="${q[1]-r*0.6}" class="${c}" font-size="${fs*1.15}">${esc(l.id)}</text>`});
+    if(MO().ids)g+=`<text x="${q[0]+r+3}" y="${q[1]-r*0.6}" class="${c}" font-size="${fs*1.15}">${esc(l.id)}</text>`});
   s+=`<g clip-path="url(#fzClip)">${g}</g>`;
   // 自機（ヘリコプター）
   const hs=fs*1.3;s+=`<g transform="translate(${cx},${cy})" class="ac-own"><path d="M${-hs},${-hs}L${hs},${hs}M${hs},${-hs}L${-hs},${hs}M0,${-hs*1.3}L0,${hs*1.3}"/><ellipse cx="0" cy="${-hs*0.2}" rx="${hs*0.28}" ry="${hs*0.5}" class="ac-body"/><path d="M${-hs*0.4},${hs*1.1}L${hs*0.4},${hs*1.1}"/></g>`;
@@ -1437,7 +1438,7 @@ function build(){if(document.getElementById('fms'))return;
     <div class="fz-fk">${K('PERF','PERF')}${K('NAV','NAV')}${K('PREV','PREV')}${K('FPL','FPL')}${K('PROG','PROG')}${K('DIR','DIR')}${B()}
       ${K('MENU','MENU')}${K('DLK','DLK')}${K('NEXT','NEXT')}${B()}${B()}${K('RADIO','RADIO')}${B()}</div>
     <div class="fz-kp"><div class="fz-alg">${alpha}</div><div class="fz-nu"><div class="fz-nug">${num}</div><div class="fz-spc">${K('+/-','+/−','nu')}${K('/','/','nu')}</div></div></div></div>
-    <div class="fz-right"><div class="fz-mfd"><svg id="fmsMap" aria-label="FMS の経路の地図"></svg><div class="fz-rng"><button type="button" data-r="-" aria-label="縮小">−</button><button type="button" data-r="+" aria-label="拡大">＋</button><button type="button" data-r="v" id="fmsView" aria-label="ARC 表示／計画全体（北が上）">PLAN</button><button type="button" data-r="f" aria-label="計画全体を表示">全体</button><span class="fz-qk" aria-label="模擬飛行（実機にはない）"><button type="button" id="fmsQRun" aria-label="模擬飛行の開始・停止">▶</button><button type="button" id="fmsQRate" aria-label="模擬飛行の倍速">×1</button></span></div></div>
+    <div class="fz-right"><div class="fz-mfd"><svg id="fmsMap" aria-label="FMS の経路の地図"></svg><div class="fz-rng"><button type="button" data-r="-" aria-label="縮小">−</button><button type="button" data-r="+" aria-label="拡大">＋</button><button type="button" data-r="v" id="fmsView" aria-label="ARC 表示／計画全体（北が上）">PLAN</button><button type="button" data-r="f" aria-label="計画全体を表示">全体</button><button type="button" id="fmsMapM" aria-haspopup="true" aria-expanded="false" aria-label="地図の表示の入／切（無線施設・飛行場・識別符号）">MAP</button><span class="fz-qk" aria-label="模擬飛行（実機にはない）"><button type="button" id="fmsQRun" aria-label="模擬飛行の開始・停止">▶</button><button type="button" id="fmsQRate" aria-label="模擬飛行の倍速">×1</button></span></div><div class="fz-mapm" id="fmsMapMenu" hidden role="menu" aria-label="地図の表示"><b>MAP</b><button type="button" data-m="nav" role="menuitemcheckbox">NAVAIDS</button><button type="button" data-m="apt" role="menuitemcheckbox">AIRPORTS</button><button type="button" data-m="ids" role="menuitemcheckbox">IDENTS</button></div></div>
     <div class="fz-sim" aria-label="エミュレーターの操作（実機にはない欄）"><div class="fz-sh" id="fmsSimH"><b>エミュレーター操作</b><small>実機にはない欄です</small><i class="fz-tg" aria-hidden="true">▾ 開く</i></div>
       <div class="fz-sr"><div class="fz-seg" id="fmsSrc"><button type="button" data-s="SIM">模擬飛行</button><button type="button" data-s="GPS">端末の GPS</button></div>
         <button type="button" id="fmsRun" class="fz-run">▶ 開始</button>
@@ -1470,6 +1471,10 @@ function build(){if(document.getElementById('fms'))return;
   $('fmsSrc').onclick=e=>{const b=e.target.closest('button');if(!b||!b.dataset.s)return;F.src=b.dataset.s;saveF();srcApply();if(F.src==='SIM'&&!F.pos){const L=legs();if(L[0]&&L[0].pos)F.pos=L[0].pos.slice()}draw()};
   $('fmsRun').onclick=()=>{if(F.src!=='SIM')return toast('端末の GPS で動いています。模擬飛行に切り替えると開始できます','bad');F.sim.run?simStop():simStart();draw()};
   $('fmsQRun').onclick=()=>$('fmsRun').click();
+  {const mb=$('fmsMapM'),mm=$('fmsMapMenu');const sync=()=>{const o=MO();mm.querySelectorAll('button').forEach(b=>{const on=!!o[b.dataset.m];b.setAttribute('aria-checked',on);b.classList.toggle('on',on)})};
+    mb.onclick=e=>{e.stopPropagation();mm.hidden=!mm.hidden;mb.setAttribute('aria-expanded',!mm.hidden);sync()};
+    mm.onclick=e=>{const b=e.target.closest('button');if(!b||!b.dataset.m)return;const o=MO();o[b.dataset.m]=!o[b.dataset.m];saveF();sync();mapDraw()};
+    document.addEventListener('pointerdown',e=>{if(!mm.hidden&&!mm.contains(e.target)&&e.target!==mb){mm.hidden=true;mb.setAttribute('aria-expanded','false')}})}
   $('fmsMot').onclick=()=>{motPush();draw()};$('fmsGa').onclick=()=>{if(F.mot)return motCancel(true);const L=legs();if(L.some(l=>l.seg==='MISS')&&!F.missAct){F.missAct=true;F.spdGA=true;draw()}else msg('INVALID ENTRY')};
   $('fmsMan').onchange=e=>{const v=+e.target.value;F.spdMan=v>=40&&v<=200?v:null;if(!F.spdMan)e.target.value='';draw()};
   $('fmsSimH').onclick=()=>{const p=el.querySelector('.fz-sim');const o=p.classList.toggle('open');p.querySelector('.fz-tg').textContent=o?'▴ 閉じる':'▾ 開く'};

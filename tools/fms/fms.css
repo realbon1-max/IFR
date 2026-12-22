@@ -145,3 +145,11 @@ html.fms-on,html.fms-on body{overflow:hidden}
 #fms #fmsMap .sy-nv{fill:none;stroke:#3fe36b;stroke-width:1.6}#fms #fmsMap .sy-dot{fill:#3fe36b}#fms #fmsMap .sy-nvl{fill:#3fe36b}
 #fms #fmsMap .sy-ap{fill:none;stroke:#33d6e6;stroke-width:1.8}#fms #fmsMap .sy-apl{fill:#33d6e6}#fms #fmsMap .sy-hp{fill:#33d6e6}#fms #fmsMap .sy-ht{fill:#0b0f1c;font-weight:700}
 #fms #fmsMap .ac-sym.ac-am{fill:none;stroke:#ffd21f}
+/* 地図の表示メニュー（Primus EPIC の Map メニュー：Navaids・Airports・Idents） */
+#fms .fz-mapm{position:absolute;right:8px;bottom:58px;z-index:6;display:flex;flex-direction:column;gap:6px;min-width:150px;padding:10px;background:#0b1016f2;border:1px solid #33404d;border-radius:10px;box-shadow:0 6px 20px #0008}
+#fms .fz-mapm[hidden]{display:none}
+#fms .fz-mapm b{color:#9fb0bf;font-size:12px;letter-spacing:.08em}
+#fms .fz-mapm button{height:40px;padding:0 12px;border-radius:8px;border:1px solid #33404d;background:#1c242c;color:#8a98a6;font-weight:700;font-size:15px;text-align:left}
+#fms .fz-mapm button::before{content:'□ ';}
+#fms .fz-mapm button.on{color:#fff;border-color:#3fe36b;background:#16301f}
+#fms .fz-mapm button.on::before{content:'■ ';color:#3fe36b}
