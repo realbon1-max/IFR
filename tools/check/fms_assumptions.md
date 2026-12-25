@@ -107,3 +107,11 @@
 - FMS（appFill）では falt を最優先にする。地図の線の元データ（PGEO）の高度と違うときも falt を使う（PGEO に、障害物の箱の数字や LNAV の段階の数字を読んでいた fix があった：RJOF VETOS 1700→≥1900、RJTT RNP RWY16R RIPOD 2561→3800、RJSN MOKBA 1350→≥4000 など）。
 - 「IAF/MAHF 3000」のように役割が2つある fix の高度が読めていなかった（IAF/ のあとを数字と見なさなかった）のを直した。
 - 廃止・改名された fix の名前が CVD に残っていた RJOO RNP RWY32L/32R・ROMD RNP Y RWY02/20 を直した（座標は同じ）。全チャートの CHANGE 欄の「abolished」と PGEO の fix 名を突き合わせ、ほかにはないことを確かめた（HLDG・ALT restriction の廃止は fix の廃止ではない）。
+
+## 手順の waypoint の削除（2026-12-25）
+- SID・STAR・進入・復行の waypoint も DEL＋LSK で消せるようにした（以前は航空路の waypoint だけで、手順の waypoint は INVALID DELETE だった）。マニュアル 4 章「Flight plans are also cleared one waypoint at a time using the DEL key」。
+- 消したあとは前後の waypoint を直接つなぐ（discontinuity は作らない。推定）。
+- 滑走路の waypoint と MAPt は INVALID DELETE（進入の誘導の基準になるため。推定）。
+- 飛行中に TO の waypoint を消すと、航空路と同じく CHANGE ACT LEG の確認を出してから次へ直行。
+- 消した記録は手順（出発地・目的地・SID・STAR・進入）が変わると捨てる。手順を選び直すと元に戻る（挿入した fix と同じ扱い）。
+- マニュアルの「重なった重複 waypoint の片方を消さない」の注意は、アプリでは確かめていない。

@@ -106,10 +106,11 @@ function legsOf0(pl){return withPlan(pl,()=>{const C=routeCalc();const out=[];co
   // 手順（SID・STAR・進入）の fix の前に入れた一時 waypoint（INTERCEPT の *RRxx など）
   {const pk=[pl.route.dep,pl.route.dst,P.sid,P.star,P.app].join('|');const PN=F.pinsKey===pk?(F.pins||{}):{};for(let i=out.length-1;i>=1;i--){const o=out[i];const ids=PN[o.id];if(!ids||!ids.length||!/SID|STAR|APP|MISS/.test(o.seg))continue;
       const add2=ids.map(id=>{const q=F.pw[id];const pp=q?[q.p[0],q.p[1]]:fixPos(id);return pp?{id,seg:o.seg,via:o.via,pos:pp,alt:'',tmp:'pin',pinOf:o.id}:null}).filter(Boolean);out.splice(i,0,...add2)}}
+  {const pk=[pl.route.dep,pl.route.dst,P.sid,P.star,P.app].join('|');const DL=F.pinsKey===pk&&F.pins&&F.pins['#DEL'];if(DL&&DL.length){for(let i=out.length-1;i>=1;i--){const o=out[i];if(!o.tmp&&DL.includes(o.seg+'|'+o.id))out.splice(i,1)}}}
   injectPat(out,v);out.slot=(()=>{const k=out.findIndex(o=>/STAR|APP|DEST/.test(o.seg));return k<0?out.length:k})();
   for(let i=1;i<out.length;i++){const a=out[i-1].pos,b=out[i].pos;if(a&&b){if(out[i].arc){out[i].d=arcLen(out[i],a);out[i].crs=null}else{out[i].d=gc(a,b);out[i].crs=magOf(crs(a,b),v)}}}
   out.E=E;out.C=C;return out})||[]}
-function legs(){const B=legsOf(activePlan());return F.mot?motMerge(B):B}
+function legs(){const ap0=activePlan();{const P0=ap0.proc||{};const pk=[ap0.route.dep,ap0.route.dst,P0.sid,P0.star,P0.app].join('|');if(F.pinsKey&&F.pinsKey!==pk){F.pins={};F.pinsKey=null;saveF()}}const B=legsOf(ap0);return F.mot?motMerge(B):B}
 // 進入の fix の並びに足りない IF・FAF を入れ、高度のない fix に高度を補う（地図の線の元データに IF・FAF・高度が抜けている進入があるため）
 // 高度は、チャートから読んだ進入の fix（CVD）→ 進入のデータの高度（alts）の順に使う
 function appFill(FF,x,apt){const r=x.r||{};const C=(typeof CVD!=='undefined'&&CVD[apt]&&CVD[apt][x.n])||null;const cv={};
@@ -279,7 +280,7 @@ PAGES.FPL={draw(){if(F.cal)return calDraw();if(F.mot)return motFplDraw(legs());c
     if(!sp){F.sp=l.id;return draw()}
     if(sp==='*DELETE*'){if(patDelete(l))return;if(F.holds[l.id]){delete F.holds[l.id];saveF();F.sp='';return draw()}
       if(l.tmp==='pin'&&F.pins&&F.pins[l.pinOf]){F.pins[l.pinOf]=F.pins[l.pinOf].filter(x=>x!==l.id);if(!F.pins[l.pinOf].length)delete F.pins[l.pinOf];saveF();F.sp='';return draw()}
-      if(l.seg==='ENR'&&l.ei!=null){if(flying()&&li===F.act){F.cal={id:l.id,ei:l.ei,li};F.sp='';return draw()}return edit(pl=>enrDelete(pl,l.ei))}return msg('INVALID DELETE')}
+      if(l.seg==='ENR'&&l.ei!=null){if(flying()&&li===F.act){F.cal={id:l.id,ei:l.ei,li};F.sp='';return draw()}return edit(pl=>enrDelete(pl,l.ei))}if(procDelOk(l)){if(flying()&&li===F.act){F.cal={id:l.id,proc:1,li,l};F.sp='';return draw()}procDel(l);if(li<F.act)F.act=Math.max(1,F.act-1);F.sp='';return draw()}return msg('INVALID DELETE')}
     // RADIAL の waypoint の間には入れられない（マニュアル 6-136）
     if(s==='L'&&sp&&!sp.startsWith('*')){const pr=L[li-1];if((pr&&pr.tmp==='rad'&&pr.part==='in'&&pr.of===l.id)||(l.tmp==='rad'&&l.part==='out'))return msg('INVALID ENTRY')}
     // fix の挿入（選んだ行の前に入る）
@@ -824,6 +825,12 @@ function slotIsEntry(L,li){const l=L[li];if(!l||l.seg==='DEST')return true;const
   try{const pl=activePlan();const st=withPlan(pl,()=>{const C=routeCalc();return C&&C.arr&&C.arr.fixes&&C.arr.fixes[0]});return !(st&&st===p.id&&st!==l.id)}catch(e){return true}}
 function procPin(l,id){if(!l||l.tmp||!/SID|STAR|APP|MISS/.test(l.seg))return false;const pl0=activePlan(),P0=pl0.proc||{};const pk=[pl0.route.dep,pl0.route.dst,P0.sid,P0.star,P0.app].join('|');
   if(F.pinsKey!==pk){F.pins={};F.pinsKey=pk}F.pins=F.pins||{};(F.pins[l.id]=F.pins[l.id]||[]).push(id);saveF();return true}
+// 手順（SID・STAR・進入・復行）の waypoint の削除（マニュアル 4-?「計画は DEL キーで1つずつ消せる」）。前後の waypoint を直接つなぐ（推定）。
+// 滑走路・MAPt・目的地は消さない（進入の誘導の基準になるため。INVALID DELETE）。手順を選び直すと元に戻る（挿入した fix と同じ扱い）
+function procDelOk(l){return !!l&&!l.tmp&&/SID|STAR|APP|MISS/.test(l.seg)&&!/^RW\d/.test(l.id)&&l.role!=='MAPt'}
+function procDel(l){const pl0=activePlan(),P0=pl0.proc||{};const pk=[pl0.route.dep,pl0.route.dst,P0.sid,P0.star,P0.app].join('|');
+  if(F.pinsKey!==pk){F.pins={};F.pinsKey=pk}F.pins=F.pins||{};const D=F.pins['#DEL']=F.pins['#DEL']||[];const k=l.seg+'|'+l.id;if(!D.includes(k))D.push(k);
+  if(F.pins[l.id])delete F.pins[l.id];saveF()}
 function tmpWpt(pref,p,def){let n=1;while(NAV.F[pref+String(n).padStart(2,'0')]||F.pw[pref+String(n).padStart(2,'0')])n++;const id=pref+String(n).padStart(2,'0');pwAdd(id,p,def,true);return id}
 F.fpls=F.fpls||{};
 const used=()=>burned;
@@ -1220,7 +1227,7 @@ function motFplLsk(s,i,L){const sp=F.sp.trim().toUpperCase();
 /* --- CHANGE ACT LEG（マニュアル 9-19）：飛行中に TO の waypoint を消すと、確認してから次の waypoint へ直行 --- */
 function calDraw(){title('ACTIVE FLT PLAN');const c=F.cal;putC(row(2),'DELETE '+c.id,'w');putC(row(3),'TO WAYPOINT WILL BE','w');putC(row(4),'REPLACED','w');put(row(6),0,'<CANCEL','w');putR(row(6),'CHANGE ACT LEG>','w')}
 function calLsk(s,i){if(i!==6)return;const c=F.cal;F.cal=null;if(s==='L'){F.sp='';return draw()}
-  edit(pl=>enrDelete(pl,c.ei));const L=legs();const k=Math.min(c.li,L.length-1);F.act=k;F.dto=F.pos?{i:k,from:F.pos.slice(),t:Date.now()}:null;draw()}
+  if(c.proc)procDel(c.l);else edit(pl=>enrDelete(pl,c.ei));const L=legs();const k=Math.min(c.li,L.length-1);F.act=k;F.dto=F.pos?{i:k,from:F.pos.slice(),t:Date.now()}:null;draw()}
 
 /* --- DME アークの区間（進入のアーク）とアークへの INTERCEPT（マニュアル 11-22〜11-28） --- */
 const ARCL='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
