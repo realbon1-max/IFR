@@ -18,4 +18,5 @@ eff = os.environ.get('AIRAC_EFF')
 if eff:
     nxt = (datetime.date.fromisoformat(eff) + datetime.timedelta(days=28)).isoformat()
     h = re.sub(r"const AIRAC_EFF='[\d-]+', AIRAC_NEXT='[\d-]+';", f"const AIRAC_EFF='{eff}', AIRAC_NEXT='{nxt}';", h)
+    h = re.sub(r'<b id="airacHdr">AIRAC [\d-]+</b>', f'<b id="airacHdr">AIRAC {eff}</b>', h)  # 画面上部の表示（起動時にも AIRAC_EFF から書き直す）
 open(p, 'w', encoding='utf-8').write(h); print('embedded', eff or '')
