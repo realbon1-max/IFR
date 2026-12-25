@@ -925,8 +925,10 @@ PAGES.RADIO={draw(){title('RADIO');const r=F.radio;F.tbox=F.tbox||'com1';put(lab
     {const b=F.tbox;const pos={com1:[row(1),'L'],com2:[row(1),'R'],nav1:[row(2),'L'],nav2:[row(2),'R'],adf:[row(3),'L'],xpdr:[row(3),'R']}[b];if(pos){const v=b.startsWith('nav')?nf(b==='nav1'?1:2):String(r[b]);if(pos[1]==='L')put(pos[0],b.startsWith('nav')&&F[b]?F[b].length+1:0,v,'x');else putR(pos[0],v,'x')}}},
   lsk(s,i){const sp=F.sp.trim().toUpperCase();const k={L1:'com1',R1:'com2',L2:'nav1',R2:'nav2',L3:'adf',R3:'xpdr'}[s+i];if(!k)return;F.tbox=k;if(!sp)return draw();
     if((k==='nav1'||k==='nav2')&&/^[A-Z]{2,4}$/.test(sp)){if(!fixPos(sp)&&!navFreq(sp))return msg('NOT IN DATA BASE');const q=navTune(k==='nav1'?1:2,sp);F.sp='';if(!q)msg('FREQ NOT IN DB');return draw()}
-    if((k==='nav1'||k==='nav2')&&/^1[01]\d\.\d{1,2}$/.test(sp)){const v=+sp;if(v<108||v>117.95)return msg('INVALID ENTRY');const n=k==='nav1'?1:2;F['nav'+n]=navByFreq(v,F.pos)||'';F.radio[k]=v.toFixed(2);F.sp='';saveF();return draw()}
-    const ok=k==='xpdr'?/^[0-7]{4}$/.test(sp):k==='adf'?/^\d{3,4}(\.\d)?$/.test(sp):/^1[1-3]\d\.\d{1,3}$/.test(sp);if(!ok)return msg('INVALID ENTRY');F.radio[k]=k.startsWith('com')?(+sp).toFixed(3):k.startsWith('nav')?(+sp).toFixed(2):sp;F.sp='';draw()}};
+    // 周波数は小数点なしでも入る（実機：1187→118.7、11872→118.72、118725→118.725。HF の XXYYYZ と同じ考え方。Primus EPIC 10-52）
+    let fq=sp;if((k.startsWith('com')||k.startsWith('nav'))&&/^1\d{3,5}$/.test(sp))fq=sp.slice(0,3)+'.'+sp.slice(3);
+    if((k==='nav1'||k==='nav2')&&/^1[01]\d\.\d{1,2}$/.test(fq)){const sp=fq;const v=+sp;if(v<108||v>117.95)return msg('INVALID ENTRY');const n=k==='nav1'?1:2;F['nav'+n]=navByFreq(v,F.pos)||'';F.radio[k]=v.toFixed(2);F.sp='';saveF();return draw()}
+    const com=k.startsWith('com');const ok=k==='xpdr'?/^[0-7]{4}$/.test(sp):k==='adf'?/^\d{3,4}(\.\d)?$/.test(sp):/^1[1-3]\d\.\d{1,3}$/.test(fq)&&(!com||(+fq>=118&&+fq<137));if(!ok)return msg('INVALID ENTRY');F.radio[k]=com?(+fq).toFixed(3):k.startsWith('nav')?(+fq).toFixed(2):sp;F.sp='';draw()}};
 PAGES.DLK={draw(){title('DATALINK');put(row(1),0,'<FPL REQUEST','w');put(row(2),0,'<WEATHER REQUEST','w');put(row(3),0,'<MESSAGES','w');put(lab(5),1,'STATUS','w');put(row(5),0,'NO COMM (EMULATOR)','a')},
   lsk(s,i){if(s==='L'&&i<=3)msg('NO COMM')}};
 
