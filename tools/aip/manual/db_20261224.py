@@ -48,6 +48,9 @@ mp={'KANPO':'ENLOL','ONAGA':'ANSES'}
 A['iac']=ren(A['iac'],mp);IAP['RJCK']=ren(IAP.get('RJCK',{}),mp)
 # 従来型進入の図（CVD）：ONAGA は ANSES と同じ位置、KANPO は ENLOL（約0.4NM ずれる）
 CVD['RJCK']=json.loads(json.dumps(CVD['RJCK']).replace('"ONAGA"','"ANSES"').replace('["KANPO", 43.13408, 143.93716','["ENLOL", 43.13762, 143.93776').replace('"KANPO"','"ENLOL"').replace('43.13408, 143.93716','43.13762, 143.93776'))
+for q in CVD['RJCK'].values():
+    for f in (q[0] or []):
+        if isinstance(f,list) and f and f[0]=='ENLOL' and f[5]==7000: f[5]=4500   # KANPO の 7000 を引き継がない（ENLOL は 4500）
 for x in A['iac']:
     if x.get('no'): x['no']=x['no'].replace('EGNAHC','').strip()
 circ={"A":["730 (419)","1600"],"B":["770 (459)","1600"],"C":["770 (459)","2400"],"D":["870 (559)","3200"]}

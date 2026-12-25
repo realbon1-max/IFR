@@ -91,7 +91,7 @@ function legsOf0(pl){return withPlan(pl,()=>{const C=routeCalc();const out=[];co
     if(P.star&&P.arrMode==='star')a.fixes.forEach(f=>{const o=add(f,'STAR',P.star);if(cd[f])o.alt=fmtAlt(cd[f])});
     const x=(dst.iac||[]).find(q=>q.n===P.app);
     if(x){const G=window.PGEO&&PGEO[pl.route.dst]&&PGEO[pl.route.dst]['APP|'+x.n];
-      if(G&&G.F&&G.F.length){let miss=false;let FF=G.F;if(P.arrMode==='vec'){const k=FF.findIndex(f=>/^IF\b/.test(String(f[3]||'')));const k2=FF.findIndex(f=>/^FAF\b/.test(String(f[3]||'')));const s0=k>=0?k:k2;if(s0>0)FF=FF.slice(s0)}else FF=appOnTrack(FF,a,out);FF.forEach(f=>{const lb=String(f[3]||'');const rm=lb.match(/^(IAF|IF|FAF|MAPt)\b/);
+      if(G&&G.F&&G.F.length){let miss=false;let FF=appFill(G.F,x,pl.route.dst);if(P.arrMode==='vec'){const k=FF.findIndex(f=>/^IF\b/.test(String(f[3]||'')));const k2=FF.findIndex(f=>/^FAF\b/.test(String(f[3]||'')));const s0=k>=0?k:k2;if(s0>0)FF=FF.slice(s0)}else FF=appOnTrack(FF,a,out);FF.forEach(f=>{const lb=String(f[3]||'');const rm=lb.match(/^(IAF|IF|FAF|MAPt)\b/);
           const o=add(f[0],miss?'MISS':'APP',miss?'MISSED APPR':appShort(x.n),{pos:[f[1],f[2]]});if(rm)o.role=rm[1];{const na=altTxt(lb.replace(/^(IAF|IF|FAF|MAPt)\s*/,''));if(na&&!(o.alt&&o.alt.replace(/[AB]/g,'')===na))o.alt=na}
           if(!miss&&(/^RW\d/.test(f[0])||f[0]==='MAPt'||(rm&&rm[1]==='MAPt'))){o.role=o.role||'MAPt';miss=true}});
         if(!out.some(o=>o.seg==='MISS'))(x.ma||[]).forEach(f=>{if(fixPos(f)){const o=add(f,'MISS','MISSED APPR');o.role='MA'}})}
@@ -110,6 +110,19 @@ function legsOf0(pl){return withPlan(pl,()=>{const C=routeCalc();const out=[];co
   for(let i=1;i<out.length;i++){const a=out[i-1].pos,b=out[i].pos;if(a&&b){if(out[i].arc){out[i].d=arcLen(out[i],a);out[i].crs=null}else{out[i].d=gc(a,b);out[i].crs=magOf(crs(a,b),v)}}}
   out.E=E;out.C=C;return out})||[]}
 function legs(){const B=legsOf(activePlan());return F.mot?motMerge(B):B}
+// 進入の fix の並びに足りない IF・FAF を入れ、高度のない fix に高度を補う（地図の線の元データに IF・FAF・高度が抜けている進入があるため）
+// 高度は、チャートから読んだ進入の fix（CVD）→ 進入のデータの高度（alts）の順に使う
+function appFill(FF,x,apt){const r=x.r||{};const C=(typeof CVD!=='undefined'&&CVD[apt]&&CVD[apt][x.n])||null;const cv={};
+  if(C&&C[0])C[0].forEach(f=>{if(f&&typeof f[0]==='string')cv[f[0]]={p:[f[2],f[3]],alt:f[5]}});
+  const out=FF.slice();const ids=out.map(f=>f[0]);const lab=f=>String(f[3]||'');
+  const mi=()=>out.findIndex(f=>/^MAPt\b/.test(lab(f))||/^RW\d/.test(f[0]));
+  [['FAF',r.FAF||[]],['IF',r.IF||[]]].forEach(([role,list])=>list.forEach(id=>{
+    if(ids.includes(id)||!/^[A-Z][A-Z0-9]{2,4}$/.test(id)||/^(MAPT|SDF|CAT|ARP|DME|VOR|ILS|LOC)$/.test(id))return;const p=cv[id]?cv[id].p:fixPos(id);if(!p)return;
+    {const A=ap(apt);if(A&&A.p&&gc(A.p,p)>30)return}   // 読み違いの名前（同じ名前の遠くの fix）を入れない
+    let k=mi();if(k<0)return;if(role==='IF'){const kf=out.findIndex(f=>/^FAF\b/.test(lab(f)));if(kf>=0&&kf<k)k=kf}
+    out.splice(k,0,[id,p[0],p[1],role+' ',0]);ids.push(id)}));
+  return out.map(f=>{const lb=lab(f);if(/\d{3,5}/.test(lb))return f;const al=(cv[f[0]]&&cv[f[0]].alt)||(x.alts&&x.alts[f[0]]);
+    return al?[f[0],f[1],f[2],(lb.trim()?lb.trim()+' ':'')+al,f[4]]:f})}
 function altTxt(t){t=String(t||'').trim();let m=t.match(/^≥\s*(\d{3,5})/);if(m)return m[1]+'A';m=t.match(/^≤\s*(\d{3,5})/);if(m)return m[1]+'B';m=t.match(/^(\d{3,5})\b/);return m?m[1]:''}
 function appShort(n){return String(n||'').replace(/ or (LOC|LDA|NDB|VOR)( [A-Z])?/,'').replace(/\s*\(.*\)/,'').replace(/\s+/g,' ').trim()}
 function appType(n){return appShort(n).replace(/\s*RWY\s*\d+[LRC]?$/,'').trim()}
@@ -1062,8 +1075,8 @@ PAGES.TCOMP={draw(){const pl=activePlan();const B=ap(pl.route.dst);const el=B?B.
     const L=legs().filter(l=>(l.seg==='APP'||l.seg==='MISS')&&!l.hidden&&l.pos);const NP=Math.max(1,Math.ceil(L.length/5))+1;pages(NP);title(tt,F.pg,NP);
     if(F.pg===NP-1){put(lab(1),1,'MDA','w');putR(lab(1),'COMP MDA ','w');put(row(1),0,F.mdaPub!=null?String(F.mdaPub):'-----','c');if(F.mdaPub!=null)putR(row(1),String(cor(F.mdaPub)),'g');put(row(6),0,'<LANDING','w');return}
     putR(lab(1),'DB  <-ALT->  BARO ','w');F._tc=[];
-    for(let k=0;k<5;k++){const l=L[F.pg*5+k];if(!l)break;put(row(k+1),0,pad(l.id,6),'g');if(l.alt){const a=+String(l.alt).replace(/[^0-9]/g,'');const suf=String(l.alt).replace(/[0-9]/g,'');const c=cor(a);put(row(k+1),7,a+(suf?'~'+suf+'~':''),'c');putR(row(k+1),c+(suf?'~'+suf+'~':''),'b');F._tc.push([l.id,c,suf])}}
-    put(row(6),0,'<LANDING','w');if(need||F.tcOn)putR(row(6),(F.tcOn?'REMOVE':'ACTIVATE')+'>','w')},
+    for(let k=0;k<5;k++){const l=L[F.pg*5+k];if(!l)break;put(row(k+1),0,pad(l.id,6),'g');if(l.alt){const a=+String(l.alt).replace(/[^0-9]/g,'');const suf=String(l.alt).replace(/[0-9]/g,'');const c=cor(a);put(row(k+1),7,a+(suf?'~'+suf+'~':''),'c');if(t==null)putR(row(k+1),'-----','c');else putR(row(k+1),c+(suf?'~'+suf+'~':''),'b');F._tc.push([l.id,c,suf])}}
+    put(row(6),0,'<LANDING','w');if(t==null)putC(lab(6),'ENTER OAT ON LANDING','a');if(need||F.tcOn)putR(row(6),(F.tcOn?'REMOVE':'ACTIVATE')+'>','w')},
   lsk(s,i){if(F.pg===F._pages-1&&s==='L'&&i===1){const sp=F.sp.trim();if(!sp)return;if(sp==='*DELETE*')F.mdaPub=null;else{if(!/^\d{1,4}$/.test(sp))return msg('INVALID ENTRY');F.mdaPub=+sp}F.sp='';saveF();return draw()}
     if(i!==6)return;if(s==='L')return go('LAND');if(F.pg===F._pages-1)return;if(F.tcOn){F.tcOn=false;(F.tcIds||[]).forEach(id=>delete F.vc[id]);F.tcIds=[];msg('TEMP COMP CANCELED');return}
     const pl=activePlan();const B=ap(pl.route.dst);const el=B?B.e||0:0;const o=X.LD||{};let m=null;try{m=wxFor(pl.route.dst).metar}catch(e){}const t=o.t!=null?o.t:(m?tempOf(m.raw):null);if(t==null)return;const isa=15-2*el/1000;if(!(t<isa||(CFG().tcm==='HOTCOLD'&&t>isa)))return;
