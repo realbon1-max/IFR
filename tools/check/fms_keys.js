@@ -7,11 +7,11 @@ const ALL={pageErr:[],ex:[],silent:[]};{await p.reload();await p.waitForTimeout(
 const res=await p.evaluate((ST)=>{
   const F=()=>fmsDbg.F();const out={pageErr:[],ex:[],silent:[]};let lastErr='';const ce=console.error;console.error=(...a)=>{lastErr=String(a[0]&&a[0].message||a[0]).slice(0,120)+' @'+String(a[0]&&a[0].stack||'').split('\n')[1];ce(...a)};
   const setPlan=(full)=>{const f=F();f.link=false;f.own={route:{dep:full?'RJAF':'',dst:full?'RJSN':'',alt:full?'RJSC':'',rte:full?'HAPPO Y155 HAKBA Y45 TERAD':''},proc:full?{drw:'18',drwManual:1,sid:'HAPPO',sidT:-1,sidE:0,star:'TERAD WEST ARRIVAL',starE:0,app:'RNP Z RWY10',arrMode:'star'}:{drw:'',sid:'',sidT:-1,sidE:0,star:'',starE:0,app:'',arrMode:'star',vecNm:10}}};
-  const base=()=>{const f=F();fmsDbg.simStop();f.mot=null;f.motSus=null;f.cal=null;f.missAct=false;f.altAct=false;f.ofs='';f.hs=null;f.os=null;f.susp=false;f.dto=null;f.vec=null;f.dirMode=false;f.mod=null;f.sp='';f.flash=null;f.fs=null;f.pos=null;f.act=1;f.pat={};f.holds={};f.vc={};f.spdLatch=null};
+  const base=()=>{const f=F();fmsDbg.simStop();f.mot=null;f.motSus=null;f.cal=null;f.missAct=false;f.altAct=false;f.ofs='';f.hs=null;f.os=null;f.susp=false;f.dto=null;f.vec=null;f.dirMode=false;f.mod=null;f.sp='';f.flash=null;f.fs=null;f.pos=null;f.act=1;f.pat={};f.holds={};f.vc={};f.spdLatch=null;f.posOk=false;f.posLd=null};
   const states={
     empty:()=>{base();setPlan(false)},
     ground:()=>{base();setPlan(true)},
-    enr:()=>{base();setPlan(true);const f=F();const L=fmsLegs();const i=L.findIndex(l=>l.id==='TERAD');f.act=i;const a=L[i-1].pos,b=L[i].pos;f.pos=[a[0]+(b[0]-a[0])*0.3,a[1]+(b[1]-a[1])*0.3];f.hdgT=crs(a,b);f.fs={to:Date.now()-600000,land:null,air:10,gnd:10}},
+    enr:()=>{base();setPlan(true);const f=F();const L=fmsLegs();const i=L.findIndex(l=>l.id==='TERAD');f.act=i;const a=L[i-1].pos,b=L[i].pos;f.pos=[a[0]+(b[0]-a[0])*0.3,a[1]+(b[1]-a[1])*0.3];f.hdgT=crs(a,b);f.posOk=true;f.fs={to:Date.now()-600000,land:null,air:10,gnd:10}},
     app:()=>{states.enr();const f=F();const L=fmsLegs();const i=L.findIndex(l=>l.role==='FAF');f.act=i;f.pos=L[i-1].pos.slice();f.missAct=true},
     mot:()=>{states.enr();document.getElementById('fmsMot').click()},
   };
