@@ -115,3 +115,10 @@
 - 飛行中に TO の waypoint を消すと、航空路と同じく CHANGE ACT LEG の確認を出してから次へ直行。
 - 消した記録は手順（出発地・目的地・SID・STAR・進入）が変わると捨てる。手順を選び直すと元に戻る（挿入した fix と同じ扱い）。
 - マニュアルの「重なった重複 waypoint の片方を消さない」の注意は、アプリでは確かめていない。
+
+## 画面の文字のレイアウト・大きさ（AW139 実機の画面の写真に合わせた。2026-12-26）
+- メニューのプロンプト（◀DEPARTURE・PERF INIT▶ など）は大きい文字。行の両端の < > は塗りつぶしの三角で表示（中の文字は < > のまま）。以前はマニュアルの図に合わせて小さい文字にしていた。
+- 小さい文字の見出し行も、大きい文字の行と同じ 24 文字の升目に並べる。ページ番号（1/2 など）は小さい文字。字は少し太め。
+- FMS SETUP：1R を「FLT CONFIG▶」に。FLIGHT CONFIG：BANK FACTOR の範囲を (1-15)（0 は INVALID ENTRY）。2/2 に SBAS の ON／OFF を追加（表示と切り替えだけで、LPV などの動きには効かせていない）。
+- LANDING 1/2：OAT は「---°C/---°F」（入ると °F も出す）。◀TEMP COMP は OAT（入力か METAR）があるときだけ出す。◀DESCENT は写真にないので外した。
+- DESTINATION／PILOT SELECT RAIM 1/2：PLACE と RAIM°TIME。予定時刻の前 15・10・5 分を左、後 5・10・15 分を右に「YES 0525Z」の形で出す。6R は PRED RAIM▶。PREDICTIVE RAIM の <-TIME-> などは小さい文字。

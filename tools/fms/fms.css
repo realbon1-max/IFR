@@ -193,3 +193,10 @@ html.fms-on,html.fms-on body{overflow:hidden}
 #fms .fz-scr i.zs,#fms .fz-scr i.zl{display:inline-block;font-style:normal;transform-origin:50% 72%}
 #fms .fz-scr i.zs{transform:scale(.78)}
 #fms .fz-scr i.zl{transform:scale(1.28)}
+/* AW139 実機の画面の写真に合わせる（2026-12-26）：太めの字、小さい文字の行も 24 文字の升目、行の両端のプロンプトは塗りつぶしの三角 */
+#fms .fz-scr{font-weight:600}
+#fms .fz-scr .ln.sm{letter-spacing:var(--smls,.19em)}
+#fms .fz-scr i.tri{display:inline-block;font-style:normal;position:relative;-webkit-text-fill-color:transparent}
+#fms .fz-scr i.tri::before{content:'';position:absolute;top:50%;left:50%;width:0;height:0;border-style:solid;border-color:transparent;transform:translate(-50%,-50%)}
+#fms .fz-scr i.tri.l::before{border-width:.3em .5em .3em 0;border-right-color:currentColor}
+#fms .fz-scr i.tri.r::before{border-width:.3em 0 .3em .5em;border-left-color:currentColor}
