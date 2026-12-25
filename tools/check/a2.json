@@ -1,0 +1,43 @@
+{
+ "n": 1472,
+ "out": [
+  "RJCO SID KURIS REVERSAL : 区間が作れない（1）",
+  "RJTA SID YOKOTA : 区間が作れない（1）",
+  "RJTA SID ZUSHI : 区間が作れない（1）",
+  "RJTF APP IAC : 区間が作れない（1）",
+  "RJTQ SID MIYAKE REVERSAL : 区間が作れない（1）",
+  "RJTY SID BREEE : 区間が作れない（1）",
+  "RJTY SID BUSYU : 区間が作れない（1）",
+  "RJTY SID FUSSA - RNAV : 区間が作れない（1）",
+  "RJTY SID KANTO - RNAV : 区間が作れない（1）",
+  "RJTY SID TIMAP : 区間が作れない（1）",
+  "RJNH SID OSHIMA : 区間が作れない（1）",
+  "RJOE SID HISAI : 区間が作れない（1）",
+  "RJOE SID KOWA : 区間が作れない（1）",
+  "RJOY SID IZUMI : 区間が作れない（1）",
+  "RJNO SID DOZEN : 区間が作れない（1）",
+  "RJOC SID DOZEN : 区間が作れない（1）",
+  "RJOI SID MATSUYAMA SOUTHEAST : 区間が作れない（1）",
+  "RJOI SID BAALL-RNAV : 区間が作れない（1）",
+  "RJOT SID WASYU-RNAV : 区間が作れない（1）",
+  "RJFA SID ASHIYA REVERSAL  ASHIYA EAST  MISHIMA : 区間が作れない（1）",
+  "RJKA SID KASARI REVERSAL : 区間が作れない（1）",
+  "RJKB SID ERABU REVERSAL : 区間が作れない（1）",
+  "RJKI SID KASARI : 区間が作れない（1）",
+  "RORY SID YORON REVERSAL : 区間が作れない（1）",
+  "RODN SID CUNEK (RNAV) : 区間が作れない（1）",
+  "RODN SID EKOLU : 区間が作れない（1）",
+  "RODN SID HIVAS (RNAV) : 区間が作れない（1）",
+  "RODN SID JILEE : 区間が作れない（1）",
+  "RODN SID TUCOF : 区間が作れない（1）",
+  "ROMD SID CORCO SOUTH-RNAV : 区間が作れない（1）"
+ ],
+ "stat": {
+  "done": 1442,
+  "land": 1442,
+  "kmed": 105,
+  "kmax": 713,
+  "notLast": 0
+ },
+ "errs": []
+}

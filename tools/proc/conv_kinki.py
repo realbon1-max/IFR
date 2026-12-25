@@ -1040,7 +1040,7 @@ def rjos(D):
     for pen in two(B, 232, 142, 187): pen.go(B.p('TOSAR')); B.put('m', pen)
     labs(B, {'TOSAR': ''}); done(B)
 
-    B = Proc(D, A, 'STAR', '', var=V)
+    B = Proc(D, A, 'STAR', 'TOSAR 1', var=V)      # AIRAC 2026-12-24 に TOSAR ARRIVAL → TOSAR 1 ARRIVAL
     B.line('m', 'TOSAR', T); labs(B, {'TOSAR': '', 'TSC': '5000'}); done(B)
 
 

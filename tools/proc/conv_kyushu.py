@@ -849,10 +849,11 @@ def rjda(D):
     def h_iruka(B): B.hold('IRUKA', 282, 'L', 3.0)
     def h_k(B): B.hold(K, 102, 'R', 3.5)                 # AKE の西、インバウンド 102 右旋回
 
-    B = Proc(D, A, 'APP', 'RNP X RWY31 (LP ONLY)', var=V)
-    h_iruka(B); B.line('m', 'IRUKA', 'DATEK', 'GOSKI', 'DZ150', 'DZ152')
+    # AIRAC 2026-12-24：RNP X RWY31（LP のみ）を廃止して RNP Y RWY31（FAF は OBDAX）
+    B = Proc(D, A, 'APP', 'RNP Y RWY31', var=V)
+    h_iruka(B); B.line('m', 'IRUKA', 'DATEK', 'OBDAX', 'DZ150', 'DZ152')
     pen = B.pen('DZ152', 305); pen.go(B.p('DZ153')); pen.R = 1.5; pen.direct(B.p('IRUKA'), 'R'); B.put('x', pen)
-    labs(B, {'IRUKA': 'IAF/MAHF 4000', 'DATEK': 'IF 3100', 'GOSKI': 'FAF 2600', 'DZ150': '', 'DZ152': 'MAPt', 'DZ153': 'MATF'}); done(B)
+    labs(B, {'IRUKA': 'IAF/MAHF 4000', 'DATEK': 'IF 3100', 'OBDAX': 'FAF 2600', 'DZ150': '', 'DZ152': 'MAPt', 'DZ153': 'MATF'}); done(B)
 
     B = Proc(D, A, 'APP', 'RNP Z RWY31', var=V)
     h_iruka(B); B.line('m', 'IRUKA', 'DATEK', 'GOSKI', 'DZ150', 'DZ151')
