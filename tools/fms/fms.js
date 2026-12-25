@@ -92,7 +92,7 @@ function legsOf0(pl){return withPlan(pl,()=>{const C=routeCalc();const out=[];co
     const x=(dst.iac||[]).find(q=>q.n===P.app);
     if(x){const G=window.PGEO&&PGEO[pl.route.dst]&&PGEO[pl.route.dst]['APP|'+x.n];
       if(G&&G.F&&G.F.length){let miss=false;let FF=appFill(G.F,x,pl.route.dst);if(P.arrMode==='vec'){const k=FF.findIndex(f=>/^IF\b/.test(String(f[3]||'')));const k2=FF.findIndex(f=>/^FAF\b/.test(String(f[3]||'')));const s0=k>=0?k:k2;if(s0>0)FF=FF.slice(s0)}else FF=appOnTrack(FF,a,out);FF.forEach(f=>{const lb=String(f[3]||'');const rm=lb.match(/^(IAF|IF|FAF|MAPt)\b/);
-          const o=add(f[0],miss?'MISS':'APP',miss?'MISSED APPR':appShort(x.n),{pos:[f[1],f[2]]});if(rm)o.role=rm[1];{const na=altTxt(lb.replace(/^(IAF|IF|FAF|MAPt)\s*/,''));if(na&&!(o.alt&&o.alt.replace(/[AB]/g,'')===na))o.alt=na}
+          const o=add(f[0],miss?'MISS':'APP',miss?'MISSED APPR':appShort(x.n),{pos:[f[1],f[2]]});if(rm)o.role=rm[1];{const na=altTxt(lb.replace(/^(?:(?:IAF|IF|FAF|MAPt|MAHF|MATF|SDF)\/?)+\s*/,''));if(na&&!(o.alt&&o.alt.replace(/[AB]/g,'')===na))o.alt=na}
           if(!miss&&(/^RW\d/.test(f[0])||f[0]==='MAPt'||(rm&&rm[1]==='MAPt'))){o.role=o.role||'MAPt';miss=true}});
         if(!out.some(o=>o.seg==='MISS'))(x.ma||[]).forEach(f=>{if(fixPos(f)){const o=add(f,'MISS','MISSED APPR');o.role='MA'}})}
       else{const af=a.appFix||[];af.filter(f=>f[1]!=='MA'&&!/別ルート/.test(f[1])).forEach(f=>{const o=add(f[0],'APP',appShort(x.n));o.role=f[1]});
@@ -121,7 +121,7 @@ function appFill(FF,x,apt){const r=x.r||{};const C=(typeof CVD!=='undefined'&&CV
     {const A=ap(apt);if(A&&A.p&&gc(A.p,p)>30)return}   // 読み違いの名前（同じ名前の遠くの fix）を入れない
     let k=mi();if(k<0)return;if(role==='IF'){const kf=out.findIndex(f=>/^FAF\b/.test(lab(f)));if(kf>=0&&kf<k)k=kf}
     out.splice(k,0,[id,p[0],p[1],role+' ',0]);ids.push(id)}));
-  return out.map(f=>{const lb=lab(f);if(/\d{3,5}/.test(lb))return f;const al=(cv[f[0]]&&cv[f[0]].alt)||(x.alts&&x.alts[f[0]]);
+  return out.map(f=>{const lb=lab(f);const fa=x.falt&&x.falt[f[0]];if(fa){const rl=(lb.match(/^(IAF\/MAHF|IF\/IAF|IAF|IF|FAF|MAPt|SDF|MAHF)\b/)||[''])[0];return [f[0],f[1],f[2],(rl?rl+' ':'')+fa,f[4]]}if(/\d{3,5}/.test(lb))return f;const al=(cv[f[0]]&&cv[f[0]].alt)||(x.alts&&x.alts[f[0]]);
     return al?[f[0],f[1],f[2],(lb.trim()?lb.trim()+' ':'')+al,f[4]]:f})}
 function altTxt(t){t=String(t||'').trim();let m=t.match(/^≥\s*(\d{3,5})/);if(m)return m[1]+'A';m=t.match(/^≤\s*(\d{3,5})/);if(m)return m[1]+'B';m=t.match(/^(\d{3,5})\b/);return m?m[1]:''}
 function appShort(n){return String(n||'').replace(/ or (LOC|LDA|NDB|VOR)( [A-Z])?/,'').replace(/\s*\(.*\)/,'').replace(/\s+/g,' ').trim()}

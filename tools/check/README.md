@@ -20,3 +20,4 @@ hoistops/ifr にも check.html と uncertain.js をコピーする。
 - `node fms_posinit.js`：POSITION INIT で LOAD するまでは DIR・模擬飛行の開始が NO PRESENT POSITION、PROGRESS に距離が出ず、LOAD したあとは使えること。
 - `node fms_radio.js`：RADIO の周波数が小数点なしでも入り（1187→118.700 など）、範囲外は INVALID ENTRY になること。
 - `node fms_fly_all.js`：全飛行場の全進入・STAR・SID を模擬飛行で最後まで飛ばす。止まる・回り続ける・位置が壊れる・例外が 0 であること。「区間が作れない」はアプリの手順データに fix がないもの（2026-12-22 時点で 29 件：RJTY・RODN の SID、REVERSAL など、RJTF の「IAC」）。
+- `node alt_survey.js http://localhost:8765/`：全進入で FMS の進入の fix に高度が入っているかを調べる（IAF・IF・FAF の空きを一覧。alt_survey.json）。2026-12-25 時点で IAF・IF・FAF の空きは 27 方式・29 か所で、すべてチャートに数字がない fix。増えたら配信しない。
