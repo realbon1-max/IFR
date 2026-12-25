@@ -621,7 +621,7 @@ PAGES.POSI={draw(){title('POSITION INIT');const rw=refWpt();const g=gpsOne();con
     put(row(6),0,'<POS SENSORS','w');if(F.posOk)putR(row(6),'FLT PLAN>','w')},
   lsk(s,i){const sp=F.sp.trim().toUpperCase();
     if(s==='L'&&i===6)return go('POSS');if(s==='R'&&i===6&&F.posOk)return go('FPL',0);
-    if(s==='L'&&i===2&&sp){if(sp==='*DELETE*'){F.refWpt=null;F.sp='';return draw()}const A=ap(sp);const p=A?A.p:fixPos(sp);if(!p)return msg('NOT IN DATA BASE');F.refWpt={id:sp,p};F.sp='';return draw()}
+    if(s==='L'&&i===2&&sp){if(sp==='*DELETE*'){F.refWpt=null;F.sp='';return draw()}const ll=llIn(sp);const q=ll?{p:ll}:placeIn(sp);if(!q)return msg(/^[NS]\d/.test(sp)?'INVALID ENTRY':'NOT IN DATA BASE');F.refWpt={id:ll?'':(q.def&&q.def!==sp?'':sp),p:q.p};F.sp='';return draw()}
     if(s!=='R'||i>3)return;const rw=refWpt();const p=i===1?F.lastPos:i===2?(rw&&rw.p):gpsOne();if(!p)return;
     if(F.src==='SIM'){simStop();F.pos=p.slice();F.act=1;F.dto=null;F.hs=null;F.os=null;F.hdgT=null}F.posOk=true;F.posLd=i;draw()}};
 const llTxt=p=>{const f2=(v,P,d)=>{const a=Math.abs(v),D=Math.floor(a);let M=Math.round((a-D)*600)/10;let DD=D;if(M>=60){M=0;DD++}return P+String(DD).padStart(d,'0')+'°'+M.toFixed(1).padStart(4,'0')};return f2(p[0],p[0]>=0?'N':'S',2)+' '+f2(p[1],p[1]>=0?'E':'W',3);const f=(v,P,N,d)=>{const a=Math.abs(v),D=Math.floor(a),M=(a-D)*60;return P+String(D).padStart(d,'0')+'°'+M.toFixed(2).padStart(5,'0')};return f(p[0],p[0]>=0?'N':'S','',2)+' '+f(p[1],p[1]>=0?'E':'W','',3)};
@@ -766,8 +766,12 @@ function navByFreq(f,p){try{const L=(AIPX.nav||[]).filter(x=>x[4]&&Math.abs(+x[4
 function navTune(n,id){const q=navFreq(id,F.pos);F['nav'+n]=id;F.radio['nav'+n]=q?q.f:'---.--';saveF();return q}
 function closestNav(p,n){if(!p)return [];return navaids().map(([k,v])=>({id:k,p:[v[0],v[1]],d:gc(p,[v[0],v[1]])})).sort((a,b)=>a.d-b.d).slice(0,n)}
 const mvTxt=v=>Math.abs(Math.round(v))+'°'+(v<0?'W':'E');
-const llIn=t=>{const m=String(t).replace(/\s/g,'').match(/^([NS])(\d{2})(\d{2}(?:\.\d+)?)?([EW])(\d{3})(\d{2}(?:\.\d+)?)?$/);if(!m)return null;
-  const la=(+m[2]+(m[3]?+m[3]/60:0))*(m[1]==='S'?-1:1),lo=(+m[5]+(m[6]?+m[6]/60:0))*(m[4]==='W'?-1:1);return la>90||lo>180?null:[la,lo]};
+// 緯度経度の入力（マニュアル 12-1 の表）：緯度と経度を続けて書く。例 N3757.3E13906.7、N50W50。
+// 桁は左から度・分の順に詰める：N1→1°、N12→12°、N123→12°30′、N1234→12°34′、N1234.56／W1→1°、W123→123°、W1234→123°40′、W12345.67
+const llIn=t=>{const m=String(t).replace(/\s/g,'').match(/^([NS])(\d{1,4})(\.\d{1,2})?([EW])(\d{1,5})(\.\d{1,2})?$/);if(!m)return null;
+  const part=(d,dec,dd)=>{if(dec&&d.length!==dd+2)return null;if(d.length<=dd)return [+d,0];if(d.length===dd+1)return [+d.slice(0,dd),+d[dd]*10];return [+d.slice(0,dd),+(d.slice(dd)+(dec||''))]};
+  const a=part(m[2],m[3],2),o=part(m[5],m[6],3);if(!a||!o||a[1]>=60||o[1]>=60)return null;
+  const la=(a[0]+a[1]/60)*(m[1]==='S'?-1:1),lo=(o[0]+o[1]/60)*(m[4]==='W'?-1:1);return Math.abs(la)>90||Math.abs(lo)>180?null:[la,lo]};
 // 場所の入力：fix・空港・緯度経度・P/B/D（場所/方位/距離）・P/B/P/B
 function placeIn(t){t=String(t).toUpperCase().trim();const ll=llIn(t);if(ll)return {p:ll,def:t};
   const one=s=>{const A=ap(s);if(A&&A.p)return A.p;const q=fixPos(s);return q||null};
