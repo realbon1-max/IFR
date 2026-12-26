@@ -130,3 +130,7 @@
 - SUP で一時設定された位置通報点（FAF）は NAV に足した（17 点）。
 - ミニマは CAT H だけ。アプリは計画の CAT にミニマがないとき CAT H を使う。
 - 一覧の右の列で、名前を 10 文字に切ったあとの空白が残って三角にならないことがあったので、空白を落とすようにした（STAR・STAR TRANS も同じ）。
+
+## GPS のモードと GPS-D（2026-12-26）
+- GPS 1 STATUS 2/2 の MODE と PROGRESS 1/3 の GPS-D の表示を同じ判定にした：位置が取れていて SBAS（FLIGHT CONFIG 2/2）が ON なら MODE=DIFFERENTIAL・GPS-D、OFF なら MODE=NAVIGATION・GPS、位置が取れていなければ ACQUISITION。
+- 以前は MODE だけ DIFFERENTIAL で、PROGRESS は常に GPS だった。SBAS OFF のときの MODE の名前（NAVIGATION）は推定。
