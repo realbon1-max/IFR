@@ -126,7 +126,9 @@ function appFill(FF,x,apt){const r=x.r||{};const C=(typeof CVD!=='undefined'&&CV
     return al?[f[0],f[1],f[2],(lb.trim()?lb.trim()+' ':'')+al,f[4]]:f})}
 function altTxt(t){t=String(t||'').trim();let m=t.match(/^≥\s*(\d{3,5})/);if(m)return m[1]+'A';m=t.match(/^≤\s*(\d{3,5})/);if(m)return m[1]+'B';m=t.match(/^(\d{3,5})\b/);return m?m[1]:''}
 function appShort(n){return String(n||'').replace(/ or (LOC|LDA|NDB|VOR)( [A-Z])?/,'').replace(/\s*\(.*\)/,'').replace(/\s+/g,' ').trim()}
-function appType(n){return appShort(n).replace(/\s*RWY\s*\d+[LRC]?$/,'').trim()}
+// ヘリコプター用（試行運用、AIP SUP）の方式は名前の先頭が COPTER。FMS では H- を付け、灰色で出す（実機の航法データベースにあるかは未確認）
+const isCop=n=>/^COPTER /.test(String(n||''));
+function appType(n){const c=isCop(n);const t=appShort(String(n||'').replace(/^COPTER /,'')).replace(/\s*RWY\s*\d+[LRC]?$/,'').trim();return c?'H-'+t:t}
 const pad=(s,n)=>{s=String(s);return s.length>n?s.slice(0,n):s};
 const d3=x=>String(Math.round(x)%360||360).padStart(3,'0');
 const nm=d=>d==null?'':(d<100?d.toFixed(1):String(Math.round(d)));
@@ -482,12 +484,12 @@ function holdOf(L,i){const l=L[i];const h=l&&F.holds[l.id];if(!h||!l.pos)return 
 /* ---------- DEPARTURE（マニュアル 4-24〜4-28） ---------- */
 function openDep(){const pl=activePlan();if(!pl.route.dep)return msg('NO ORIGIN');F.mod=activePlan();go('DSURF')}
 function twoCol(opts,sel,startRow,per,sl){const half=per/2;for(let k=0;k<per;k++){const o=opts[F.pg*per+k];if(!o)break;const side=k<half?'L':'R';const ln=startRow+(k%half);
-  const t=pad(o.t,10);const on=o.v===sel;if(side==='L')put(row(ln),0,'<'+t,on?'g':'w');else putR(row(ln),t+'>',on?'g':'w');sl[side+ln]=o;if(o.sub!=null){if(side==='L')put(lab(ln+1),1,o.sub,on?'g':'w');else putR(lab(ln+1),o.sub+' ',on?'g':'w')}}}
+  const t=pad(o.t,10).trimEnd();const on=o.v===sel;const cl=o.cop?'d':on?'g':'w';if(side==='L')put(row(ln),0,'<'+t,cl);else putR(row(ln),t+'>',cl);sl[side+ln]=o;if(o.sub!=null){if(side==='L')put(lab(ln+1),1,o.sub,on?'g':'w');else putR(lab(ln+1),o.sub+' ',on?'g':'w')}}}
 PAGES.DSURF={draw(){const pl=plan(),A=ap(pl.route.dep);const rw=(A&&A.rw||[]).map(r=>({t:r.id,v:r.id}));const per=4;pages(Math.max(1,Math.ceil(rw.length/per)));
     title('DEPARTURE SURFACES',F.pg,F._pages);put(row(1),0,pl.route.dep,'w');put(lab(2),1,'RUNWAY','w');putR(lab(2),'HELIPAD ','w');F._o={};
     for(let k=0;k<per;k++){const o=rw[F.pg*per+k];if(!o)break;put(row(k+2),0,'<'+o.t,o.v===pl.proc.drw?'g':'w');F._o['L'+(k+2)]=o}},
   lsk(s,i){const o=F._o[s+i];if(!o)return;Object.assign(pend().proc,{drw:o.v,drwManual:1,sid:'',sidE:0,sidT:-1});go('SIDS')}};
-function sidOpts(pl){const A=ap(pl.route.dep);const P=pl.proc;return (A&&A.sid||[]).filter(x=>!P.drw||(x[2]||[]).some(e=>!e[5]&&(e[0]||[]).some(r=>r.slice(0,2)===P.drw.slice(0,2)))||!(x[2]||[]).some(e=>!e[5])).map(x=>({t:x[0].replace(/-RNAV$/,''),v:x[0]}))}
+function sidOpts(pl){const A=ap(pl.route.dep);const P=pl.proc;return (A&&A.sid||[]).filter(x=>!P.drw||(x[2]||[]).some(e=>!e[5]&&(e[0]||[]).some(r=>r.slice(0,2)===P.drw.slice(0,2)))||!(x[2]||[]).some(e=>!e[5])).map(x=>({t:x[0].replace(/-RNAV$/,'').replace(/^COPTER /,'H-'),v:x[0],cop:isCop(x[0])}))}
 PAGES.SIDS={draw(){const pl=plan();const o=sidOpts(pl);pages(Math.max(1,Math.ceil(o.length/8)));title('SIDs',F.pg,F._pages);
     put(row(1),1,pl.route.dep+' RW'+(pl.proc.drw||'--'),'w');F._o={};twoCol(o,pl.proc.sid,2,8,F._o);if(!o.length)put(row(2),1,'NONE','w');putR(row(6),'ACTIVATE>','w')},
   lsk(s,i){if(s==='R'&&i===6)return activate();const o=F._o[s+i];if(!o)return;Object.assign(pend().proc,{sid:o.v,sidE:0,sidT:-1});
@@ -496,7 +498,7 @@ PAGES.DTRANS={draw(){const pl=plan();const E=entriesFor(ap(pl.route.dep).sid,pl.
     pages(Math.max(1,Math.ceil(o.length/8)));title('DEPARTURE TRANS',F.pg,F._pages);put(row(1),1,pad(pl.route.dep+' RW'+pl.proc.drw+' '+pl.proc.sid.replace(/-RNAV$/,''),22),'w');F._o={};twoCol(o,pl.proc.sidT,2,8,F._o);
     put(row(6),0,'<REVIEW','w');putR(row(6),'ACTIVATE>','w')},
   lsk(s,i){if(i===6)return s==='L'?review('DTRANS'):activate();const o=F._o[s+i];if(!o)return;pend().proc.sidT=o.v;go('DPROC')}};
-function procName(pl,which){const P=pl.proc;if(which==='dep'){const A=ap(pl.route.dep);let t='';if(P.sid){t=P.sid.replace(/-RNAV$/,'');const E=entriesFor(A.sid,P.sid);const tr=E.tr[P.sidT];if(tr)t+='.'+(tr[10]||tr[1][tr[1].length-1])}return pl.route.dep+' RW'+(P.drw||'--')+' '+t}
+function procName(pl,which){const P=pl.proc;if(which==='dep'){const A=ap(pl.route.dep);let t='';if(P.sid){t=P.sid.replace(/-RNAV$/,'').replace(/^COPTER /,'H-');const E=entriesFor(A.sid,P.sid);const tr=E.tr[P.sidT];if(tr)t+='.'+(tr[10]||tr[1][tr[1].length-1])}return pl.route.dep+' RW'+(P.drw||'--')+' '+t}
   return ''}
 PAGES.DPROC={draw(){title('PROCEDURE');put(row(1),1,pad(procName(plan(),'dep'),23),'w');put(row(6),0,'<REVIEW','w');putR(row(6),'ACTIVATE>','w')},
   lsk(s,i){if(i===6)return s==='L'?review('DPROC'):activate()}};
@@ -572,9 +574,9 @@ PAGES.PRAIM={draw(){pages(2);title('PILOT SELECT RAIM',F.pg,2);const R=raimS();
 PAGES.ARR={draw(){const pl=plan(),P=pl.proc;title('ARRIVAL');putR(lab(1),'AIRPORT ','w');putR(row(1),pl.route.dst,'w');
     // 選ぶ前はプロンプトを大きい行に、選んだあとはプロンプトを見出しの行に上げて、選んだものを大きい行に（マニュアル 4-42・4-47）
     const c=minSel(pl),o=minOpts(pl);const f=c&&(c.k==='LPV'||c.k==='LP')?fasOf(pl):null;const chT=f&&f.ch?f.ch+'/'+(f.rpi||'----'):'';
-    const sel=(n,pr,val,maxw)=>{if(val){put(lab(n),1,pr,'w','s');put(row(n),1,String(val).slice(0,maxw),'g','l')}else put(row(n),0,pr,'w')};
+    const sel=(n,pr,val,maxw,cl)=>{if(val){put(lab(n),1,pr,'w','s');put(row(n),1,String(val).slice(0,maxw),cl||'g','l')}else put(row(n),0,pr,'w')};
     const rw=arrRw(pl);sel(1,'<SURFACE',rw?'RW'+rw:'',12);
-    let apT='';if(P.app){const tr=P.arrMode==='vec'?'VECTOR':(iafOf(pl)||'');apT=(tr?tr+'.':'')+appType(P.app).replace(/\s+/g,'')}sel(2,'<APPROACH',apT,c?W-2-c.k.length:22);
+    let apT='';if(P.app){const tr=P.arrMode==='vec'?'VECTOR':(iafOf(pl)||'');apT=(tr?tr+'.':'')+appType(P.app).replace(/\s+/g,'')}sel(2,'<APPROACH',apT,c?W-2-c.k.length:22,isCop(P.app)?'d':'g');
     let stT='';if(P.star&&P.arrMode==='star'){const E=entriesFor(ap(pl.route.dst).star,P.star);const e=[...E.rw,...E.tr][P.starE];const tn=e&&(e[10]||'');stT=(tn&&!/ARRIVAL/.test(tn)?tn+'.':'')+P.star.replace(/-RNAV$/,'').replace(/ ARRIVAL$/,'')}sel(3,'<STAR',stT,chT?W-2-chT.length:22);
     if(c){putR(lab(2),'RNAV MIN'+(o.length>1?'>':' '),'w');putR(row(2),c.k,'g');if(chT)putR(row(3),chT,'g')}
     put(row(6),0,'<REVIEW','w');putR(row(6),'ACTIVATE>','w')},
@@ -586,10 +588,10 @@ PAGES.ASURF={draw(){const pl=plan(),A=ap(pl.route.dst);const rw=(A&&A.rw||[]).ma
     const act=arrRw(activePlan());for(let k=0;k<4;k++){const o=rw[F.pg*4+k];if(!o)break;const sel=o.v===arrRw(pl);put(row(k+1),0,'<'+o.t+(sel&&F.mod&&o.v!==act?' (SEL)':o.v===act?' (ACT)':''),sel?'g':'w');F._o['L'+(k+1)]=o}putR(row(6),'ARRIVAL>','w')},
   lsk(s,i){if(s==='R'&&i===6)return go('ARR');const o=F._o[s+i];if(!o)return;const pl=pend();const A=ap(pl.route.dst);const x=(A.iac||[]).find(q=>q.n===pl.proc.app);
     if(x&&x.rw!==o.v){pl.proc.app='';if(!pl.proc.star)pl.proc.arrMode='star'}F.arrSurf=o.v;go('ARR')}};
-PAGES.APPR={draw(){const pl=plan(),A=ap(pl.route.dst);const sf=F.arrSurf;const o=(A&&A.iac||[]).filter(x=>!sf||String(x.rw)===String(sf)).map(x=>({t:appType(x.n).replace(/\s+/g,''),sub:x.rw,v:x.n}));pages(Math.max(1,Math.ceil(o.length/10)));
+PAGES.APPR={draw(){const pl=plan(),A=ap(pl.route.dst);const sf=F.arrSurf;const o=(A&&A.iac||[]).filter(x=>!sf||String(x.rw)===String(sf)).map(x=>({t:appType(x.n).replace(/\s+/g,''),sub:x.rw,v:x.n,cop:isCop(x.n)}));pages(Math.max(1,Math.ceil(o.length/10)));
     title(pl.route.dst+' APPROACH',F.pg,F._pages);F._o={};
     for(let k=0;k<10;k++){const q=o[F.pg*10+k];if(!q)break;const side=k<5?'L':'R';const ln=1+(k%5);const on=q.v===pl.proc.app;
-      if(side==='L'){put(row(ln),0,'<'+pad(q.t,10),on?'g':'w');put(lab(ln+1),1,q.sub,on?'g':'w')}else{putR(row(ln),pad(q.t,10)+'>',on?'g':'w');putR(lab(ln+1),q.sub+' ',on?'g':'w')}F._o[side+ln]=q}
+      const cl=on?(q.cop?'d':'g'):(q.cop?'d':'w');if(side==='L'){put(row(ln),0,'<'+pad(q.t,10).trimEnd(),cl);put(lab(ln+1),1,q.sub,cl)}else{putR(row(ln),pad(q.t,10).trimEnd()+'>',cl);putR(lab(ln+1),q.sub+' ',cl)}F._o[side+ln]=q}
     if(!o.length)put(row(1),1,'NONE','w');put(row(6),0,'<STAR','w');putR(row(6),'ARRIVAL>','w')},
   lsk(s,i){if(i===6)return go(s==='L'?'STAR':'ARR');const o=F._o[s+i];if(!o)return;const P=pend().proc;P.app=o.v;if(!P.star||P.arrMode!=='star')P.arrMode='full';F.arrSurf='';go('ATRANS')}};
 function iafOf(pl){const G=window.PGEO&&PGEO[pl.route.dst]&&PGEO[pl.route.dst]['APP|'+pl.proc.app];if(!G||!G.F)return '';const f=G.F.find(f=>/^IAF/.test(String(f[3]||'')));return f?f[0]:''}
@@ -598,13 +600,13 @@ PAGES.ATRANS={draw(){const pl=plan(),P=pl.proc;title(pl.route.dst+' APPROACH TRA
   lsk(s,i){const P=pend().proc;if(i===6)return go(s==='L'?'STAR':'ARR');if(s!=='L')return;if(i===1){P.arrMode='vec';go('ARR')}else if(i===2){P.arrMode=P.star?'star':'full';go('STAR')}}};
 PAGES.STAR={draw(){const pl=plan(),A=ap(pl.route.dst);const o=(A&&A.star||[]).map(x=>({t:x[0].replace(/-RNAV$/,''),v:x[0]}));pages(Math.max(1,Math.ceil(o.length/10)));
     title(pl.route.dst+' STAR',F.pg,F._pages);F._o={};const sel=pl.proc.arrMode==='star'?pl.proc.star:'';
-    for(let k=0;k<10;k++){const q=o[F.pg*10+k];if(!q)break;const side=k<5?'L':'R';const ln=1+(k%5);const on=q.v===sel;if(side==='L')put(row(ln),0,'<'+pad(q.t,10),on?'g':'w');else putR(row(ln),pad(q.t,10)+'>',on?'g':'w');F._o[side+ln]=q}
+    for(let k=0;k<10;k++){const q=o[F.pg*10+k];if(!q)break;const side=k<5?'L':'R';const ln=1+(k%5);const on=q.v===sel;if(side==='L')put(row(ln),0,'<'+pad(q.t,10),on?'g':'w');else putR(row(ln),pad(q.t,10).trimEnd()+'>',on?'g':'w');F._o[side+ln]=q}
     if(!o.length)put(row(1),1,'NONE','w');put(row(6),0,'<SURFACE','w');putR(row(6),'ARRIVAL>','w')},
   lsk(s,i){if(i===6)return go(s==='L'?'ASURF':'ARR');const o=F._o[s+i];if(!o)return;const P=pend().proc;Object.assign(P,{star:o.v,starE:0,arrMode:'star'});
     const E=entriesFor(ap(plan().route.dst).star,o.v);go([...E.rw,...E.tr].length>1?'STRANS':'ARR')}};
 PAGES.STRANS={draw(){const pl=plan();const E=entriesFor(ap(pl.route.dst).star,pl.proc.star);const all=[...E.rw,...E.tr];
     const o=all.map((e,k)=>({t:e[10]&&!/ARRIVAL/.test(e[10])?e[10]:(e[0]&&e[0].length?'RW'+e[0].join('/'):e[1][0]),v:k}));pages(Math.max(1,Math.ceil(o.length/10)));
-    title(pl.route.dst+' STAR TRANS',F.pg,F._pages);F._o={};for(let k=0;k<10;k++){const q=o[F.pg*10+k];if(!q)break;const side=k<5?'L':'R';const ln=1+(k%5);const on=q.v===pl.proc.starE;if(side==='L')put(row(ln),0,'<'+pad(q.t,10),on?'g':'w');else putR(row(ln),pad(q.t,10)+'>',on?'g':'w');F._o[side+ln]=q}
+    title(pl.route.dst+' STAR TRANS',F.pg,F._pages);F._o={};for(let k=0;k<10;k++){const q=o[F.pg*10+k];if(!q)break;const side=k<5?'L':'R';const ln=1+(k%5);const on=q.v===pl.proc.starE;if(side==='L')put(row(ln),0,'<'+pad(q.t,10),on?'g':'w');else putR(row(ln),pad(q.t,10).trimEnd()+'>',on?'g':'w');F._o[side+ln]=q}
     put(row(6),0,'<SURFACE','w');putR(row(6),'ARRIVAL>','w')},
   lsk(s,i){if(i===6)return go(s==='L'?'ASURF':'ARR');const o=F._o[s+i];if(!o)return;pend().proc.starE=o.v;go('ARR')}};
 

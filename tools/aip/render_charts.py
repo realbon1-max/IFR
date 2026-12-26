@@ -13,10 +13,11 @@ todo={a:dt for a,dt in latest.items() if SRC.get(a)!=dt or os.environ.get('CHART
 jobs=[]
 for a,dt in todo.items():
     import shutil
-    # 作り直す前に古い画像を消す。ただし MVA の画像（tools/mva/build.py が作る MVA_*・MVAO_*）は残す
+    # 作り直す前に古い画像を消す。ただし MVA の画像（tools/mva/build.py が作る MVA_*・MVAO_*）と
+    # ヘリコプター用の SUP の画像（tools/aip/manual/sup_copter.py が作る SUP_*）は残す
     if os.path.isdir(f'{out}/{a}'):
         for f in os.listdir(f'{out}/{a}'):
-            if not f.startswith(('MVA_','MVAO_')): os.remove(f'{out}/{a}/{f}')
+            if not f.startswith(('MVA_','MVAO_','SUP_')): os.remove(f'{out}/{a}/{f}')
     for f in sorted(os.listdir(f'{root}/{a}__{dt}')):
         m=re.match(r'\w{4}__\s*(SID ?- ?[Ii]nstrument|SID|STAR|IAC|ADC|APDC|GMC)\s*(?:\((.*?)\)?|(-\s*\d+))?\s*(?:＊)?_\d{8}\.pdf$',f.replace('＊',''))
         if not m: continue

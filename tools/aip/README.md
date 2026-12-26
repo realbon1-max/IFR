@@ -27,3 +27,8 @@ AIRAC で変わる内容は、その回の AIRAC AMDT（11月26日発行 → 12�
 4. `manual/db_*.py`：DB（SID/STAR/進入の一覧・ミニマ）、NAV（位置通報点・無線施設・直行経路）、CVD、IAP をチャートを見て直す。
 5. 地図の線：`tools/proc/conv_*.py` の名前・fix を直し、`build_all.py` を通して、変わった飛行場の分だけ pgeo.js に入れる。MVA チャートが変わった飛行場は `tools/mva/build.py`。
 6. LPV のある進入が変わったら `fas_extract.py`（変わった飛行場の zip）→ fas.json → `fas_embed.py`。
+
+## ヘリコプター用計器飛行方式（試行運用、AIP SUP）
+- `HTML=… CHARTS=…/charts SUP=…/SUP_YYYYMMDD.pdf python3 tools/aip/manual/sup_copter.py` で DB・NAV・PLD・CHX とチャート画像（charts/<空港>/SUP_*.webp）を入れ直す。何度流しても同じ結果。run.sh で作り直したあとにも流す。
+- 線は tools/proc/conv_copter.py（build_all.py が読む）。render_charts.py は SUP_* の画像を消さない。
+- SUP が新しくなったら、sup_copter.py の S（SUP 番号・ページ）・APP・SID と conv_copter.py をチャートに合わせて直す。

@@ -1,5 +1,5 @@
 {
- "n": 1472,
+ "n": 1497,
  "out": [
   "RJCO SID KURIS REVERSAL : 区間が作れない（1）",
   "RJTA SID YOKOTA : 区間が作れない（1）",
@@ -33,9 +33,9 @@
   "ROMD SID CORCO SOUTH-RNAV : 区間が作れない（1）"
  ],
  "stat": {
-  "done": 1442,
-  "land": 1442,
-  "kmed": 106,
+  "done": 1467,
+  "land": 1467,
+  "kmed": 105,
   "kmax": 713,
   "notLast": 0
  },

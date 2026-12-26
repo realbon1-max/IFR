@@ -122,3 +122,11 @@
 - FMS SETUP：1R を「FLT CONFIG▶」に。FLIGHT CONFIG：BANK FACTOR の範囲を (1-15)（0 は INVALID ENTRY）。2/2 に SBAS の ON／OFF を追加（表示と切り替えだけで、LPV などの動きには効かせていない）。
 - LANDING 1/2：OAT は「---°C/---°F」（入ると °F も出す）。◀TEMP COMP は OAT（入力か METAR）があるときだけ出す。◀DESCENT は写真にないので外した。
 - DESTINATION／PILOT SELECT RAIM 1/2：PLACE と RAIM°TIME。予定時刻の前 15・10・5 分を左、後 5・10・15 分を右に「YES 0525Z」の形で出す。6R は PRED RAIM▶。PREDICTIVE RAIM の <-TIME-> などは小さい文字。
+
+## ヘリコプター用計器飛行方式（試行運用、AIP SUP。2026-12-26）
+- AIP SUP（2026-12-24 版のまとめ）の 11 空港のヘリコプター用の方式を足した：進入 19（ILS/LOC 11、LOC 1、VOR 7）と SID 6。名前は SUP どおり「COPTER …」。
+- 実機の航法データベースに入っているかは確かめていないので、FMS の一覧（APPROACH・SIDs）と ARRIVAL の選んだ進入は灰色で出す（選んで飛ぶことはできる）。表示名は COPTER を H- に（例：H-ILSX、H-KOMACHI）。
+- 進入の waypoint は IAF（VOR）→ 旋回開始の DME の点 →（ローカライザー／インバウンドに乗る）→ FAF → MAPt。SDF は入れていない。
+- SUP で一時設定された位置通報点（FAF）は NAV に足した（17 点）。
+- ミニマは CAT H だけ。アプリは計画の CAT にミニマがないとき CAT H を使う。
+- 一覧の右の列で、名前を 10 文字に切ったあとの空白が残って三角にならないことがあったので、空白を落とすようにした（STAR・STAR TRANS も同じ）。

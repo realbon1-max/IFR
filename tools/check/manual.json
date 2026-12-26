@@ -1939,5 +1939,230 @@
   "n": "RNP Y RWY20",
   "why": "地図の線の元データ（CVD）が、廃止された WHALE・KISHA の名前のままだった。座標が同じなので POKOL・MD055 に改名した（2026-12-25）。",
   "t": "2026-12-25"
+ },
+ {
+  "a": "RJSK",
+  "k": "APP",
+  "c": "COPTER ILS X or LOC X RWY28",
+  "n": "COPTER ILS X or LOC X RWY28",
+  "cop": 1,
+  "t": "2026-12-26",
+  "why": "ヘリコプター用計器飛行方式（試行運用、AIP SUP）。チャートを目で読んで線を作った：FAF は SUP の座標、ほかは VOR のラジアル／DME と滑走路の末端から。旋回開始の DME（Turn initiation within）で旋回するとし、旋回半径・ローカライザーへの乗り方・復行の上昇の長さ（〜FT まで）は推定。ミニマは CAT H だけで、計画の CAT にかかわらず CAT H の値を使う。"
+ },
+ {
+  "a": "RJSK",
+  "k": "APP",
+  "c": "COPTER VOR Y RWY10",
+  "n": "COPTER VOR Y RWY10",
+  "cop": 1,
+  "t": "2026-12-26",
+  "why": "ヘリコプター用計器飛行方式（試行運用、AIP SUP）。チャートを目で読んで線を作った：FAF は SUP の座標、ほかは VOR のラジアル／DME と滑走路の末端から。旋回開始の DME（Turn initiation within）で旋回するとし、旋回半径・ローカライザーへの乗り方・復行の上昇の長さ（〜FT まで）は推定。ミニマは CAT H だけで、計画の CAT にかかわらず CAT H の値を使う。"
+ },
+ {
+  "a": "RJCB",
+  "k": "APP",
+  "c": "COPTER ILS X or LOC X RWY35",
+  "n": "COPTER ILS X or LOC X RWY35",
+  "cop": 1,
+  "t": "2026-12-26",
+  "why": "ヘリコプター用計器飛行方式（試行運用、AIP SUP）。チャートを目で読んで線を作った：FAF は SUP の座標、ほかは VOR のラジアル／DME と滑走路の末端から。旋回開始の DME（Turn initiation within）で旋回するとし、旋回半径・ローカライザーへの乗り方・復行の上昇の長さ（〜FT まで）は推定。ミニマは CAT H だけで、計画の CAT にかかわらず CAT H の値を使う。"
+ },
+ {
+  "a": "RJCB",
+  "k": "APP",
+  "c": "COPTER VOR Y RWY17",
+  "n": "COPTER VOR Y RWY17",
+  "cop": 1,
+  "t": "2026-12-26",
+  "why": "ヘリコプター用計器飛行方式（試行運用、AIP SUP）。チャートを目で読んで線を作った：FAF は SUP の座標、ほかは VOR のラジアル／DME と滑走路の末端から。旋回開始の DME（Turn initiation within）で旋回するとし、旋回半径・ローカライザーへの乗り方・復行の上昇の長さ（〜FT まで）は推定。ミニマは CAT H だけで、計画の CAT にかかわらず CAT H の値を使う。"
+ },
+ {
+  "a": "RJCK",
+  "k": "APP",
+  "c": "COPTER ILS W or LOC W RWY17",
+  "n": "COPTER ILS W or LOC W RWY17",
+  "cop": 1,
+  "t": "2026-12-26",
+  "why": "ヘリコプター用計器飛行方式（試行運用、AIP SUP）。チャートを目で読んで線を作った：FAF は SUP の座標、ほかは VOR のラジアル／DME と滑走路の末端から。旋回開始の DME（Turn initiation within）で旋回するとし、旋回半径・ローカライザーへの乗り方・復行の上昇の長さ（〜FT まで）は推定。ミニマは CAT H だけで、計画の CAT にかかわらず CAT H の値を使う。"
+ },
+ {
+  "a": "RJSF",
+  "k": "APP",
+  "c": "COPTER ILS X or LOC X RWY01",
+  "n": "COPTER ILS X or LOC X RWY01",
+  "cop": 1,
+  "t": "2026-12-26",
+  "why": "ヘリコプター用計器飛行方式（試行運用、AIP SUP）。チャートを目で読んで線を作った：FAF は SUP の座標、ほかは VOR のラジアル／DME と滑走路の末端から。旋回開始の DME（Turn initiation within）で旋回するとし、旋回半径・ローカライザーへの乗り方・復行の上昇の長さ（〜FT まで）は推定。ミニマは CAT H だけで、計画の CAT にかかわらず CAT H の値を使う。"
+ },
+ {
+  "a": "RJSF",
+  "k": "APP",
+  "c": "COPTER VOR RWY01",
+  "n": "COPTER VOR RWY01",
+  "cop": 1,
+  "t": "2026-12-26",
+  "why": "ヘリコプター用計器飛行方式（試行運用、AIP SUP）。チャートを目で読んで線を作った：FAF は SUP の座標、ほかは VOR のラジアル／DME と滑走路の末端から。旋回開始の DME（Turn initiation within）で旋回するとし、旋回半径・ローカライザーへの乗り方・復行の上昇の長さ（〜FT まで）は推定。ミニマは CAT H だけで、計画の CAT にかかわらず CAT H の値を使う。"
+ },
+ {
+  "a": "RJSF",
+  "k": "APP",
+  "c": "COPTER VOR Y RWY19",
+  "n": "COPTER VOR Y RWY19",
+  "cop": 1,
+  "t": "2026-12-26",
+  "why": "ヘリコプター用計器飛行方式（試行運用、AIP SUP）。チャートを目で読んで線を作った：FAF は SUP の座標、ほかは VOR のラジアル／DME と滑走路の末端から。旋回開始の DME（Turn initiation within）で旋回するとし、旋回半径・ローカライザーへの乗り方・復行の上昇の長さ（〜FT まで）は推定。ミニマは CAT H だけで、計画の CAT にかかわらず CAT H の値を使う。"
+ },
+ {
+  "a": "RJBD",
+  "k": "APP",
+  "c": "COPTER LOC Y RWY15",
+  "n": "COPTER LOC Y RWY15",
+  "cop": 1,
+  "t": "2026-12-26",
+  "why": "ヘリコプター用計器飛行方式（試行運用、AIP SUP）。チャートを目で読んで線を作った：FAF は SUP の座標、ほかは VOR のラジアル／DME と滑走路の末端から。旋回開始の DME（Turn initiation within）で旋回するとし、旋回半径・ローカライザーへの乗り方・復行の上昇の長さ（〜FT まで）は推定。ミニマは CAT H だけで、計画の CAT にかかわらず CAT H の値を使う。"
+ },
+ {
+  "a": "RJBD",
+  "k": "APP",
+  "c": "COPTER VOR RWY33",
+  "n": "COPTER VOR RWY33",
+  "cop": 1,
+  "t": "2026-12-26",
+  "why": "ヘリコプター用計器飛行方式（試行運用、AIP SUP）。チャートを目で読んで線を作った：FAF は SUP の座標、ほかは VOR のラジアル／DME と滑走路の末端から。旋回開始の DME（Turn initiation within）で旋回するとし、旋回半径・ローカライザーへの乗り方・復行の上昇の長さ（〜FT まで）は推定。ミニマは CAT H だけで、計画の CAT にかかわらず CAT H の値を使う。"
+ },
+ {
+  "a": "RJOR",
+  "k": "APP",
+  "c": "COPTER ILS Y or LOC Y RWY10",
+  "n": "COPTER ILS Y or LOC Y RWY10",
+  "cop": 1,
+  "t": "2026-12-26",
+  "why": "ヘリコプター用計器飛行方式（試行運用、AIP SUP）。チャートを目で読んで線を作った：FAF は SUP の座標、ほかは VOR のラジアル／DME と滑走路の末端から。旋回開始の DME（Turn initiation within）で旋回するとし、旋回半径・ローカライザーへの乗り方・復行の上昇の長さ（〜FT まで）は推定。ミニマは CAT H だけで、計画の CAT にかかわらず CAT H の値を使う。"
+ },
+ {
+  "a": "RJSI",
+  "k": "APP",
+  "c": "COPTER ILS X or LOC X RWY20",
+  "n": "COPTER ILS X or LOC X RWY20",
+  "cop": 1,
+  "t": "2026-12-26",
+  "why": "ヘリコプター用計器飛行方式（試行運用、AIP SUP）。チャートを目で読んで線を作った：FAF は SUP の座標、ほかは VOR のラジアル／DME と滑走路の末端から。旋回開始の DME（Turn initiation within）で旋回するとし、旋回半径・ローカライザーへの乗り方・復行の上昇の長さ（〜FT まで）は推定。ミニマは CAT H だけで、計画の CAT にかかわらず CAT H の値を使う。"
+ },
+ {
+  "a": "RJSI",
+  "k": "APP",
+  "c": "COPTER VOR Y RWY02",
+  "n": "COPTER VOR Y RWY02",
+  "cop": 1,
+  "t": "2026-12-26",
+  "why": "ヘリコプター用計器飛行方式（試行運用、AIP SUP）。チャートを目で読んで線を作った：FAF は SUP の座標、ほかは VOR のラジアル／DME と滑走路の末端から。旋回開始の DME（Turn initiation within）で旋回するとし、旋回半径・ローカライザーへの乗り方・復行の上昇の長さ（〜FT まで）は推定。ミニマは CAT H だけで、計画の CAT にかかわらず CAT H の値を使う。"
+ },
+ {
+  "a": "RJFM",
+  "k": "APP",
+  "c": "COPTER ILS X or LOC X RWY27",
+  "n": "COPTER ILS X or LOC X RWY27",
+  "cop": 1,
+  "t": "2026-12-26",
+  "why": "ヘリコプター用計器飛行方式（試行運用、AIP SUP）。チャートを目で読んで線を作った：FAF は SUP の座標、ほかは VOR のラジアル／DME と滑走路の末端から。旋回開始の DME（Turn initiation within）で旋回するとし、旋回半径・ローカライザーへの乗り方・復行の上昇の長さ（〜FT まで）は推定。ミニマは CAT H だけで、計画の CAT にかかわらず CAT H の値を使う。"
+ },
+ {
+  "a": "RJEC",
+  "k": "APP",
+  "c": "COPTER ILS X or LOC X RWY34",
+  "n": "COPTER ILS X or LOC X RWY34",
+  "cop": 1,
+  "t": "2026-12-26",
+  "why": "ヘリコプター用計器飛行方式（試行運用、AIP SUP）。チャートを目で読んで線を作った：FAF は SUP の座標、ほかは VOR のラジアル／DME と滑走路の末端から。旋回開始の DME（Turn initiation within）で旋回するとし、旋回半径・ローカライザーへの乗り方・復行の上昇の長さ（〜FT まで）は推定。ミニマは CAT H だけで、計画の CAT にかかわらず CAT H の値を使う。"
+ },
+ {
+  "a": "RJEC",
+  "k": "APP",
+  "c": "COPTER VOR RWY16",
+  "n": "COPTER VOR RWY16",
+  "cop": 1,
+  "t": "2026-12-26",
+  "why": "ヘリコプター用計器飛行方式（試行運用、AIP SUP）。チャートを目で読んで線を作った：FAF は SUP の座標、ほかは VOR のラジアル／DME と滑走路の末端から。旋回開始の DME（Turn initiation within）で旋回するとし、旋回半径・ローカライザーへの乗り方・復行の上昇の長さ（〜FT まで）は推定。ミニマは CAT H だけで、計画の CAT にかかわらず CAT H の値を使う。"
+ },
+ {
+  "a": "RJNS",
+  "k": "APP",
+  "c": "COPTER ILS X or LOC X RWY30",
+  "n": "COPTER ILS X or LOC X RWY30",
+  "cop": 1,
+  "t": "2026-12-26",
+  "why": "ヘリコプター用計器飛行方式（試行運用、AIP SUP）。チャートを目で読んで線を作った：FAF は SUP の座標、ほかは VOR のラジアル／DME と滑走路の末端から。旋回開始の DME（Turn initiation within）で旋回するとし、旋回半径・ローカライザーへの乗り方・復行の上昇の長さ（〜FT まで）は推定。ミニマは CAT H だけで、計画の CAT にかかわらず CAT H の値を使う。"
+ },
+ {
+  "a": "RJSA",
+  "k": "APP",
+  "c": "COPTER ILS X or LOC X RWY24",
+  "n": "COPTER ILS X or LOC X RWY24",
+  "cop": 1,
+  "t": "2026-12-26",
+  "why": "ヘリコプター用計器飛行方式（試行運用、AIP SUP）。チャートを目で読んで線を作った：FAF は SUP の座標、ほかは VOR のラジアル／DME と滑走路の末端から。旋回開始の DME（Turn initiation within）で旋回するとし、旋回半径・ローカライザーへの乗り方・復行の上昇の長さ（〜FT まで）は推定。ミニマは CAT H だけで、計画の CAT にかかわらず CAT H の値を使う。"
+ },
+ {
+  "a": "RJSA",
+  "k": "APP",
+  "c": "COPTER VOR X RWY06",
+  "n": "COPTER VOR X RWY06",
+  "cop": 1,
+  "t": "2026-12-26",
+  "why": "ヘリコプター用計器飛行方式（試行運用、AIP SUP）。チャートを目で読んで線を作った：FAF は SUP の座標、ほかは VOR のラジアル／DME と滑走路の末端から。旋回開始の DME（Turn initiation within）で旋回するとし、旋回半径・ローカライザーへの乗り方・復行の上昇の長さ（〜FT まで）は推定。ミニマは CAT H だけで、計画の CAT にかかわらず CAT H の値を使う。"
+ },
+ {
+  "a": "RJSK",
+  "k": "SID",
+  "c": "COPTER KOMACHI REVERSAL",
+  "n": "COPTER KOMACHI REVERSAL",
+  "cop": 1,
+  "t": "2026-12-26",
+  "why": "ヘリコプター用の SID（試行運用、AIP SUP）。チャートを目で読んで線を作った。高度（〜FT まで）で旋回する所の距離と旋回半径は推定。"
+ },
+ {
+  "a": "RJOR",
+  "k": "SID",
+  "c": "COPTER KURAYOSHI REVERSAL",
+  "n": "COPTER KURAYOSHI REVERSAL",
+  "cop": 1,
+  "t": "2026-12-26",
+  "why": "ヘリコプター用の SID（試行運用、AIP SUP）。チャートを目で読んで線を作った。高度（〜FT まで）で旋回する所の距離と旋回半径は推定。"
+ },
+ {
+  "a": "RJSI",
+  "k": "SID",
+  "c": "COPTER KITAKAMI REVERSAL",
+  "n": "COPTER KITAKAMI REVERSAL",
+  "cop": 1,
+  "t": "2026-12-26",
+  "why": "ヘリコプター用の SID（試行運用、AIP SUP）。チャートを目で読んで線を作った。高度（〜FT まで）で旋回する所の距離と旋回半径は推定。"
+ },
+ {
+  "a": "RJEC",
+  "k": "SID",
+  "c": "COPTER HIGUMA REVERSAL",
+  "n": "COPTER HIGUMA REVERSAL",
+  "cop": 1,
+  "t": "2026-12-26",
+  "why": "ヘリコプター用の SID（試行運用、AIP SUP）。チャートを目で読んで線を作った。高度（〜FT まで）で旋回する所の距離と旋回半径は推定。"
+ },
+ {
+  "a": "RJNS",
+  "k": "SID",
+  "c": "COPTER MAKINOHARA REVERSAL",
+  "n": "COPTER MAKINOHARA REVERSAL",
+  "cop": 1,
+  "t": "2026-12-26",
+  "why": "ヘリコプター用の SID（試行運用、AIP SUP）。チャートを目で読んで線を作った。高度（〜FT まで）で旋回する所の距離と旋回半径は推定。"
+ },
+ {
+  "a": "RJSA",
+  "k": "SID",
+  "c": "COPTER TSUGARU REVERSAL",
+  "n": "COPTER TSUGARU REVERSAL",
+  "cop": 1,
+  "t": "2026-12-26",
+  "why": "ヘリコプター用の SID（試行運用、AIP SUP）。チャートを目で読んで線を作った。高度（〜FT まで）で旋回する所の距離と旋回半径は推定。"
  }
 ]
