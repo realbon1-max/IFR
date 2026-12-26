@@ -24,3 +24,4 @@ hoistops/ifr にも check.html と uncertain.js をコピーする。
 - `node alt_survey.js http://localhost:8765/`：全進入で FMS の進入の fix に高度が入っているかを調べる（IAF・IF・FAF の空きを一覧。alt_survey.json）。2026-12-25 時点で IAF・IF・FAF の空きは 27 方式・29 か所で、すべてチャートに数字がない fix。増えたら配信しない。
 - `node fms_gpsd.js`：GPS 1 STATUS の MODE と PROGRESS 1/3 の GPS-D の表示がそろっている（SBAS ON／OFF）。
 - `node fms_tcomp.js`：TEMP COMP の計算が実機の写真と合う（新潟 RNP Z RWY10、OAT -11°C：4000→4400、1700→1870、RW10→0090、MDA 580→640）。
+- `node fms_origin.js`：ORIGIN の行は空港だけ（RJSF）。アプリが風から自動で選んだ滑走路は入らず、滑走路を選ぶと「RW01 RJSF」になる。

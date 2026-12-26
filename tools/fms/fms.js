@@ -19,8 +19,10 @@ const saveF=()=>{try{localStorage.setItem(LS,JSON.stringify({rng:F.rng,hideMap:F
 /* ---------- 計画の扱い ---------- */
 const clone=o=>JSON.parse(JSON.stringify(o));
 const EMPTYP={drw:'',sid:'',sidE:0,sidT:-1,star:'',starE:0,app:'',arrMode:'star',vecNm:10};
-function appPlan(){const P=procSel();return {route:{dep:S.route.dep||'',dst:S.route.dst||'',rte:S.route.rte||'',alt:S.route.alt||''},proc:clone(P)}}
-function activePlan(){if(!F.link){if(!F.own)F.own=appPlan();return clone(F.own)}return appPlan()}
+// 実機の ORIGIN は空港だけ（KDAL）。滑走路（RW13L KDAL）は DEPARTURE で滑走路を選んで ACTIVATE したときだけ入る（パイロットガイド 4-9・4-28）。
+// アプリが風から自動で選んだだけの離陸滑走路（drwManual なし・SID なし）は FMS には入れない
+function appPlan(){const P=procSel();const q=clone(P);if(!q.drwManual&&!q.sid)q.drw='';return {route:{dep:S.route.dep||'',dst:S.route.dst||'',rte:S.route.rte||'',alt:S.route.alt||''},proc:q}}
+function activePlan(){if(!F.link){if(!F.own)F.own=appPlan();const o=clone(F.own);if(o.proc&&!o.proc.drwManual&&!o.proc.sid)o.proc.drw='';return o}return appPlan()}
 function plan(){return F.mod||activePlan()}
 function pend(){if(!F.mod)F.mod=activePlan();return F.mod}
 function withPlan(pl,fn){const k={dep:S.route.dep,dst:S.route.dst,rte:S.route.rte,alt:S.route.alt,depMode:S.route.depMode,arrRule:S.route.arrRule};const P=procSel();const kp=clone(P);
