@@ -1,12 +1,16 @@
 {
 "RJAA|RNP RWY16L": {
-"GEMIN": "≥4000"
+"GEMIN": "≥4000",
+"AMITY": "≥3000",
+"BIRDY": "1777",
+"NORMA": "≥6000"
 },
 "RJAH|RNP RWY03L": {
 "H3L50": "≥3000",
 "TOMOE": "≥1400",
 "MEGAT": "≥1300",
-"WAZKI": "1112"
+"WAZKI": "1112",
+"NAKAH": "≥4000"
 },
 "RJAW|RNP RWY07": {
 "IKOPO": "≥2000",
@@ -283,7 +287,8 @@
 "OLE": "≥4000"
 },
 "RJDU|VOR E": {
-"OLE": "≥4000"
+"OLE": "≥4000",
+"HARIO": "2100"
 },
 "RJEC|VOR A": {
 "ASIBE": "≥8000",
@@ -897,9 +902,10 @@
 "NECTA": "3000"
 },
 "RJTT|RNP RWY16R": {
-"NATTY": "≥5000",
+"NATTY": "≤5000",
 "REMUS": "≥5000",
-"RIPOD": "3800"
+"RIPOD": "3800",
+"ROWAN": "≥3800"
 },
 "RJTT|VOR A": {
 "DARKS": "≥1800"
@@ -962,5 +968,326 @@
 },
 "RJDA|VOR RWY31": {},
 "RJEB|VOR A": {},
-"RJOE|TACAN A": {}
+"RJOE|TACAN A": {},
+"RJCB|ILS Y or LOC Y RWY35": {
+"AIKOK": "2200"
+},
+"RJCC|ILS Y RWY01L": {
+"AVPAR": "3000"
+},
+"RJCC|ILS Z or LOC Z RWY19L": {
+"NESIC": "2000"
+},
+"RJCC|RNP RWY19L": {
+"ASIRI": "≥3000",
+"BANSU": "≥2000",
+"KAORY": "≥3000",
+"PUPIG": "≥4000"
+},
+"RJCH|ILS Y or LOC Y RWY12": {
+"ISARI": "3000"
+},
+"RJCH|ILS Z or LOC Z RWY12": {
+"PATRA": "≥4000",
+"ISARI": "3000"
+},
+"RJCH|RNP Z RWY30": {
+"CHIYO": "≥3500",
+"YAKEI": "≥4000"
+},
+"RJCJ|TACAN Y RWY36R": {
+"EKOMU": "2252"
+},
+"RJCK|ILS Z or LOC Z RWY17 (CAT III)": {
+"AKANN": "2500"
+},
+"RJCK|RNP X RWY17": {
+"RIRMU": "2000"
+},
+"RJCM|RNP RWY36": {
+"TSUKA": "≥5000",
+"SALON": "≥2600",
+"PIPOL": "1800"
+},
+"RJCM|RNP Z RWY18": {
+"RAUSU": "≥3100"
+},
+"RJCN|ILS Z or LOC Z RWY08": {
+"MASHU": "≥5000",
+"MEMUS": "≥3100",
+"DATZU": "3000"
+},
+"RJCO|RNP RWY14": {
+"SOBEE": "≥2800",
+"PEXOV": "≥6000",
+"NIKAN": "≥4000",
+"OLSUT": "≥1700"
+},
+"RJCO|RNP RWY32": {
+"CLAKY": "≥3200",
+"JODAI": "≥1800",
+"ADPIN": "≥1500",
+"IKANU": "1100"
+},
+"RJCW|VOR RWY08": {
+"TALBA": "1665"
+},
+"RJEB|ILS or LOC RWY32": {
+"KOMKE": "2500"
+},
+"RJER|RNP Z RWY07": {
+"ORISU": "≥3000",
+"UBKUX": "≥6000",
+"ER773": "≥1500"
+},
+"RJSA|RNP X RWY06": {
+"BYOBU": "≥6000",
+"OSVIM": "≥2000",
+"GUKIS": "2000"
+},
+"RJSC|RNP RWY19": {
+"MEDET": "≥7000",
+"TUYAH": "≥7000"
+},
+"RJSI|RNP Z RWY02": {
+"NITBE": "≥2000",
+"INAZO": "1900",
+"RYUTA": "≥3900"
+},
+"RJSK|RNP Z RWY10": {
+"IKESO": "≥2000",
+"ALATO": "2000"
+},
+"RJSS|RNP Y RWY09": {
+"TILES": "≥2500",
+"ALDOG": "≥4000",
+"SUGOH": "1864"
+},
+"RJAA|RNP RWY34R": {
+"TYLER": "≥5000",
+"CROWN": "2932",
+"TEMIS": "≥5000",
+"ELGAR": "≥5000"
+},
+"RJAH|RNP RWY21R": {
+"NAKAH": "≥4000",
+"MAGRY": "≥2000",
+"OMITT": "1430"
+},
+"RJAN|RNP RWY11": {
+"WAVES": "≥5000",
+"HAMAU": "2145"
+},
+"RJAW|RNP RWY25": {
+"ODODA": "2000",
+"ADMIK": "≥3000"
+},
+"RJTQ|RNP RWY20": {
+"SCOTT": "≥5000",
+"TQ051": "3000"
+},
+"RJTT|GLS RWY34L": {
+"ALLIE": "≥1500",
+"KAIHO": "≥4000",
+"AVION": "≥2000",
+"AZURE": "1500"
+},
+"RJTT|GLS RWY34R": {
+"CECIL": "≥1500",
+"KAIHO": "≥4000",
+"CURVY": "≥2000",
+"CREST": "1500"
+},
+"RJTT|ILS Y RWY34R(CAT II & III)": {
+"CECIL": "≥1500",
+"CREST": "1500",
+"CURVY": "≥2000",
+"KAIHO": "≥4000"
+},
+"RJTT|LDA Y RWY22": {
+"TAYAS": "≥3000",
+"KAIHO": "≥4000"
+},
+"RJTT|RNP RWY16L": {
+"SANDY": "≤4500",
+"LYCEE": "≥4000",
+"LAUDA": "3446"
+},
+"RJGG|ILS Z or LOC Z RWY18 CAT II": {
+"QUEST": "≥4000",
+"ORVIL": "3500"
+},
+"RJNA|RNP RWY16": {
+"DIMAC": "≥5600",
+"ORIBE": "≥6000",
+"SHINO": "≥5100",
+"MONET": "≥2900",
+"AQTOH": "2000"
+},
+"RJNH|TACAN RWY 09": {
+"DOGAT": "≥3000",
+"VEPUP": "≥3000",
+"OVTIV": "2036"
+},
+"RJNK|RNP RWY24": {
+"NOKAB": "≥2600",
+"KINKA": "≥5000",
+"GOSIK": "≥2600",
+"NEJYO": "1700"
+},
+"RJNK|VOR RWY06": {
+"HERAI": "1455"
+},
+"RJNS|ILS Z or LOC Z RWY30": {
+"KAMRU": "3000",
+"OHCHA": "≥4000"
+},
+"RJNW|RNP X RWY07": {
+"KILCO": "≥6000",
+"NW771": "≥2400",
+"NW772": "2200"
+},
+"RJBB|RNP RWY06L": {
+"ATVID": "≥4000",
+"BERRY": "≥4000",
+"AVDOX": "≥4000",
+"MIBIB": "≥2500",
+"NITAD": "1300"
+},
+"RJBD|VOR A": {
+"SANDN": "1500"
+},
+"RJBT|RNP RWY19": {
+"BT952": "≥2400",
+"AMARB": "2900",
+"BT950": "≥4600",
+"OLSOP": "≥5000",
+"ASAGI": "≥7000",
+"FOSTA": "≥7000"
+},
+"RJOO|ILS RWY32L": {
+"MIDOH": "3500",
+"IKOMA": "≥3500"
+},
+"RJDC|RNP Y RWY07": {
+"UBE": "≥5000",
+"DC761": "≥1700",
+"DC762": "1700"
+},
+"RJNO|RNP RWY26": {
+"DIMAN": "1691",
+"SAIGO": "≥6000",
+"JOUDO": "≥1200"
+},
+"RJOB|VOR RWY07": {
+"AKAOH": "2523"
+},
+"RJOC|RNP RWY07": {
+"SUSAR": "≥4300",
+"OKUNI": "≥4000",
+"OC750": "≥3100",
+"SUBIE": "≥2400",
+"ENYAH": "1900"
+},
+"RJOC|RNP RWY25": {
+"NAKAU": "≥4000",
+"FUMAI": "2000"
+},
+"RJOM|VOR RWY14": {
+"KOFJI": "1576"
+},
+"RJDA|RNP Y RWY13": {
+"TSUJI": "≥2400",
+"SAKIZ": "≥1800",
+"VELGO": "1800"
+},
+"RJFE|RNP RWY21": {
+"CARCO": "≥4000",
+"FE151": "≥2200",
+"TATAR": "1700"
+},
+"RJFF|RNP RWY16R": {
+"OKINO": "≥4000",
+"ENTIX": "≥2000",
+"NOKOH": "≥3000",
+"BIXAB": "≥2000",
+"BIVUK": "1960"
+},
+"RJFF|RNP RWY34L": {
+"KIGUS": "≥5000",
+"DAZAI": "≥5000",
+"BUBTI": "≥4000",
+"BEGNI": "3923"
+},
+"RJFG|RNP RWY 31": {
+"KAGYA": "≥5000",
+"TEPPO": "≥4000",
+"ATSOP": "≥1900",
+"AROSI": "1900"
+},
+"RJFK|RNP RWY16": {
+"YUKSA": "≥5000",
+"OIDON": "≥4500",
+"OGOJO": "≥5000",
+"WAZZE": "≥3500",
+"YUSUI": "2707"
+},
+"RJFK|VOR A": {
+"HKC": "≥5000"
+},
+"RJFM|RNP RWY27(AR)": {
+"KARAH": "≥1800",
+"FM751": "1800"
+},
+"RJFT|RNP Z RWY25(AR)": {
+"ASONO": "≥8000",
+"BOCHU": "4300"
+},
+"RJKB|RNP Z RWY04": {
+"UJIJI": "≥3000",
+"KEVUB": "≥3000",
+"DAGAL": "≥2000",
+"KB452": "≥1800",
+"REKIT": "1200"
+},
+"RJKI|RNP RWY07": {
+"RYUZE": "≥3000",
+"IKEJI": "≥3000",
+"KADON": "≥3000",
+"KI770": "≥1200",
+"MELUL": "1200"
+},
+"ROIG|RNP Y RWY22(AR)": {
+"OMOCK": "≥4000",
+"URIZN": "2200"
+},
+"ROIG|RNP Z RWY04": {
+"MASAN": "≥3000",
+"BANNA": "≥5000",
+"KOHAM": "≥4000",
+"JOTTO": "≥3000",
+"GOBIK": "2000"
+},
+"ROKJ|RNP RWY03": {
+"DORIS": "≥3000",
+"DUFFY": "≥4000",
+"DECKS": "≥3000",
+"KJ350": "≥1300",
+"KJ351": "1300"
+},
+"ROMY|RNP Z RWY04": {
+"GAHRA": "≥3000",
+"DANKE": "≥2000",
+"KURIM": "≥1200",
+"PAINA": "1600"
+},
+"RORS|RNP RWY17": {
+"DIANA": "≥1600",
+"AYAGU": "1580"
+},
+"RORT|RNP RWY36": {
+"UMAKI": "≥2000",
+"YUGAP": "≥1200",
+"RT650": "1100"
+}
 }

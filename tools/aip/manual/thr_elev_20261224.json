@@ -1,0 +1,2574 @@
+{
+"RJFC|RNP RWY32": [
+124.0,
+122.0
+],
+"RJFC|RNP RWY14": [
+112.0,
+122.0
+],
+"RJFC|VOR A": [
+null,
+122.0
+],
+"RJOT|ILS Z or LOC Z RWY26": [
+586.0,
+607.0
+],
+"RJOT|VOR A": [
+null,
+607.0
+],
+"RJOT|ILS Y or LOC Y RWY26": [
+586.0,
+607.0
+],
+"RJOT|VOR RWY26": [
+null,
+null
+],
+"RJNG|TACAN RWY28": [
+146.0,
+128.0
+],
+"RJEO|RNP RWY31": [
+141.0,
+161.0
+],
+"RJEO|RNP RWY13": [
+180.0,
+161.0
+],
+"RJKI|VOR A": [
+null,
+15.0
+],
+"RJKI|RNP RWY07": [
+21.0,
+15.0
+],
+"RJKI|RNP Y RWY25 (LPV only)": [
+18.0,
+15.0
+],
+"RJKI|RNP Z RWY25": [
+18.0,
+15.0
+],
+"RJEC|RNP Y RWY16(AR)": [
+660.0,
+690.0
+],
+"RJEC|RNP Z RWY16": [
+660.0,
+690.0
+],
+"RJEC|VOR C": [
+null,
+690.0
+],
+"RJEC|VOR A": [
+null,
+690.0
+],
+"RJEC|VOR B": [
+null,
+690.0
+],
+"RJEC|ILS Z or LOC Z RWY34": [
+721.0,
+690.0
+],
+"RJEC|ILS Y or LOC Y RWY34": [
+721.0,
+690.0
+],
+"RJOZ|TACAN RWY35": [
+16.0,
+16.0
+],
+"RORY|VOR RWY32": [
+52.0,
+47.0
+],
+"RORY|VOR RWY14": [
+35.0,
+47.0
+],
+"RORY|RNP RWY32": [
+52.0,
+47.0
+],
+"RORY|RNP RWY14": [
+35.0,
+47.0
+],
+"RJAF|RNP Z RWY18(AR)": [
+2132.0,
+2157.0
+],
+"RJAF|VOR RWY18": [
+2132.0,
+2157.0
+],
+"RJAF|RNP Y RWY18(AR)": [
+2132.0,
+2157.0
+],
+"RJAF|RNP Y RWY36(AR)": [
+2182.0,
+2157.0
+],
+"RJAF|RNP Z RWY36(AR)": [
+2182.0,
+2157.0
+],
+"RJDM|TACAN A": [
+null,
+56.0
+],
+"RJFO|VOR A": [
+null,
+17.0
+],
+"RJFO|RNP Y RWY19(AR)": [
+17.0,
+17.0
+],
+"RJFO|RNP RWY01(AR)": [
+19.0,
+17.0
+],
+"RJFO|VOR RWY01": [
+19.0,
+17.0
+],
+"RJFO|ILS Z RWY01": [
+19.0,
+17.0
+],
+"RJFO|RNP Z RWY19": [
+17.0,
+17.0
+],
+"RJFO|ILS X RWY01": [
+19.0,
+17.0
+],
+"RJFO|ILS Y or LOC RWY01": [
+19.0,
+17.0
+],
+"RODN|ILS or LOC RWY23R": [
+null,
+null
+],
+"RODN|VOR or TACAN RWY05L": [
+null,
+null
+],
+"RODN|RNAV (GPS) RWY23L": [
+null,
+null
+],
+"RODN|RNAV (GPS) RWY05R": [
+null,
+null
+],
+"RODN|RNAV (GPS) RWY23R": [
+null,
+null
+],
+"RODN|RNAV (GPS) RWY05L": [
+null,
+null
+],
+"RODN|ILS or LOC RWY05L": [
+null,
+null
+],
+"RODN|VOR or TACAN RWY05R": [
+null,
+null
+],
+"RJBT|RNP RWY01": [
+584.0,
+578.0
+],
+"RJBT|LOC RWY01": [
+584.0,
+578.0
+],
+"RJBT|RNP RWY19": [
+573.0,
+578.0
+],
+"RJKN|RNP Y RWY 01 (AR)": [
+17.0,
+8.0
+],
+"RJKN|LOC Z RWY 19": [
+14.0,
+8.0
+],
+"RJKN|RNP Z RWY 01": [
+17.0,
+8.0
+],
+"RJKN|VOR RWY 01": [
+17.0,
+8.0
+],
+"RJKN|LOC Y RWY 19": [
+14.0,
+8.0
+],
+"ROKJ|LOC RWY03": [
+22.0,
+23.0
+],
+"ROKJ|RNP RWY03": [
+22.0,
+23.0
+],
+"ROKJ|RNP RWY21(AR)": [
+19.0,
+23.0
+],
+"RJDC|ILS Y RWY07": [
+23.0,
+15.0
+],
+"RJDC|ILS Z or LOC RWY07": [
+null,
+null
+],
+"RJDC|RNP RWY25(AR)": [
+22.0,
+15.0
+],
+"RJDC|RNP Y RWY07": [
+23.0,
+15.0
+],
+"RJDC|RNP Z RWY07(AR)": [
+23.0,
+15.0
+],
+"RJDC|VOR RWY07": [
+null,
+null
+],
+"RJNO|RNP RWY26": [
+272.0,
+262.0
+],
+"RJNO|LOC Z RWY08": [
+253.0,
+262.0
+],
+"RJNO|VOR RWY26": [
+272.0,
+262.0
+],
+"RJNO|RNP RWY08": [
+253.0,
+262.0
+],
+"RJNO|LOC Y RWY08": [
+253.0,
+262.0
+],
+"RJNY|VOR A": [
+null,
+23.0
+],
+"RJNY|TACAN Z RWY27": [
+17.0,
+23.0
+],
+"RJNY|TACAN Y RWY27": [
+17.0,
+23.0
+],
+"RJNY|TACAN X RWY27": [
+17.0,
+23.0
+],
+"RJEB|RNP RWY14(AR)": [
+80.0,
+58.0
+],
+"RJEB|RNP RWY32(AR)": [
+72.0,
+58.0
+],
+"RJEB|VOR A": [
+null,
+58.0
+],
+"RJEB|ILS or LOC RWY32": [
+72.0,
+58.0
+],
+"RJOY|VOR B": [
+null,
+33.0
+],
+"RJFZ|TACAN X RWY25": [
+19.0,
+55.0
+],
+"RJFZ|TACAN RWY07": [
+52.0,
+55.0
+],
+"RJFZ|TACAN Z RWY25": [
+19.0,
+55.0
+],
+"RJFZ|TACAN Y RWY25": [
+19.0,
+55.0
+],
+"RJFE|LOC Y RWY21": [
+273.0,
+251.0
+],
+"RJFE|RNP RWY21": [
+273.0,
+251.0
+],
+"RJFE|LOC Z RWY21": [
+273.0,
+251.0
+],
+"RJFE|VOR RWY21": [
+273.0,
+251.0
+],
+"RJFE|LOC RWY03": [
+223.0,
+251.0
+],
+"RJFE|RNP RWY03": [
+223.0,
+251.0
+],
+"RJFE|VOR RWY03": [
+223.0,
+251.0
+],
+"RJTH|RNP Y RWY26(AR)": [
+284.0,
+301.0
+],
+"RJTH|LOC Y RWY26": [
+284.0,
+301.0
+],
+"RJTH|RNP Y RWY08(AR)": [
+282.0,
+301.0
+],
+"RJTH|RNP Z RWY08(AR)": [
+282.0,
+301.0
+],
+"RJTH|RNP Z RWY26(AR)": [
+284.0,
+301.0
+],
+"RJTH|LOC Z RWY26": [
+284.0,
+301.0
+],
+"RJOF|TACAN": [
+null,
+7.0
+],
+"RJAW|TACAN RWY25": [
+419.0,
+419.0
+],
+"RJAW|RNP RWY25": [
+419.0,
+419.0
+],
+"RJAW|TACAN RWY07": [
+395.0,
+419.0
+],
+"RJAW|RNP RWY07": [
+395.0,
+419.0
+],
+"RJOR|ILS Z or LOC RWY10": [
+29.0,
+48.0
+],
+"RJOR|RNP Y RWY28(AR)": [
+65.0,
+48.0
+],
+"RJOR|RNP X RWY10": [
+29.0,
+48.0
+],
+"RJOR|RNP Y RWY10(AR)": [
+29.0,
+48.0
+],
+"RJOR|VOR RWY10": [
+29.0,
+48.0
+],
+"RJOR|RNP Z RWY28(AR)": [
+65.0,
+48.0
+],
+"RJOR|ILS Y RWY10": [
+29.0,
+48.0
+],
+"RJOR|RNP Z RWY10(AR)": [
+29.0,
+48.0
+],
+"RJSM|RNAV(GPS) RWY10": [
+null,
+null
+],
+"RJSM|HI-ILS Z or LOC Z RWY10": [
+null,
+null
+],
+"RJSM|HI-ILS Y or LOC Y RWY10": [
+null,
+null
+],
+"RJSM|HI-VOR Y or TACAN Y RWY10": [
+null,
+null
+],
+"RJSM|HI-ILS Y or LOC Y RWY28": [
+null,
+null
+],
+"RJSM|VOR Z or TACAN Z RWY28": [
+null,
+null
+],
+"RJSM|RNAV(GPS) RWY28": [
+null,
+null
+],
+"RJSM|ILS Z or LOC Z RWY28": [
+null,
+null
+],
+"RJSM|HI-VOR Y or TACAN Y RWY28": [
+null,
+null
+],
+"RJNF|RNP RWY18": [
+17.0,
+18.0
+],
+"RJDT|VOR RWY32": [
+182.0,
+207.0
+],
+"RJDT|VOR RWY14": [
+205.0,
+207.0
+],
+"RJDT|LOC Z RWY32": [
+182.0,
+207.0
+],
+"RJDT|LOC Y RWY32": [
+182.0,
+207.0
+],
+"RJDT|RNP RWY14": [
+205.0,
+207.0
+],
+"RJDT|RNP RWY32": [
+182.0,
+207.0
+],
+"RJOC|VOR RWY25": [
+15.0,
+6.0
+],
+"RJOC|LOC Y RWY25": [
+15.0,
+6.0
+],
+"RJOC|RNP RWY07": [
+6.0,
+6.0
+],
+"RJOC|RNP RWY25": [
+15.0,
+6.0
+],
+"RJOC|LOC Z RWY25": [
+15.0,
+6.0
+],
+"RJTK|TACAN RWY02": [
+8.0,
+10.0
+],
+"RJOO|ILS RWY32L": [
+31.0,
+39.0
+],
+"RJOO|VOR A": [
+null,
+39.0
+],
+"RJOO|RNP RWY32R": [
+34.0,
+39.0
+],
+"RJOO|RNP RWY32L": [
+31.0,
+39.0
+],
+"RJOO|LOC RWY32L": [
+31.0,
+39.0
+],
+"RJSA|RNP X RWY06": [
+647.0,
+650.0
+],
+"RJSA|ILS Z or LOC Z RWY24 (CAT II and III)": [
+664.0,
+650.0
+],
+"RJSA|RNP Z RWY06 (AR)": [
+647.0,
+650.0
+],
+"RJSA|ILS Y or LOC Y RWY24 (CAT II and III)": [
+null,
+650.0
+],
+"RJSA|RNP Y RWY24 (AR)": [
+664.0,
+650.0
+],
+"RJSA|RNP X RWY24": [
+664.0,
+650.0
+],
+"RJSA|RNP Z RWY24 (AR)": [
+664.0,
+650.0
+],
+"RJSA|VOR RWY06": [
+647.0,
+650.0
+],
+"RJSA|RNP Y RWY06 (AR)": [
+647.0,
+650.0
+],
+"RJSA|VOR RWY24": [
+664.0,
+650.0
+],
+"RJCC|ILS X or LOC X RWY19R (CAT II & III)": [
+null,
+null
+],
+"RJCC|ILS Z or LOC Z RWY19R (CAT II & III)": [
+82.0,
+70.0
+],
+"RJCC|RNP RWY19R": [
+82.0,
+70.0
+],
+"RJCC|RNP RWY19L": [
+77.0,
+70.0
+],
+"RJCC|ILS Y or LOC Y RWY19L": [
+null,
+null
+],
+"RJCC|RNP RWY01L": [
+62.0,
+70.0
+],
+"RJCC|ILS Y RWY01R": [
+null,
+null
+],
+"RJCC|ILS Y RWY19R (CAT II & III)": [
+null,
+null
+],
+"RJCC|RNP RWY01R": [
+57.0,
+70.0
+],
+"RJCC|ILS Z or LOC Z RWY19L": [
+77.0,
+70.0
+],
+"RJCC|ILS Y RWY01L": [
+62.0,
+70.0
+],
+"RJCC|ILS Z or LOC RWY01R": [
+57.0,
+70.0
+],
+"RJCC|ILS Z or LOC RWY01L": [
+null,
+null
+],
+"RJOE|TACAN RWY13": [
+18.0,
+20.0
+],
+"RJOE|TACAN RWY31": [
+15.0,
+20.0
+],
+"RJOE|TACAN A": [
+null,
+20.0
+],
+"RJAZ|RNP RWY29": [
+null,
+null
+],
+"RJAZ|RNP RWY11": [
+null,
+null
+],
+"RJCJ|ILS Y RWY36R": [
+85.0,
+89.0
+],
+"RJCJ|TACAN Y RWY36R": [
+85.0,
+89.0
+],
+"RJCJ|LOC RWY36R": [
+85.0,
+89.0
+],
+"RJCJ|TACAN Z RWY18L": [
+70.0,
+89.0
+],
+"RJCJ|ILS Z RWY36R": [
+85.0,
+89.0
+],
+"RJCJ|TACAN Y RWY18L": [
+70.0,
+89.0
+],
+"RJCJ|TACAN Z RWY36R": [
+85.0,
+89.0
+],
+"RJCJ|ILS X RWY36R": [
+85.0,
+89.0
+],
+"RJKB|RNP Y RWY04 (LPV ONLY)": [
+99.0,
+88.0
+],
+"RJKB|RNP RWY22": [
+79.0,
+88.0
+],
+"RJKB|RNP Z RWY04": [
+99.0,
+88.0
+],
+"RJKB|VOR RWY22": [
+79.0,
+88.0
+],
+"RJKB|VOR RWY04": [
+99.0,
+88.0
+],
+"RJSS|VOR RWY27": [
+15.0,
+6.0
+],
+"RJSS|RNP Y RWY27": [
+15.0,
+6.0
+],
+"RJSS|ILS Z or LOC Z RWY27": [
+15.0,
+6.0
+],
+"RJSS|VOR RWY30": [
+5.0,
+6.0
+],
+"RJSS|RNP Y RWY09": [
+12.0,
+6.0
+],
+"RJSS|RNP Z RWY27 (AR)": [
+15.0,
+6.0
+],
+"RJSS|ILS Y or LOC Y RWY27": [
+15.0,
+6.0
+],
+"RJSS|RNP Z RWY09 (LNAV_VNAV only)": [
+12.0,
+6.0
+],
+"RJFK|ILS Z or LOC Z RWY34": [
+859.0,
+891.0
+],
+"RJFK|VOR A": [
+null,
+891.0
+],
+"RJFK|RNP RWY16": [
+906.0,
+891.0
+],
+"RJFK|ILS Y or LOC Y RWY34": [
+859.0,
+891.0
+],
+"RJFK|VOR RWY34": [
+859.0,
+891.0
+],
+"RJFK|RNP RWY34": [
+859.0,
+891.0
+],
+"RJOK|RNP RWY32": [
+18.0,
+29.0
+],
+"RJOK|RNP Y RWY14 (AR)": [
+42.0,
+29.0
+],
+"RJOK|VOR RWY32": [
+18.0,
+29.0
+],
+"RJOK|ILS Y or LOC Y RWY32": [
+18.0,
+29.0
+],
+"RJOK|ILS Z or LOC Z RWY32": [
+18.0,
+29.0
+],
+"RJOK|RNP Z RWY14 (AR)": [
+42.0,
+29.0
+],
+"RJOA|ILS Y RWY10 (CAT III)": [
+1072.0,
+1086.0
+],
+"RJOA|ILS Z or LOC RWY10 (CAT III)": [
+1072.0,
+1086.0
+],
+"RJOA|VOR RWY10": [
+1072.0,
+1086.0
+],
+"RJOA|RNP Y RWY10(AR)": [
+1072.0,
+1086.0
+],
+"RJOA|RNP RWY28": [
+1067.0,
+1086.0
+],
+"RJOA|RNP Z RWY10(AR)": [
+1072.0,
+1086.0
+],
+"RJOA|VOR RWY28": [
+1067.0,
+1086.0
+],
+"RJBE|ILS Y or LOC Y RWY09": [
+21.0,
+18.0
+],
+"RJBE|RNP RWY09": [
+21.0,
+18.0
+],
+"RJBE|ILS Z or LOC Z RWY09": [
+21.0,
+18.0
+],
+"RJSC|ILS Z RWY01": [
+347.0,
+345.0
+],
+"RJSC|RNP RWY19": [
+353.0,
+345.0
+],
+"RJSC|LOC Z RWY01": [
+347.0,
+345.0
+],
+"RJSC|LOC Y RWY01": [
+347.0,
+345.0
+],
+"RJSC|VOR A": [
+null,
+345.0
+],
+"RJSC|ILS Y RWY01": [
+347.0,
+345.0
+],
+"RJCH|RNP Y RWY30 (AR)": [
+151.0,
+112.0
+],
+"RJCH|RNP Z RWY12": [
+92.0,
+112.0
+],
+"RJCH|RNP Z RWY30": [
+151.0,
+112.0
+],
+"RJCH|RNP Y RWY12 (AR)": [
+92.0,
+112.0
+],
+"RJCH|VOR RWY12": [
+92.0,
+112.0
+],
+"RJCH|ILS Y or LOC Y RWY12": [
+92.0,
+112.0
+],
+"RJCH|ILS Z or LOC Z RWY12": [
+92.0,
+112.0
+],
+"RJCH|VOR RWY30": [
+151.0,
+112.0
+],
+"RJER|RNP Y RWY07 (LPV only)": [
+98.0,
+99.0
+],
+"RJER|VOR A": [
+null,
+99.0
+],
+"RJER|RNP Z RWY07": [
+98.0,
+99.0
+],
+"RJER|LOC RWY25": [
+112.0,
+99.0
+],
+"RJER|RNP RWY25": [
+112.0,
+99.0
+],
+"ROAH|RNP RWY18L": [
+11.0,
+11.0
+],
+"ROAH|TACAN D": [
+null,
+11.0
+],
+"ROAH|RNP RWY18R": [
+16.0,
+11.0
+],
+"ROAH|ILS X or LOC X RWY36R": [
+9.0,
+11.0
+],
+"ROAH|ILS Z or LOC Z RWY36R": [
+9.0,
+11.0
+],
+"ROAH|VOR C": [
+null,
+11.0
+],
+"ROAH|VOR A or TACAN B": [
+null,
+11.0
+],
+"ROAH|ILS Y or LOC Y RWY36L": [
+14.0,
+11.0
+],
+"ROAH|RNP RWY36L": [
+14.0,
+11.0
+],
+"ROAH|RNP RWY36R": [
+9.0,
+11.0
+],
+"ROAH|ILS Y or LOC Y RWY36R": [
+9.0,
+11.0
+],
+"ROAH|ILS X or LOC X RWY36L": [
+14.0,
+11.0
+],
+"ROAH|ILS Z or LOC Z RWY36L": [
+14.0,
+11.0
+],
+"ROAH|ILS or LOC RWY18R": [
+16.0,
+11.0
+],
+"RJFM|RNP Z RWY09(AR)": [
+15.0,
+19.0
+],
+"RJFM|ILS Y or LOC Y RWY27": [
+21.0,
+19.0
+],
+"RJFM|ILS Z or LOC Z RWY27": [
+21.0,
+19.0
+],
+"RJFM|VOR RWY27": [
+21.0,
+19.0
+],
+"RJFM|RNP RWY27(AR)": [
+21.0,
+19.0
+],
+"RJFM|RNP Y RWY09(AR)": [
+15.0,
+19.0
+],
+"RJFM|RNP X RWY09(AR)": [
+15.0,
+19.0
+],
+"RORS|VOR RWY35": [
+54.0,
+25.0
+],
+"RORS|ILS Z or LOC Z RWY17": [
+15.0,
+25.0
+],
+"RORS|RNP RWY35": [
+54.0,
+25.0
+],
+"RORS|RNP RWY17": [
+15.0,
+25.0
+],
+"RORS|VOR RWY17": [
+15.0,
+25.0
+],
+"RORS|ILS Y or LOC Y RWY17": [
+15.0,
+25.0
+],
+"RJTO|LOC Z RWY03": [
+138.0,
+124.0
+],
+"RJTO|VOR A": [
+null,
+124.0
+],
+"RJTO|LOC Y RWY03": [
+138.0,
+124.0
+],
+"RJTO|VOR B": [
+null,
+124.0
+],
+"RJTO|RNP RWY21": [
+117.0,
+124.0
+],
+"RJTA|ILS Z or LOC Z RWY 01": [
+172.0,
+205.0
+],
+"RJTA|TACAN RWY 01": [
+172.0,
+205.0
+],
+"RJTA|ILS Y or LOC Y RWY 01": [
+172.0,
+205.0
+],
+"RJSY|RNP Z RWY27": [
+86.0,
+72.0
+],
+"RJSY|RNP Y RWY27(AR)": [
+86.0,
+72.0
+],
+"RJSY|RNP RWY09(AR)": [
+59.0,
+72.0
+],
+"RJSY|ILS Y or LOC Y RWY09": [
+59.0,
+72.0
+],
+"RJSY|VOR RWY09": [
+59.0,
+72.0
+],
+"RJSY|ILS Z or LOC Z RWY09": [
+59.0,
+72.0
+],
+"RJSY|LOC RWY27": [
+86.0,
+72.0
+],
+"RJTC|TACAN A": [
+null,
+313.0
+],
+"RJTC|TACAN RWY01": [
+299.0,
+313.0
+],
+"RJNK|VOR RWY06": [
+38.0,
+22.0
+],
+"RJNK|TACAN Y RWY06": [
+38.0,
+22.0
+],
+"RJNK|TACAN Z RWY06": [
+38.0,
+22.0
+],
+"RJNK|ILS Y or LOC Y RWY06": [
+38.0,
+22.0
+],
+"RJNK|TACAN A": [
+null,
+22.0
+],
+"RJNK|ILS Z or LOC Z RWY06": [
+38.0,
+22.0
+],
+"RJNK|RNP RWY24": [
+18.0,
+22.0
+],
+"RJCM|ILS or LOC RWY36": [
+null,
+null
+],
+"RJCM|VOR RWY18": [
+102.0,
+109.0
+],
+"RJCM|RNP Y RWY18 (AR)": [
+102.0,
+109.0
+],
+"RJCM|RNP RWY36": [
+135.0,
+109.0
+],
+"RJCM|VOR RWY36": [
+null,
+null
+],
+"RJCM|ILS Y or LOC Y RWY18": [
+null,
+null
+],
+"RJCM|ILS Z or LOC Z RWY18": [
+null,
+null
+],
+"RJCM|RNP Z RWY18": [
+102.0,
+109.0
+],
+"RJCM|ILS X RWY18": [
+102.0,
+109.0
+],
+"RJCK|RNP X RWY17": [
+323.0,
+311.0
+],
+"RJCK|VOR RWY35": [
+290.0,
+311.0
+],
+"RJCK|ILS X RWY17 (CAT III)": [
+323.0,
+311.0
+],
+"RJCK|ILS Z or LOC Z RWY17 (CAT III)": [
+323.0,
+311.0
+],
+"RJCK|RNP RWY35": [
+290.0,
+311.0
+],
+"RJCK|RNP Y RWY17(AR)": [
+323.0,
+311.0
+],
+"RJCK|RNP Z RWY17(AR)": [
+323.0,
+311.0
+],
+"RJCK|ILS Y or LOC Y RWY17 (CAT III)": [
+323.0,
+311.0
+],
+"RJCK|VOR RWY17": [
+323.0,
+311.0
+],
+"RJCT|TACAN RWY 13": [
+281.0,
+281.0
+],
+"RJSI|RNP X RWY20": [
+298.0,
+294.0
+],
+"RJSI|ILS Y or LOC Y RWY20": [
+298.0,
+294.0
+],
+"RJSI|ILS Z or LOC Z RWY20": [
+298.0,
+294.0
+],
+"RJSI|RNP Z RWY20(AR)": [
+298.0,
+294.0
+],
+"RJSI|VOR RWY02": [
+283.0,
+294.0
+],
+"RJSI|RNP Y RWY20(AR)": [
+298.0,
+294.0
+],
+"RJSI|VOR RWY20": [
+298.0,
+294.0
+],
+"RJSI|RNP Z RWY02": [
+283.0,
+294.0
+],
+"RJSI|RNP Y RWY02(AR)": [
+283.0,
+294.0
+],
+"RJSO|TACAN A": [
+null,
+24.0
+],
+"RJNS|VOR RWY30": [
+413.0,
+433.0
+],
+"RJNS|ILS Z or LOC Z RWY30": [
+null,
+null
+],
+"RJNS|RNP RWY12 (AR)": [
+454.0,
+433.0
+],
+"RJNS|ILS Y or LOC Y RWY30": [
+413.0,
+433.0
+],
+"RJDA|RNP Y RWY13": [
+330.0,
+340.0
+],
+"RJDA|VOR RWY31": [
+330.0,
+340.0
+],
+"RJDA|RNP Z RWY31": [
+330.0,
+340.0
+],
+"RJDA|RNP Z RWY13": [
+330.0,
+340.0
+],
+"RJDA|RNP Y RWY31": [
+330.0,
+340.0
+],
+"RJBB|RNP Y RWY06R": [
+5.0,
+17.0
+],
+"RJBB|ILS Z or LOC Z RWY24R (CAT II)": [
+16.0,
+17.0
+],
+"RJBB|ILS Y or LOC Y RWY24R (CAT II": [
+16.0,
+17.0
+],
+"RJBB|ILS Z or LOC Z RWY06R (CAT II)": [
+null,
+null
+],
+"RJBB|ILS Y or LOC Y RWY24L (CAT II)": [
+12.0,
+17.0
+],
+"RJBB|VOR RWY24R": [
+16.0,
+17.0
+],
+"RJBB|ILS Z or LOC Z RWY06L (CAT II)": [
+9.0,
+17.0
+],
+"RJBB|RNP RWY06L": [
+9.0,
+17.0
+],
+"RJBB|ILS Y or LOC Y RWY06R (CAT II)": [
+5.0,
+17.0
+],
+"RJBB|RNP Z RWY06R": [
+5.0,
+17.0
+],
+"RJBB|ILS Z or LOC Z RWY24L (CAT II": [
+12.0,
+17.0
+],
+"RJBB|ILS Y or LOC Y RWY06L (CAT II)": [
+9.0,
+17.0
+],
+"RJBB|RNP RWY24R": [
+16.0,
+17.0
+],
+"RJBB|ILS X or LOC X RWY06R (CAT II)": [
+5.0,
+17.0
+],
+"RJBB|RNP RWY24L": [
+12.0,
+17.0
+],
+"RJBB|VOR RWY06L": [
+9.0,
+17.0
+],
+"RJFG|ILS Y RWY 31": [
+758.0,
+768.0
+],
+"RJFG|VOR RWY 13": [
+778.0,
+768.0
+],
+"RJFG|RNP RWY 13": [
+778.0,
+768.0
+],
+"RJFG|RNP RWY 31": [
+758.0,
+768.0
+],
+"RJFG|ILS Z or LOC RWY 31": [
+758.0,
+768.0
+],
+"RJDU|TACAN RWY18": [
+19.0,
+19.0
+],
+"RJDU|VOR E": [
+null,
+19.0
+],
+"RJDU|VOR D": [
+null,
+19.0
+],
+"RJDU|LOC C": [
+null,
+19.0
+],
+"RJOB|ILS Y RWY07": [
+806.0,
+785.0
+],
+"RJOB|RNP Z RWY25 (AR)": [
+804.0,
+785.0
+],
+"RJOB|VOR RWY25": [
+804.0,
+785.0
+],
+"RJOB|VOR RWY07": [
+806.0,
+785.0
+],
+"RJOB|RNP Y RWY07 (AR)": [
+806.0,
+785.0
+],
+"RJOB|ILS Z RWY07": [
+806.0,
+785.0
+],
+"RJOB|LOC RWY07": [
+806.0,
+785.0
+],
+"RJOB|RNP Y RWY25 (AR)": [
+804.0,
+785.0
+],
+"RJOB|RNP Z RWY07 (AR)": [
+806.0,
+785.0
+],
+"RJAH|TACAN RWY03L": [
+107.0,
+107.0
+],
+"RJAH|LOC Y RWY03R": [
+107.0,
+107.0
+],
+"RJAH|VOR RWY21R": [
+107.0,
+107.0
+],
+"RJAH|TACAN A": [
+null,
+107.0
+],
+"RJAH|ILS X RWY03R": [
+null,
+null
+],
+"RJAH|ILS Z RWY03R": [
+107.0,
+107.0
+],
+"RJAH|VOR RWY03L": [
+107.0,
+107.0
+],
+"RJAH|RNP RWY21R": [
+107.0,
+107.0
+],
+"RJAH|VOR RWY21L": [
+107.0,
+107.0
+],
+"RJAH|VOR B": [
+null,
+107.0
+],
+"RJAH|LOC Z RWY03R": [
+107.0,
+107.0
+],
+"RJAH|TACAN RWY21L": [
+107.0,
+107.0
+],
+"RJAH|VOR RWY03R": [
+107.0,
+107.0
+],
+"RJAH|TACAN RWY21R": [
+107.0,
+107.0
+],
+"RJAH|TACAN RWY03R": [
+107.0,
+107.0
+],
+"RJAH|RNP RWY03L": [
+107.0,
+107.0
+],
+"RJAH|ILS Y RWY03R": [
+107.0,
+107.0
+],
+"ROMD|RNP Z RWY02 (AR)": [
+167.0,
+158.0
+],
+"ROMD|VOR RWY02": [
+167.0,
+158.0
+],
+"ROMD|RNP Y RWY20": [
+149.0,
+71.0
+],
+"ROMD|RNP Y RWY02": [
+167.0,
+158.0
+],
+"ROMD|VOR RWY20": [
+149.0,
+158.0
+],
+"ROMD|RNP Z RWY20 (AR)": [
+149.0,
+158.0
+],
+"RJTJ|TACAN RWY 35": [
+285.0,
+295.0
+],
+"RJTJ|HI-TACAN RWY 35": [
+285.0,
+295.0
+],
+"RJTJ|TACAN RWY 17": [
+null,
+null
+],
+"RJTJ|HI-TACAN RWY 17": [
+268.0,
+295.0
+],
+"RJBD|RNP Y RWY15": [
+298.0,
+293.0
+],
+"RJBD|VOR RWY15": [
+298.0,
+293.0
+],
+"RJBD|VOR A": [
+null,
+293.0
+],
+"RJBD|RNP Z RWY15 (AR)": [
+298.0,
+293.0
+],
+"RJBD|RNP Z RWY33 (AR)": [
+274.0,
+293.0
+],
+"RJBD|LOC RWY15": [
+298.0,
+293.0
+],
+"RJBD|RNP Y RWY33": [
+274.0,
+293.0
+],
+"RJNH|TACAN RWY 09": [
+141.0,
+150.0
+],
+"RJNH|TACAN RWY 27": [
+148.0,
+150.0
+],
+"RJCB|RNP RWY17(AR)": [
+470.0,
+490.0
+],
+"RJCB|ILS Y or LOC Y RWY35": [
+505.0,
+490.0
+],
+"RJCB|ILS Z or LOC Z RWY35": [
+505.0,
+490.0
+],
+"RJCB|VOR RWY17": [
+470.0,
+490.0
+],
+"RJCB|VOR RWY35": [
+505.0,
+490.0
+],
+"RJSH|LOC Z RWY25": [
+97.0,
+152.0
+],
+"RJSH|LOC Y RWY25": [
+97.0,
+152.0
+],
+"RJSH|ILS Y RWY25": [
+97.0,
+152.0
+],
+"RJSH|ILS Z RWY25": [
+97.0,
+152.0
+],
+"RJSH|TACAN RWY25": [
+97.0,
+152.0
+],
+"RJKA|ILS Y or LOC Y RWY03": [
+null,
+null
+],
+"RJKA|RNP Z RWY21": [
+14.0,
+14.0
+],
+"RJKA|RNP Y RWY03(AR)": [
+27.0,
+14.0
+],
+"RJKA|VOR RWY21": [
+null,
+null
+],
+"RJKA|RNP Z RWY03": [
+27.0,
+14.0
+],
+"RJKA|ILS Z or LOC Z RWY03": [
+null,
+null
+],
+"RJKA|RNP Y RWY21(AR)": [
+14.0,
+14.0
+],
+"RJKA|VOR RWY03": [
+27.0,
+14.0
+],
+"RJSK|RNP Z RWY28": [
+314.0,
+305.0
+],
+"RJSK|RNP Y RWY28 (AR)": [
+314.0,
+305.0
+],
+"RJSK|ILS Z or LOC Z RWY28": [
+314.0,
+305.0
+],
+"RJSK|RNP Z RWY10": [
+289.0,
+305.0
+],
+"RJSK|ILS Y or LOC Y RWY28": [
+314.0,
+305.0
+],
+"RJSK|VOR RWY28": [
+314.0,
+305.0
+],
+"RJSK|RNP Y RWY10 (AR)": [
+289.0,
+305.0
+],
+"RJSK|VOR RWY10": [
+289.0,
+305.0
+],
+"RJOW|ILS or LOC RWY11": [
+184.0,
+177.0
+],
+"RJOW|RNP RWY11(AR)": [
+184.0,
+177.0
+],
+"RJOW|RNP RWY29(AR)": [
+171.0,
+177.0
+],
+"RJOW|VOR A": [
+null,
+177.0
+],
+"RJOW|VOR RWY11": [
+null,
+null
+],
+"RJFU|VOR RWY 32": [
+15.0,
+8.0
+],
+"RJFU|RNP RWY 14": [
+14.0,
+8.0
+],
+"RJFU|ILS Z or LOC Z RWY 32": [
+15.0,
+8.0
+],
+"RJFU|VOR RWY 14": [
+14.0,
+8.0
+],
+"RJFU|RNP RWY 32": [
+15.0,
+8.0
+],
+"RJFU|ILS Y or LOC Y RWY 32": [
+15.0,
+8.0
+],
+"RJST|TACAN Z RWY25": [
+4.0,
+7.0
+],
+"RJST|TACAN Y RWY25": [
+4.0,
+7.0
+],
+"RJOH|ILS X or LOC X RWY25": [
+20.0,
+13.0
+],
+"RJOH|ILS Y or LOC Y RWY25": [
+20.0,
+13.0
+],
+"RJOH|VOR RWY07": [
+9.0,
+13.0
+],
+"RJOH|RNP Z RWY07": [
+9.0,
+13.0
+],
+"RJOH|TACAN A": [
+null,
+null
+],
+"RJOH|ILS Z or LOC Z RWY25": [
+20.0,
+13.0
+],
+"RJOH|RNP Y RWY07(AR)": [
+9.0,
+13.0
+],
+"RJOH|VOR RWY25": [
+20.0,
+13.0
+],
+"RJFR|ILS Y RWY18": [
+22.0,
+21.0
+],
+"RJFR|RNP RWY18(AR)": [
+22.0,
+21.0
+],
+"RJFR|RNP RWY36(AR)": [
+23.0,
+21.0
+],
+"RJNA|VOR A": [
+null,
+46.0
+],
+"RJNA|TACAN A": [
+null,
+46.0
+],
+"RJNA|VOR RWY34": [
+50.0,
+46.0
+],
+"RJNA|ILS Z or LOC Z RWY34": [
+null,
+null
+],
+"RJNA|ILS Y or LOC Y RWY34": [
+50.0,
+46.0
+],
+"RJNA|RNP RWY16": [
+52.0,
+46.0
+],
+"ROIG|VOR RWY22": [
+110.0,
+102.0
+],
+"ROIG|RNP Y RWY22(AR)": [
+110.0,
+102.0
+],
+"ROIG|RNP Y RWY04(AR)": [
+126.0,
+102.0
+],
+"ROIG|ILS X RWY04": [
+126.0,
+102.0
+],
+"ROIG|ILS Z or LOC Z RWY04": [
+126.0,
+102.0
+],
+"ROIG|RNP Z RWY04": [
+126.0,
+102.0
+],
+"ROIG|ILS Y or LOC Y RWY04": [
+126.0,
+102.0
+],
+"ROIG|VOR RWY04": [
+126.0,
+102.0
+],
+"ROIG|RNP Z RWY22": [
+110.0,
+102.0
+],
+"RJSN|VOR RWY10": [
+27.0,
+5.0
+],
+"RJSN|RNP Y RWY10(AR)": [
+27.0,
+5.0
+],
+"RJSN|RNP Z RWY10": [
+27.0,
+5.0
+],
+"RJSN|ILS Y or LOC Y RWY28": [
+10.0,
+5.0
+],
+"RJSN|VOR RWY28": [
+10.0,
+5.0
+],
+"RJSN|ILS Z or LOC Z RWY28": [
+10.0,
+5.0
+],
+"RJDB|RNP RWY02": [
+23.0,
+41.0
+],
+"RJDB|VOR RWY02": [
+23.0,
+41.0
+],
+"RJDB|RNP RWY20": [
+52.0,
+41.0
+],
+"RJDB|VOR RWY20": [
+52.0,
+41.0
+],
+"RJCN|RNP X RWY26(AR)": [
+212.0,
+214.0
+],
+"RJCN|ILS Z or LOC Z RWY08": [
+233.0,
+214.0
+],
+"RJCN|RNP W RWY26(LPV only)": [
+212.0,
+214.0
+],
+"RJCN|VOR RWY26": [
+212.0,
+214.0
+],
+"RJCN|RNP Z RWY26(AR)": [
+212.0,
+214.0
+],
+"RJCN|ILS Y or LOC Y RWY08": [
+233.0,
+214.0
+],
+"RJCN|RNP RWY08": [
+233.0,
+214.0
+],
+"RJCN|RNP Y RWY26": [
+212.0,
+214.0
+],
+"RJCN|VOR RWY08": [
+233.0,
+214.0
+],
+"RJFF|ILS or LOC RWY16L": [
+15.0,
+30.0
+],
+"RJFF|LOC RWY34L": [
+null,
+null
+],
+"RJFF|LOC RWY16R": [
+15.0,
+30.0
+],
+"RJFF|RNP RWY16R": [
+15.0,
+30.0
+],
+"RJFF|TACAN RWY16L": [
+15.0,
+30.0
+],
+"RJFF|RNP RWY16L": [
+15.0,
+30.0
+],
+"RJFF|RNP RWY34R": [
+32.0,
+30.0
+],
+"RJFF|VOR RWY16L": [
+15.0,
+30.0
+],
+"RJFF|RNP RWY34L": [
+32.0,
+30.0
+],
+"RJFF|ILS or LOC RWY34R": [
+32.0,
+30.0
+],
+"RJGG|ILS X or LOC X RWY18 CAT II": [
+15.0,
+12.0
+],
+"RJGG|VOR RWY18": [
+15.0,
+12.0
+],
+"RJGG|ILS Z or LOC Z RWY36 CAT II & CAT III": [
+15.0,
+12.0
+],
+"RJGG|ILS Z or LOC Z RWY18 CAT II": [
+15.0,
+12.0
+],
+"RJGG|ILS Y or LOC Y RWY18 CAT II": [
+15.0,
+12.0
+],
+"RJGG|VOR RWY36": [
+15.0,
+12.0
+],
+"RJGG|RNP RWY36": [
+15.0,
+12.0
+],
+"RJGG|RNP RWY18": [
+15.0,
+12.0
+],
+"RJGG|ILS Y or LOC Y RWY36 CAT II & CAT III": [
+15.0,
+12.0
+],
+"ROMY|ILS Y or LOC Y RWY22": [
+150.0,
+140.0
+],
+"ROMY|RNP Z RWY04": [
+124.0,
+140.0
+],
+"ROMY|RNP Y RWY04 (AR)": [
+124.0,
+140.0
+],
+"ROMY|VOR RWY04": [
+124.0,
+140.0
+],
+"ROMY|VOR RWY22": [
+150.0,
+140.0
+],
+"ROMY|RNP X RWY04 (AR)": [
+124.0,
+140.0
+],
+"ROMY|ILS Z or LOC Z RWY22": [
+150.0,
+140.0
+],
+"RJSF|ILS Z or LOC Z RWY01": [
+1200.0,
+1220.0
+],
+"RJSF|VOR A": [
+null,
+1220.0
+],
+"RJSF|VOR RWY19": [
+null,
+null
+],
+"RJSF|ILS Y or LOC Y RWY01": [
+1200.0,
+1220.0
+],
+"RJSF|RNP RWY19": [
+1209.0,
+1220.0
+],
+"RJTY|HI-ILS Y or LOC Y RWY18": [
+null,
+null
+],
+"RJTY|ILS Z or LOC Z RWY18": [
+null,
+null
+],
+"RJTY|HI-ILS Y or LOC Y RWY36": [
+null,
+null
+],
+"RJTY|RNAV(GPS) RWY18": [
+null,
+null
+],
+"RJTY|ILS Z or LOC Z RWY36": [
+null,
+null
+],
+"RJTY|RNAV(GPS) RWY36": [
+null,
+null
+],
+"RJOS|ILS W OR LOC W RWY29": [
+37.0,
+37.0
+],
+"RJOS|ILS Z OR LOC Z RWY29": [
+37.0,
+37.0
+],
+"RJOS|TACAN A": [
+null,
+37.0
+],
+"RJOS|ILS Y OR LOC Y RWY29": [
+37.0,
+37.0
+],
+"RJOS|RNP Y RWY11(AR)": [
+6.0,
+37.0
+],
+"RJOS|VOR RWY29": [
+37.0,
+37.0
+],
+"RJOS|RNP Z RWY29": [
+37.0,
+37.0
+],
+"RJOS|RNP Y RWY29(AR)": [
+37.0,
+37.0
+],
+"RJOS|RNP Z RWY11(AR)": [
+6.0,
+37.0
+],
+"RJFT|VOR A": [
+null,
+632.0
+],
+"RJFT|RNP RWY07": [
+601.0,
+632.0
+],
+"RJFT|ILS or LOC RWY07 CAT II & III": [
+601.0,
+632.0
+],
+"RJFT|RNP Y RWY25(AR)": [
+642.0,
+632.0
+],
+"RJFT|RNP Z RWY25(AR)": [
+642.0,
+632.0
+],
+"RJFT|VOR RWY07": [
+601.0,
+632.0
+],
+"RJCW|ILS or LOC RWY08": [
+23.0,
+27.0
+],
+"RJCW|VOR RWY08": [
+23.0,
+27.0
+],
+"RJCW|RNP RWY26 (AR)": [
+31.0,
+27.0
+],
+"RJCW|VOR A": [
+null,
+27.0
+],
+"RJCW|RNP RWY08 (AR)": [
+23.0,
+27.0
+],
+"RJCW|VOR RWY26": [
+31.0,
+27.0
+],
+"ROYN|VOR RWY26": [
+42.0,
+49.0
+],
+"ROYN|RNP Z RWY26(AR)": [
+42.0,
+49.0
+],
+"ROYN|RNP Y RWY26": [
+42.0,
+49.0
+],
+"ROYN|LOC RWY26": [
+42.0,
+49.0
+],
+"ROYN|RNP RWY08(AR)": [
+72.0,
+49.0
+],
+"RJTQ|RNP RWY20": [
+61.0,
+65.0
+],
+"RJTQ|RNP RWY02": [
+67.0,
+65.0
+],
+"RJFA|TACAN RWY12": [
+59.0,
+98.0
+],
+"RJAA|VOR RWY34L": [
+139.0,
+135.0
+],
+"RJAA|ILS Y or LOC RWY34R": [
+141.0,
+135.0
+],
+"RJAA|ILS Z RWY34R": [
+141.0,
+135.0
+],
+"RJAA|ILS X or LOC X RWY16L": [
+135.0,
+135.0
+],
+"RJAA|ILS Y or LOC RWY16R(CAT II & III)": [
+130.0,
+135.0
+],
+"RJAA|ILS RWY34L": [
+139.0,
+135.0
+],
+"RJAA|LOC RWY34L": [
+139.0,
+135.0
+],
+"RJAA|ILS Z RWY16L": [
+135.0,
+135.0
+],
+"RJAA|ILS Y or LOC Y RWY16L": [
+135.0,
+135.0
+],
+"RJAA|VOR RWY16R": [
+130.0,
+135.0
+],
+"RJAA|RNP RWY34R": [
+141.0,
+135.0
+],
+"RJAA|RNP RWY16L": [
+135.0,
+135.0
+],
+"RJAA|ILS Z RWY16R(CAT II & III)": [
+130.0,
+135.0
+],
+"RJTU|TACAN RWY01": [
+309.0,
+335.0
+],
+"RJOM|ILS Y or LOC Y RWY14": [
+25.0,
+13.0
+],
+"RJOM|RNP RWY32(AR)": [
+17.0,
+13.0
+],
+"RJOM|RNP RWY14(AR)": [
+25.0,
+13.0
+],
+"RJOM|VOR RWY14": [
+25.0,
+13.0
+],
+"RJOM|ILS Z or LOC Z RWY14": [
+25.0,
+13.0
+],
+"RJNW|ILS Z or LOC Z RWY25": [
+702.0,
+718.0
+],
+"RJNW|ILS Y or LOC Y RWY25": [
+702.0,
+718.0
+],
+"RJNW|RNP X RWY07": [
+710.0,
+718.0
+],
+"RJNW|RNP Z RWY07(AR)": [
+710.0,
+718.0
+],
+"RJNW|VOR RWY25": [
+702.0,
+718.0
+],
+"RJNW|RNP RWY25": [
+702.0,
+718.0
+],
+"RJNW|VOR RWY07": [
+710.0,
+718.0
+],
+"RJNW|RNP Y RWY07(AR)": [
+710.0,
+718.0
+],
+"RJFN|ILS X or LOC X RWY28": [
+235.0,
+259.0
+],
+"RJFN|ILS Y or LOC Y RWY28": [
+235.0,
+259.0
+],
+"RJFN|TACAN Y RWY28": [
+235.0,
+259.0
+],
+"RJFN|ILS Z or LOC Z RWY28": [
+235.0,
+259.0
+],
+"RJFN|TACAN Z RWY28": [
+235.0,
+259.0
+],
+"RJSR|RNP Z RWY29 (AR)": [
+292.0,
+276.0
+],
+"RJSR|RNP Y RWY29 (AR)": [
+292.0,
+276.0
+],
+"RJSR|RNP RWY11": [
+259.0,
+276.0
+],
+"RJSR|ILS Z RWY11": [
+259.0,
+276.0
+],
+"RJSR|VOR A": [
+null,
+276.0
+],
+"RJSR|ILS Y or LOC RWY11": [
+259.0,
+276.0
+],
+"RJCO|RNP RWY32": [
+27.0,
+26.0
+],
+"RJCO|RNP RWY14": [
+20.0,
+26.0
+],
+"RORT|RNP RWY36": [
+null,
+null
+],
+"RORT|RNP RWY18": [
+null,
+null
+],
+"RORK|RNP Z RWY03(AR)": [
+74.0,
+71.0
+],
+"RORK|RNP RWY21(AR)": [
+80.0,
+71.0
+],
+"RORK|VOR Y RWY03": [
+74.0,
+71.0
+],
+"RORK|RNP Y RWY03": [
+74.0,
+71.0
+],
+"RORK|VOR Z RWY03": [
+74.0,
+71.0
+],
+"RJTT|ILS or LOC RWY16L": [
+19.0,
+21.0
+],
+"RJTT|ILS Y RWY34L": [
+null,
+null
+],
+"RJTT|GLS RWY34L": [
+18.0,
+21.0
+],
+"RJTT|LDA W RWY23": [
+null,
+null
+],
+"RJTT|LOC Y RWY34L": [
+null,
+null
+],
+"RJTT|ILS X RWY34L": [
+null,
+null
+],
+"RJTT|LOC Z RWY23": [
+55.0,
+21.0
+],
+"RJTT|LOC Z RWY34R": [
+20.0,
+21.0
+],
+"RJTT|RNP RWY16R": [
+16.0,
+21.0
+],
+"RJTT|LOC Y RWY34R": [
+null,
+null
+],
+"RJTT|ILS RWY22": [
+null,
+null
+],
+"RJTT|LDA W RWY22": [
+35.0,
+21.0
+],
+"RJTT|LDA Y RWY23": [
+55.0,
+21.0
+],
+"RJTT|LDA Y RWY22": [
+35.0,
+21.0
+],
+"RJTT|ILS Z RWY23": [
+55.0,
+21.0
+],
+"RJTT|LOC X RWY34L": [
+null,
+null
+],
+"RJTT|LDA X RWY22": [
+35.0,
+21.0
+],
+"RJTT|RNP RWY16L": [
+19.0,
+21.0
+],
+"RJTT|LOC Z RWY34L": [
+18.0,
+21.0
+],
+"RJTT|VOR RWY34L": [
+18.0,
+21.0
+],
+"RJTT|LOC RWY22": [
+null,
+null
+],
+"RJTT|ILS Y RWY34R(CAT II & III)": [
+20.0,
+21.0
+],
+"RJTT|RNP RWY23 (AR)": [
+55.0,
+21.0
+],
+"RJTT|ILS or LOC RWY16R": [
+16.0,
+21.0
+],
+"RJTT|GLS RWY34R": [
+20.0,
+21.0
+],
+"RJTT|LDA Z RWY23": [
+55.0,
+21.0
+],
+"RJTT|LDA Z RWY22": [
+35.0,
+21.0
+],
+"RJTT|ILS Y or LOC Y RWY23": [
+55.0,
+21.0
+],
+"RJTT|VOR A": [
+null,
+21.0
+],
+"RJTT|ILS Z RWY34L": [
+18.0,
+21.0
+],
+"RJTT|ILS Z RWY34R(CAT II & III)": [
+20.0,
+21.0
+],
+"RJTT|LDA X RWY23": [
+55.0,
+21.0
+],
+"RJFS|ILS or LOC RWY29": [
+null,
+null
+],
+"RJFS|VOR RWY29": [
+6.0,
+6.0
+],
+"RJFS|RNP RWY29 (AR)": [
+6.0,
+6.0
+],
+"RJFS|RNP RWY11 (AR)": [
+6.0,
+6.0
+],
+"RJFS|VOR B": [
+null,
+6.0
+],
+"RJFS|VOR A": [
+null,
+6.0
+],
+"RJFS|VOR C": [
+null,
+6.0
+],
+"RJFS|VOR RWY11": [
+6.0,
+6.0
+],
+"RJOI|ILS or LOC RWY02": [
+null,
+null
+],
+"RJOI|RNAV (RNP) Z RWY20": [
+null,
+null
+],
+"RJOI|RNAV (GPS) RWY02": [
+null,
+null
+],
+"RJAN|RNP RWY29": [
+92.0,
+94.0
+],
+"RJAN|RNP RWY11": [
+89.0,
+94.0
+],
+"RJTE|TACAN A": [
+null,
+10.0
+],
+"RJFY|TACAN RWY 08R": [
+222.0,
+202.0
+],
+"RJFY|ILS Y or LOC Y RWY 26L": [
+187.0,
+202.0
+],
+"RJFY|TACAN Y RWY 26L": [
+187.0,
+202.0
+],
+"RJFY|ILS Z or LOC Z RWY 26L": [
+187.0,
+202.0
+],
+"RJFY|TACAN Z RWY 26L": [
+187.0,
+202.0
+],
+"RJFY|ILS X or LOC X RWY 26L": [
+187.0,
+202.0
+],
+"RJTL|ILS Z or LOC Z  RWY19": [
+91.0,
+96.0
+],
+"RJTL|ILS Y or LOC Y RWY19": [
+91.0,
+96.0
+],
+"RJTL|TACAN RWY19": [
+91.0,
+96.0
+],
+"RJNT|RNP RWY02(AR)": [
+95.0,
+77.0
+],
+"RJNT|VOR A": [
+null,
+77.0
+],
+"RJNT|RNP Z RWY20": [
+63.0,
+77.0
+],
+"RJNT|RNP Y RWY20(AR)": [
+63.0,
+77.0
+],
+"RJNT|LOC Y RWY 20": [
+null,
+null
+],
+"RJNT|LOC Z RWY 20": [
+63.0,
+77.0
+]
+}

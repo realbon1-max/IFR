@@ -122,7 +122,7 @@ function appFill(FF,x,apt){const r=x.r||{};const C=(typeof CVD!=='undefined'&&CV
     {const A=ap(apt);if(A&&A.p&&gc(A.p,p)>30)return}   // 読み違いの名前（同じ名前の遠くの fix）を入れない
     let k=mi();if(k<0)return;if(role==='IF'){const kf=out.findIndex(f=>/^FAF\b/.test(lab(f)));if(kf>=0&&kf<k)k=kf}
     out.splice(k,0,[id,p[0],p[1],role+' ',0]);ids.push(id)}));
-  return out.map(f=>{const lb=lab(f);const fa=x.falt&&x.falt[f[0]];if(fa){const rl=(lb.match(/^(IAF\/MAHF|IF\/IAF|IAF|IF|FAF|MAPt|SDF|MAHF)\b/)||[''])[0];return [f[0],f[1],f[2],(rl?rl+' ':'')+fa,f[4]]}if(/\d{3,5}/.test(lb))return f;const al=(cv[f[0]]&&cv[f[0]].alt)||(x.alts&&x.alts[f[0]]);
+  return out.map(f=>{const lb=lab(f);const fa=x.falt&&x.falt[f[0]];if(fa){const rl=(lb.match(/^(IAF\/MAHF|IF\/IAF|IAF|IF|FAF|MAPt|SDF|MAHF)\b/)||[''])[0];return [f[0],f[1],f[2],fa==='-'?(rl||''):(rl?rl+' ':'')+fa,f[4]]}if(/\d{3,5}/.test(lb))return f;const al=(cv[f[0]]&&cv[f[0]].alt)||(x.alts&&x.alts[f[0]]);
     return al?[f[0],f[1],f[2],(lb.trim()?lb.trim()+' ':'')+al,f[4]]:f})}
 function altTxt(t){t=String(t||'').trim();let m=t.match(/^≥\s*(\d{3,5})/);if(m)return m[1]+'A';m=t.match(/^≤\s*(\d{3,5})/);if(m)return m[1]+'B';m=t.match(/^(\d{3,5})\b/);return m?m[1]:''}
 function appShort(n){return String(n||'').replace(/ or (LOC|LDA|NDB|VOR)( [A-Z])?/,'').replace(/\s*\(.*\)/,'').replace(/\s+/g,' ').trim()}
@@ -1038,7 +1038,7 @@ PAGES.FUELMGT={draw(){pages(2);const u=U();title('FUEL MGT-'+u,F.pg,2);const ff=
     if(s==='L'&&i===1){if(!(v>=0&&v<=5000))return msg('INVALID ENTRY');PV.set('fob',String(Math.round(fromU(v)+burned)))}else if(s==='R'&&i===1){if(!(v>=10&&v<=5000))return msg('INVALID ENTRY');PV.set('ff',String(Math.round(fromU(v))))}else return;F.sp='';draw()}};
 function surfPage(kind){return {draw(){pages(2);const pl=activePlan();const apc=kind==='TO'?pl.route.dep:pl.route.dst;const A=ap(apc);const rw=kind==='TO'?pl.proc.drw:arrRw(pl);const r=rw&&A?rwyOf(apc,rw):null;
     title(kind==='TO'?'TAKEOFF':'LANDING',F.pg,2);const o=X[kind]||(X[kind]={});let m=null;try{m=wxFor(apc).metar}catch(e){}const t=o.t!=null?o.t:(m?tempOf(m.raw):null);const w=o.w||(m&&m.wind?{d:m.wind.dir,s:m.wind.spd}:null);
-    const qm=m&&(m.raw||'').match(/\sQ(\d{4})/);const q=o.q||(qm?+qm[1]:1013);const el=A?Math.round(A.e||0):0;const palt=Math.round(el+(1013-q)*30);
+    const qm=m&&(m.raw||'').match(/\sQ(\d{4})/);const q=o.q||(qm?+qm[1]:1013);const el=r&&r.te!=null?Math.round(r.te):(A?Math.round(A.e||0):0);const palt=Math.round(el+(1013-q)*30);
     if(F.pg===0){put(lab(1),1,'RUNWAY    HDG  LENGTH','w');put(row(1),0,r?pad(rw+' '+apc,9):(apc||'----'),'c');if(r){put(row(1),10,d3(magOf(r.b,mv(pl)))+'°','c');putR(row(1),String(Math.round(r.l*3.281)),'c')}
       put(lab(2),1,'OAT<---SURFACE--->WIND','w');put(row(2),0,t==null?'---°C/---°F':(t>=0?'+':'')+t+'°C/'+((f=>(f>=0?'+':'')+f)(Math.round(t*9/5+32)))+'°F','c');putR(row(2),w?(w.d==null?'VRB':d3(w.d))+'°/'+w.s:'---°/--','c');
       put(lab(3),1,'P ALT/B SET','w');put(row(3),0,String(palt).padStart(4,'0')+'/'+q,'c');putR(lab(3),'ELEV ','w');putR(row(3),String(el).padStart(4,'0'),'c');
@@ -1081,18 +1081,24 @@ PAGES.DESC={draw(){title('DESCENT');const L=legs();const rem=remain(L,F.pos);con
     put(lab(2),1,'TOD','w');put(row(2),0,tt.tod,'c');put(lab(3),1,'DEST ELEV','w');const B=ap(activePlan().route.dst);put(row(3),0,B?String(Math.round(B.e||0)):'----','c');put(row(6),0,'<LANDING','w');putR(row(6),'PERF INIT>','w')},
   lsk(s,i){if(i===6)return go(s==='L'?'LAND':'PINIT',s==='L'?0:1);const sp=F.sp.trim();if(!sp)return;const v=+sp;if(s==='L'&&i===1){if(!(v>=40&&v<=200))return msg('INVALID ENTRY');PV.set('dsc',String(v))}else if(s==='R'&&i===1){if(!(v>=1&&v<=6))return msg('INVALID ENTRY');PV.set('ang',v.toFixed(1))}else return;F.sp='';draw()}};
 // 低温補正（ICAO の簡易式：補正量＝飛行場からの高さ×(ISA−気温)/(273+気温)）
-PAGES.TCOMP={draw(){const pl=activePlan();const B=ap(pl.route.dst);const el=B?B.e||0:0;const o=X.LD||{};let m=null;try{m=wxFor(pl.route.dst).metar}catch(e){}const t=o.t!=null?o.t:(m?tempOf(m.raw):null);const cfg=CFG();
+// TEMP COMP（マニュアル 3-10、実機の画面の写真）：基準の標高は着陸する滑走路の末端の標高（LANDING の ELEV）、なければ飛行場標高。
+// 補正量＝(高度−基準標高)×(ISA−OAT)/(273+OAT)。結果は 10ft 単位に切り上げ（写真：4000→4400、1700→1870、80→90、510→560、MDA 580→640 がこの式で全部合う）。
+// 滑走路の waypoint は 末端標高＋50ft（TCH）を DB の高度として出す（写真の RW10 0080）。
+function tcEl(pl){const B=ap(pl.route.dst);const rw=arrRw(pl);const r=rw&&B?rwyOf(pl.route.dst,rw):null;return r&&r.te!=null?r.te:(B?B.e||0:0)}
+function tcAlt(l,pl){if(l.alt)return String(l.alt);if(/^RW\d/.test(l.id)){const B=ap(pl.route.dst);const r=B&&B.rw.find(q=>'RW'+q.id===l.id);if(r&&r.te!=null)return String(Math.round(r.te+50))}return ''}
+function tcCor(a,el,t,need){if(!need)return a;const isa=15-2*el/1000;return Math.ceil((a+Math.max(0,a-el)*(isa-t)/(273+t))/10)*10}
+PAGES.TCOMP={draw(){const pl=activePlan();const B=ap(pl.route.dst);const el=tcEl(pl);const o=X.LD||{};let m=null;try{m=wxFor(pl.route.dst).metar}catch(e){}const t=o.t!=null?o.t:(m?tempOf(m.raw):null);const cfg=CFG();
     const tt=(t==null?'---':(t>0?'+':'')+t)+'°C TEMP COMP';if(!cfg.tc){title(tt);putC(row(3),'TEMP COMP CONFIG OFF','w');put(row(6),0,'<LANDING','w');return}
-    const isa=15-2*el/1000;const need=t!=null&&(t<isa||(cfg.tcm==='HOTCOLD'&&t>isa));const cor=a=>{const h=Math.max(0,a-el);return !need?a:Math.round(a+h*(isa-t)/(273+t))};
+    const isa=15-2*el/1000;const need=t!=null&&(t<isa||(cfg.tcm==='HOTCOLD'&&t>isa));const cor=a=>tcCor(a,el,t,need);
     const L=legs().filter(l=>(l.seg==='APP'||l.seg==='MISS')&&!l.hidden&&l.pos);const NP=Math.max(1,Math.ceil(L.length/5))+1;pages(NP);title(tt,F.pg,NP);
-    if(F.pg===NP-1){put(lab(1),1,'MDA','w');putR(lab(1),'COMP MDA ','w');put(row(1),0,F.mdaPub!=null?String(F.mdaPub):'-----','c');if(F.mdaPub!=null)putR(row(1),String(cor(F.mdaPub)),'g');put(row(6),0,'<LANDING','w');return}
+    if(F.pg===NP-1){put(lab(1),1,'MDA','w');putR(lab(1),'COMP MDA ','w');put(row(1),0,F.mdaPub!=null?String(F.mdaPub).padStart(4,'0'):'-----','c');if(F.mdaPub!=null)putR(row(1),String(cor(F.mdaPub)).padStart(4,'0'),'g');put(row(6),0,'<LANDING','w');return}
     putR(lab(1),'DB  <-ALT->  BARO ','w');F._tc=[];
-    for(let k=0;k<5;k++){const l=L[F.pg*5+k];if(!l)break;put(row(k+1),0,pad(l.id,6),'g');if(l.alt){const a=+String(l.alt).replace(/[^0-9]/g,'');const suf=String(l.alt).replace(/[0-9]/g,'');const c=cor(a);put(row(k+1),7,a+(suf?'~'+suf+'~':''),'c');if(t==null)putR(row(k+1),'-----','c');else putR(row(k+1),c+(suf?'~'+suf+'~':''),'b');F._tc.push([l.id,c,suf])}}
+    for(let k=0;k<5;k++){const l=L[F.pg*5+k];if(!l)break;put(row(k+1),0,pad(l.id,6),'g');const la=tcAlt(l,pl);if(la){const a=+la.replace(/[^0-9]/g,'');const suf=la.replace(/[0-9]/g,'');const c=cor(a);put(row(k+1),7,String(a).padStart(4,'0')+(suf?'~'+suf+'~':''),'c');if(t==null)putR(row(k+1),'-----','c');else putR(row(k+1),String(c).padStart(4,'0')+(suf?'~'+suf+'~':''),'b');F._tc.push([l.id,c,suf])}}
     put(row(6),0,'<LANDING','w');if(t==null)putC(lab(6),'ENTER OAT ON LANDING','a');if(need||F.tcOn)putR(row(6),(F.tcOn?'REMOVE':'ACTIVATE')+'>','w')},
   lsk(s,i){if(F.pg===F._pages-1&&s==='L'&&i===1){const sp=F.sp.trim();if(!sp)return;if(sp==='*DELETE*')F.mdaPub=null;else{if(!/^\d{1,4}$/.test(sp))return msg('INVALID ENTRY');F.mdaPub=+sp}F.sp='';saveF();return draw()}
     if(i!==6)return;if(s==='L')return go('LAND');if(F.pg===F._pages-1)return;if(F.tcOn){F.tcOn=false;(F.tcIds||[]).forEach(id=>delete F.vc[id]);F.tcIds=[];msg('TEMP COMP CANCELED');return}
-    const pl=activePlan();const B=ap(pl.route.dst);const el=B?B.e||0:0;const o=X.LD||{};let m=null;try{m=wxFor(pl.route.dst).metar}catch(e){}const t=o.t!=null?o.t:(m?tempOf(m.raw):null);if(t==null)return;const isa=15-2*el/1000;if(!(t<isa||(CFG().tcm==='HOTCOLD'&&t>isa)))return;
-    F.tcIds=[];legs().filter(l=>(l.seg==='APP'||l.seg==='MISS')&&l.alt&&!l.hidden).forEach(l=>{const a=+String(l.alt).replace(/[^0-9]/g,'');const c=Math.round(a+Math.max(0,a-el)*(isa-t)/(273+t));F.vc[l.id]=Object.assign(F.vc[l.id]||{},{alt:String(c)+String(l.alt).replace(/[0-9]/g,'')});F.tcIds.push(l.id)});F.tcOn=true;saveF();draw()}};
+    const pl=activePlan();const B=ap(pl.route.dst);const el=tcEl(pl);const o=X.LD||{};let m=null;try{m=wxFor(pl.route.dst).metar}catch(e){}const t=o.t!=null?o.t:(m?tempOf(m.raw):null);if(t==null)return;const isa=15-2*el/1000;if(!(t<isa||(CFG().tcm==='HOTCOLD'&&t>isa)))return;
+    F.tcIds=[];legs().filter(l=>(l.seg==='APP'||l.seg==='MISS')&&tcAlt(l,pl)&&!l.hidden).forEach(l=>{const la=tcAlt(l,pl);const a=+la.replace(/[^0-9]/g,'');const c=tcCor(a,el,t,true);F.vc[l.id]=Object.assign(F.vc[l.id]||{},{alt:String(c)+la.replace(/[0-9]/g,'')});F.tcIds.push(l.id)});F.tcOn=true;saveF();draw()}};
 // RNP SETTINGS（FMS マニュアル 8-8・10-9）：1L 手入力。2L・3L・1R・2R・3R は飛行段階の値（既定は小、入れた値は大）。
 // 今の段階で必要な値より大きい手入力は反転表示にして、6L NO／6R YES で確かめる
 PAGES.RNPS={draw(){title('RNP SETTINGS');const r=F.rnpM,pd=X.rnpPend;put(lab(1),1,'MANUAL','w');

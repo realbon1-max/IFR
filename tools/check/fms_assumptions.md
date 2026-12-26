@@ -32,7 +32,7 @@
 
 ## MDA TEMP COMP（2026-12-22 追加）
 - TEMP COMP の最後のページ。1L に公示 MDA（ft）、1R に補正後 MDA。0〜9999 以外は INVALID ENTRY（p.439）。
-- 補正の式はアプリの TEMP COMP と同じ ICAO の簡易式（飛行場標高からの高さ ×（ISA−気温）／（273＋気温））。実機の計算式は不明（推定）。
+- 補正の式は ICAO の簡易式（滑走路末端標高 THR elev からの高さ ×（ISA−気温）／（273＋気温））を足し、10 ft 単位に切り上げる（実機の写真 3-10：RJSN −11°C で 1700→1870、MDA 580→640 と合う）。実機の正確な計算式は不明（推定）。
 
 ## 第3弾（2026-12-22）の推定
 - CHANGE ACT LEG：飛行中に TO の waypoint を消すと確認画面（文面は推定）。実行すると次の waypoint へ今の位置から直行。
@@ -134,3 +134,10 @@
 ## GPS のモードと GPS-D（2026-12-26）
 - GPS 1 STATUS 2/2 の MODE と PROGRESS 1/3 の GPS-D の表示を同じ判定にした：位置が取れていて SBAS（FLIGHT CONFIG 2/2）が ON なら MODE=DIFFERENTIAL・GPS-D、OFF なら MODE=NAVIGATION・GPS、位置が取れていなければ ACQUISITION。
 - 以前は MODE だけ DIFFERENTIAL で、PROGRESS は常に GPS だった。SBAS OFF のときの MODE の名前（NAVIGATION）は推定。
+
+## TEMP COMP の計算・進入 fix 高度の見直し（2026-12-26 追加）
+- 基準の標高は到着滑走路の末端標高（AIP の IAC「THR elev.」、DB の rw[].te、202 本）。なければ飛行場標高。DB に標高のなかった 10 飛行場（RJSN・RJAA・RJCH・RJDT・RJFF・RJFK・RJFU・RJFZ・RJNG・RJTE）を補った（以前は 0 ft で計算していた）。
+- 補正後の値は 10 ft 単位に切り上げ（実機の写真の数字と合わせた。推定）。
+- RW の行（滑走路末端）は高度が空いていても「THR elev＋50 ft」で補正する（実機の写真に RW10 0080→0090 がある。推定）。
+- 実機の写真にある「*ALT17 0510A」のような条件付き高度の行（進入復行の高度で旋回など）は、このエミュレーターの航法データにないので出ない。
+- 進入 fix の高度が DB の x.alts（文字から拾った値）だけだった 71 方式をチャートで1枚ずつ確かめ、67 か所の値を直し、チャートに数字のない 12 か所を消した（標高・障害物・TAA の数字が混じっていた：RJSK BRIKO 1392、IKESO 5900→≥2000、RJCH ESASI 2762、RJCN MASHU 3900→≥5000 など）。falt の '-' は「高度なし」。tools/aip/manual/db_20261226.py・falt_none_20261226.json。
