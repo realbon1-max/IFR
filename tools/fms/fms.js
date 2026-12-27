@@ -656,7 +656,7 @@ PAGES.SIM={draw(){title('POS SENSORS (EMU)');const p=F.pos;
     put(lab(5),1,'TO WPT','w');const L=legs();put(row(5),0,L[F.act]?L[F.act].id:'----','m');
     put(row(6),0,'<NAV INDEX','w');putR(row(6),'PROGRESS>','w')},
   lsk(s,i){const k=s+i;if(k==='L1'){F.src=F.src==='GPS'?'SIM':'GPS';saveF();srcApply();draw();return}
-    if(k==='R1'){F.sim.x={1:4,4:16,16:64,64:1}[F.sim.x]||1;draw();return}
+    if(k==='R1'){F.sim.x={1:4,4:16,16:64,64:128,128:256,256:1}[F.sim.x]||1;draw();return}
     if(k==='L3'){const v=+F.sp;if(F.sp&&v>=30&&v<=300){F.sim.gs=v;F.sp='';draw()}else if(F.sp)msg('INVALID ENTRY');return}
     if(k==='R3'&&F.src==='SIM'){if(!F.sim.run&&needPos())return;F.sim.run?simStop():simStart();draw();return}
     if(k==='R4'&&F.src==='SIM'){simReset();return}
@@ -1346,6 +1346,14 @@ function remain(L,p){const o={to:null,next:null,tot:null,xtk:null};const l=L[F.a
   o.to=p?gc(p,l.pos):l.d;let tot=o.to||0;for(let i=F.act+1;i<L.length;i++){if(L[i].seg==='MISS'&&!F.missAct)break;if(i===F.act+1)o.next=(o.to||0)+(L[i].d||0);tot+=L[i].d||0}o.tot=tot;
   if(p&&l.arc&&!(F.dto&&F.dto.i===F.act)){const e=gc(l.arc.c,p)-l.arc.r;o.xtk=l.arc.dir==='R'?-e:e}else if(p&&from&&!F.hs&&!F.os){const d13=gc(from,p),b13=crs(from,p),b12=crs(from,l.pos);o.xtk=d13*Math.sin((b13-b12)*Math.PI/180)}else if(F.hs||F.os)o.xtk=0;return o}
 let burned=0;
+// エミュレーター操作：前の地点へ戻る（今の区間の出発の地点。そこにいればさらに一つ前の区間へ）／次の地点へ進む（次の地点に置いて、その次へ向かう）
+function wpJump(n){const L=legs();if(!L.length||!L[0].pos){msg('NO FLIGHT PLAN');return}if(!F.posOk&&!F.pos){F.posOk=true}
+  const ok=i=>i>=1&&i<L.length&&L[i].pos&&(L[i].seg!=='MISS'||F.missAct);let act=Math.max(1,Math.min(F.act||1,L.length-1));
+  if(n<0){let from=act-1;while(from>0&&!L[from].pos)from--;if(F.pos&&L[from]&&L[from].pos&&gc(F.pos,L[from].pos)<0.2&&act>1){act--;from=act-1;while(from>0&&!L[from].pos)from--}if(!L[from]||!L[from].pos){msg('NO PREVIOUS WPT');return}F.pos=L[from].pos.slice();F.act=act}
+  else{let to=act;if(!ok(to)){msg('END OF FLT PLAN');return}let nx=to+1;while(nx<L.length&&!ok(nx))nx++;if(nx>=L.length){msg('END OF FLT PLAN');return}F.pos=L[to].pos.slice();F.act=nx;F.seqT=F.seqT||{};F.seqT[L[to].id]=Date.now()}
+  F.dto=null;F.vec=null;F.hs=null;F.os=null;F.susp=false;F.motSus=null;F.turnR=0;const t=L[F.act];F.hdgT=t&&t.pos?crs(F.pos,t.pos):F.hdgT;F.lastPos=F.pos.slice();
+  if(F.ap){const P=vPath(L);if(P){F.ap.alt=P.altAt(P.flown);F.ap.vs=0;if(F.ap.ver==='ALT')F.ap.altHold=F.ap.alt}}
+  saveF();draw();try{mapDraw()}catch(e){}}
 function simStart(){if(F.src!=='SIM')return;if(!F.pos){const L=legs();if(L[0]&&L[0].pos)F.pos=L[0].pos.slice()}F.sim.run=true;clearInterval(F.sim.timer);F.sim.timer=setInterval(simTick,500)}
 function simStop(){F.sim.run=false;clearInterval(F.sim.timer);F.sim.timer=null}
 function simReset(){simStop();F.ap=null;if(F.dc){F.dc.nav="FMS2";F.dc.prv=""}const L=legs();F.pos=L[0]&&L[0].pos?L[0].pos.slice():null;F.act=Math.min(1,Math.max(0,L.length-1));F.dto=null;F.vec=null;F.seqT={};F.hs=null;F.os=null;F.hdgT=null;F.holdExit=false;F.missAct=false;F.altAct=false;F.ofs='';F.ofsW=false;F.fs=null;F.mot=null;F.motSus=null;F.spdLatch=null;F.spdGA=false;F.polar=false;F.cal=null;burned=0;draw()}
@@ -1584,10 +1592,10 @@ function build(){if(document.getElementById('fms'))return;
     <div class="fz-sim" aria-label="エミュレーターの操作（実機にはない欄）"><div class="fz-sh" id="fmsSimH"><b>エミュレーター操作</b><small>実機にはない欄です</small><i class="fz-tg" aria-hidden="true">▾ 開く</i></div>
       <div class="fz-sr"><div class="fz-seg" id="fmsSrc"><button type="button" data-s="SIM">模擬飛行</button><button type="button" data-s="GPS">端末の GPS</button></div>
         <button type="button" id="fmsRun" class="fz-run">▶ 開始</button>
-        <div class="fz-seg" id="fmsRate">${[1,4,16,64].map(x=>`<button type="button" data-x="${x}">×${x}</button>`).join('')}</div></div>
+        <div class="fz-seg" id="fmsRate">${[1,4,16,64,128,256].map(x=>`<button type="button" data-x="${x}">×${x}</button>`).join('')}</div></div>
       <div class="fz-sr" aria-label="誘導パネル（模擬）"><button type="button" id="fmsMot" title="Mark on Target：今の位置を目標として記録し、戻る経路を作る">MOT</button><button type="button" id="fmsGa" title="ゴーアラウンド（MOT 中はトランジションアップ）">GA／TU</button><label class="fz-gs">手動速度 <input id="fmsMan" type="number" inputmode="numeric" min="40" max="200" step="5" placeholder="自動"> kt</label></div>
       <div class="fz-sr"><label class="fz-gs">対地速度 <input id="fmsGs" type="number" inputmode="numeric" min="30" max="300" step="5"> kt</label>
-        <button type="button" id="fmsRst">出発地に戻す</button><button type="button" id="fmsMsgB">メッセージ</button><button type="button" id="fmsHelpB">操作のヒント</button></div>
+        <button type="button" id="fmsRst">出発地に戻す</button><button type="button" id="fmsMsgB">メッセージ</button><button type="button" id="fmsHelpB">操作のヒント</button><button type="button" id="fmsWpB" title="今の区間の出発の地点へ（もう一度押すとさらに前へ）">◀ 前の地点</button><button type="button" id="fmsWpF" title="次の地点まで進んで、その次へ向かう">次の地点 ▶</button></div>
       <div class="fz-st" id="fmsSt"></div></div></div>
     <div class="fz-log" id="fmsLog" hidden><div class="fz-lh"><b>操作ログ</b><span class="fz-cnt"></span><button type="button" id="fmsLogCp">コピー</button><button type="button" id="fmsLogClr">消す</button><button type="button" id="fmsLogX">閉じる</button></div><div class="fz-lg"></div></div></div>`;
   document.body.appendChild(el);
@@ -1614,17 +1622,20 @@ function build(){if(document.getElementById('fms'))return;
   $('fmsRun').onclick=()=>{if(F.src!=='SIM')return toast('端末の GPS で動いています。模擬飛行に切り替えると開始できます','bad');if(!F.sim.run&&!F.posOk){msg('NO PRESENT POSITION');toast('POSITION INIT（NAV IDENT の 6R）で位置を LOAD してから開始します','bad');draw();return}F.sim.run?simStop():simStart();draw()};
   $('fmsQRun').onclick=()=>$('fmsRun').click();knobInit();
   {const mb=$('fmsMapM'),mm=$('fmsMapMenu');const sync=()=>{const o=MO();mm.querySelectorAll('button').forEach(b=>{const on=!!o[b.dataset.m];b.setAttribute('aria-checked',on);b.classList.toggle('on',on)})};
-    mb.onclick=e=>{e.stopPropagation();mm.hidden=!mm.hidden;mb.setAttribute('aria-expanded',!mm.hidden);sync()};
-    mm.onclick=e=>{const b=e.target.closest('button');if(!b||!b.dataset.m)return;const o=MO();o[b.dataset.m]=!o[b.dataset.m];saveF();sync();mapDraw()};
+    // MAP：押すと地図（無線施設・飛行場・識別符号）の入／切。長押しで個別に選ぶメニュー
+    const mOn=()=>{const o=MO();return o.nav||o.apt||o.ids};const mSync=()=>mb.classList.toggle('on',mOn());mSync();let lp=null,lpd=false;
+    mb.addEventListener('pointerdown',()=>{lpd=false;lp=setTimeout(()=>{lpd=true;mm.hidden=false;mb.setAttribute('aria-expanded','true');sync()},550)});['pointerup','pointerleave','pointercancel'].forEach(ev=>mb.addEventListener(ev,()=>clearTimeout(lp)));
+    mb.onclick=e=>{e.stopPropagation();if(lpd){lpd=false;return}const o=MO();const v=!mOn();o.nav=o.apt=o.ids=v;saveF();mm.hidden=true;mSync();sync();mapDraw()};
+    mm.onclick=e=>{const b=e.target.closest('button');if(!b||!b.dataset.m)return;const o=MO();o[b.dataset.m]=!o[b.dataset.m];saveF();sync();mSync();mapDraw()};
     document.addEventListener('pointerdown',e=>{if(!mm.hidden&&!mm.contains(e.target)&&e.target!==mb){mm.hidden=true;mb.setAttribute('aria-expanded','false')}})}
   $('fmsMot').onclick=()=>{motPush();draw()};$('fmsGa').onclick=()=>{if(F.mot)return motCancel(true);const L=legs();if(L.some(l=>l.seg==='MISS')&&!F.missAct){F.missAct=true;F.spdGA=true;draw()}else msg('INVALID ENTRY')};
   $('fmsMan').onchange=e=>{const v=+e.target.value;F.spdMan=v>=40&&v<=200?v:null;if(!F.spdMan)e.target.value='';draw()};
   $('fmsSimH').onclick=()=>{const p=el.querySelector('.fz-sim');const o=p.classList.toggle('open');p.querySelector('.fz-tg').textContent=o?'▴ 閉じる':'▾ 開く'};
   const fzSz=()=>{const sc=el.querySelector('.fz-bez'),br=el.querySelector('.fz-bar');if(sc)el.style.setProperty('--fzScrH',sc.offsetHeight+'px');if(br)el.style.setProperty('--fzBarH',br.offsetHeight+'px')};fzSz();addEventListener('resize',()=>setTimeout(fzSz,50));setTimeout(fzSz,300);
-  $('fmsQRate').onclick=()=>{const X=[1,4,16,64];F.sim.x=X[(X.indexOf(F.sim.x)+1)%X.length];draw()};
+  $('fmsQRate').onclick=()=>{const X=[1,4,16,64,128,256];F.sim.x=X[(X.indexOf(F.sim.x)+1)%X.length];draw()};
   $('fmsRate').onclick=e=>{const b=e.target.closest('button');if(!b||!b.dataset.x)return;F.sim.x=+b.dataset.x;draw()};
   $('fmsGs').onchange=e=>{const v=+e.target.value;if(v>=30&&v<=300)F.sim.gs=v;else{F.sim.gs=null;e.target.value=''}draw()};
-  $('fmsRst').onclick=()=>{simReset()};$('fmsMsgB').onclick=()=>go('MSG');$('fmsHelpB').onclick=()=>go('HELP');
+  $('fmsRst').onclick=()=>{simReset()};$('fmsWpB').onclick=()=>{wpJump(-1)};$('fmsWpF').onclick=()=>{wpJump(1)};$('fmsMsgB').onclick=()=>go('MSG');$('fmsHelpB').onclick=()=>go('HELP');
   document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='fmsGs')return;if(!F.open||e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
     if(/^[a-zA-Z0-9]$/.test(k)){key(k.toUpperCase());e.preventDefault()}else if(k==='.'||k==='/'){key(k);e.preventDefault()}else if(k===' '){key('SP');e.preventDefault()}else if(k==='-'){key('+/-');e.preventDefault()}
     else if(k==='Backspace'){key('CLR');e.preventDefault()}else if(k==='Delete'){key('DEL');e.preventDefault()}else if(k==='PageDown'){key('NEXT');e.preventDefault()}else if(k==='PageUp'){key('PREV');e.preventDefault()}else if(k==='Escape'){close()}});

@@ -205,3 +205,6 @@ html.fms-on,html.fms-on body{overflow:hidden}
 
 /* FMS の上の題名（FMS エミュレーター・説明）は出さない */
 #fms .fz-bar>b,#fms .fz-bar>small{display:none}
+
+/* MAP（地図の入／切）が入っているとき */
+#fms .fz-rng #fmsMapM.on{background:#2F6FB2;border-color:#7FB2E8;color:#fff}
