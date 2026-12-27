@@ -1663,9 +1663,14 @@ const casS=a=>Math.pow(1-6.8756e-6*(a||0),4.2559);
 const tasFromCas=(c,a)=>c/Math.sqrt(casS(a));
 function apInit(){if(F.ap)return F.ap;const c=cockpit();if(!c.on)return null;
   F.ap={alt:c.altTrue!=null?c.altTrue:(c.alt||0),vs:c.vs||0,lat:c.lat==='HDG'?'HDG':'NAV',latA:'',ver:c.ver==='VGP'?c.ver:'VNAV',verA:c.verA==='VGP'?'VGP':'',pit:'IAS',dcl:0,
-    src:DC().nav==='FMS2'?'FMS':DC().nav==='FMS1'?'FMSX':'LOC',hdgB:Math.round(c.hdg||0),altSel:c.altSel!=null?c.altSel:Math.round((c.alt||0)/100)*100,altHold:c.altTrue!=null?c.altTrue:(c.alt||0),vsSel:Math.round((c.vs||0)/100)*100,iasSel:c.ias||100,side:'R'};return F.ap}
+    src:DC().nav==='FMS2'?'FMS':DC().nav==='FMS1'?'FMSX':'LOC',hdgB:Math.round(c.hdg||0),altSel:c.altSel!=null?c.altSel:Math.round((c.alt||0)/100)*100,altHold:c.altTrue!=null?c.altTrue:(c.alt||0),vsSel:Math.round((c.vs||0)/100)*100,iasSel:c.ias||100,side:'R'};
+  if(c._legNav){const D=DC();D.nav=c._legNav;D.prv='';if(D.crs==null)D.crs=finalCrs();Object.assign(F.ap,{src:'LOC',lat:'LOC',ver:c.ver==='GS'?'GS':'VS'})}
+  else if(c._legPrv){const D=DC();D.prv=c._legPrv;if(D.crs==null)D.crs=finalCrs();Object.assign(F.ap,{latA:'LOC',verA:c.verA==='GS'?'GS':''})}
+  return F.ap}
 function apTurn(dt){const a=F.ap;const tgt=a.lat==='HDG'?(a.hdgB+mv(activePlan())+360)%360:(F.hdgT||0);const cur=F.hdgT||0;const e=((tgt-cur+540)%360)-180;const r=Math.max(-3*dt,Math.min(3*dt,e));F.hdgT=(cur+r+360)%360}
-function apArmOk(L){const pl=activePlan();if(!pl.proc.app)return 'NO APPROACH';const a=L[F.act];const fi=L.findIndex(l=>l.role==='FAF');if(fi<0)return 'NO FAF';
+// VGP の ARM 条件「MAP までの角度がある」：このアプリのデータに公示の降下角がないので、直線進入（名前に RWY）で FAF に高度がある進入を「角度あり」とする（推定）
+function vgpAngOk(L,pl){const fi=L.findIndex(l=>l.role==='FAF');return fi>0&&!!L[fi].alt&&/RWY/.test(pl.proc.app||'')}
+function apArmOk(L){const pl=activePlan();if(!pl.proc.app)return 'NO APPROACH';const a=L[F.act];const fi=L.findIndex(l=>l.role==='FAF');if(fi<0)return 'NO FAF';if(!vgpAngOk(L,pl))return 'NO VNAV ANGLE';
   const rem=remain(L,F.pos);if(rem.tot!=null&&rem.tot>30)return 'NOT WITHIN 30NM';return ''}
 function apKey(k){if(!apInit())return 'FMS の飛行中（シミュレーター）だけ使えます';const a=F.ap;const L=legs();const pl=activePlan();const at=appType(pl.proc.app||'');const locApp=/^(ILS|LOC|LDA)/.test(at);const ils=/^ILS/.test(at);
   const vgpOff=()=>{if(a.ver==='VGP'||a.ver==='GS'){a.ver='VS';a.vsSel=Math.round(a.vs/100)*100}};
@@ -1767,11 +1772,11 @@ function dcKnob(k,n){const d=DC();
   if(k==='BARO'){if(d.baro==null)d.baro=qnhNow()||29.92;d.baro=Math.round((d.baro+0.01*n)*100)/100;d.baroT=Date.now();return}
   if(k==='RNG'){const s=[5,10,20,40];d.mapR=s[(s.indexOf(d.mapR)+(n>0?1:s.length-1))%s.length]}}
 function qnhNow(){try{const pl=activePlan();for(const ic of [pl.route.dst,pl.route.dep]){if(!ic)continue;const m=wxFor(ic).metar;if(!m||!m.raw)continue;const q=m.raw.match(/\sQ(\d{4})\b/),aa=m.raw.match(/\sA(\d{4})\b/);if(q||aa)return aa?+aa[1]/100:Math.round(+q[1]/33.8639*100)/100}}catch(e){}return null}
-function dcFill(o,L,pl){const d=DC();const v=mv(pl);const a=F.ap;const at=appType(pl.proc.app||'');
+function dcFill(o,L,pl){const d0=DC();const d=F.ap?d0:Object.assign({},d0,{nav:o._legNav||d0.nav,prv:d0.prv||o._legPrv||''});const v=mv(pl);const a=F.ap;const at=appType(pl.proc.app||'');
   o.dc={nav:d.nav,prv:d.prv,brg1:d.brg1,brg2:d.brg2,hsi:d.hsi,map:d.map,mapR:d.mapR,dh:d.dh,note:Date.now()-d.noteT<5000?d.note:'',raTest:Date.now()-d.raT<5000,baroChg:Date.now()-d.baroT<6000};
   o.src2=navLbl(d.nav);o.prvLbl=d.prv?navLbl(d.prv):'';o.hdgT=F.hdgT;o.dcCrs=d.crs;
   // 気圧：実際の QNH（METAR）と DC の BARO の差の分、表示高度がずれる（1hPa＝27.3ft。推定）
-  const q=qnhNow()||29.92;if(d.baro==null)d.baro=q;o.baro=d.baro;if(o.alt!=null){o.altTrue=o.alt;o.alt=Math.round(o.alt+(d.baro-q)*33.8639*27.3)}
+  const q=qnhNow()||29.92;if(d0.baro==null)d0.baro=q;d.baro=d0.baro;o.baro=d.baro;if(o.alt!=null){o.altTrue=o.alt;o.alt=Math.round(o.alt+(d.baro-q)*33.8639*27.3)}
   // 結合しているか（表 5-14・コースポインター）：FMS は LNAV（MOT）、VOR/LOC は LOC モード
   const lat=a?a.lat:(o.lat==='LNAV'?'NAV':o.lat);const isF=d.nav.startsWith('FMS');o.coupled=isF?lat==='NAV':lat==='LOC';
   o.srcCol=d.nav==='FMS1'?'a':o.coupled?'m':'c';o.hdgEng=lat==='HDG';o.altaFD=!!(a&&(a.ver==='ALTA'||a.verA==='ALTA'));o.altRef=a&&a.ver==='ALT'?Math.round(a.altHold+(o.alt-(o.altTrue!=null?o.altTrue:o.alt))):null;
@@ -1786,7 +1791,10 @@ function dcFill(o,L,pl){const d=DC();const v=mv(pl);const a=F.ap;const at=appTyp
         const dev=to?(((rad+180)-o.crs+540)%360)-180:-df;o.cdi=dev/5;o.toFrom=to?'TO':'FROM';o.wpt=F['nav'+d.nav.slice(-1)];o.dist=gc(F.pos,[st[0],st[1]])}else o.cdiFlag=true}}
   if(o.cdi!=null)o.cdi=Math.max(-2.4,Math.min(2.4,o.cdi));
   // GS のずれ（ドット：1 ドット＝0.35°。推定）
-  if(a&&(a.ver==='GS'||a.verA==='GS')&&o.locAl&&o.vdev!=null){o.vdevDots=Math.max(-2.4,Math.min(2.4,Math.atan2(o.vdev,o.locAl*6076)*180/Math.PI/0.35))}
+  if((a?(a.ver==='GS'||a.verA==='GS'):(o.ver==='GS'||o.verA==='GS'))&&o.locAl&&o.vdev!=null){o.vdevDots=Math.max(-2.4,Math.min(2.4,Math.atan2(o.vdev,o.locAl*6076)*180/Math.PI/0.35))}
+  // FMS の表示（PI の下：パイロットガイド 5 章）：APP（FMS がナビソース・非精密進入・FAF の 2NM 手前から MAP・DGR なし）、OFST（オフセット。APP が優先）、MSG（CDU のメッセージ。最初の 6 秒は反転）、DGR（位置のセンサーなし）
+  {const dgr=flying()&&!gpsMode();const app=isF&&!!pl.proc.app&&!o._locApp&&o._dF!=null&&o._d>=o._dF-2&&(o._endD==null||o._d<=o._endD+0.05)&&!dgr;
+    o.fmsAnn={app,ofst:!app&&!!F.ofs,msg:!!F.flash,msgNew:!!(F.flash&&F.msgs[0]&&Date.now()-F.msgs[0].at<6000),dgr}}
   // 方位ポインター
   const brg=s=>{if(s==='OFF')return null;if(/^VOR/.test(s)){const st=NAV.F[F['nav'+s.slice(-1)]];return st&&F.pos?{l:s,b:(crs(F.pos,[st[0],st[1]])-v+360)%360}:{l:s,b:null}}
     if(/^FMS/.test(s)){const t=L[F.act];return t&&t.pos&&F.pos?{l:s,b:(crs(F.pos,t.pos)-v+360)%360}:{l:s,b:null}}return {l:s,b:null}};
@@ -1819,7 +1827,12 @@ function cockpit(){const L=legs();const pl=activePlan();const v=mv(pl);const on=
   else{const climbing=o.vs>0,desc=o.vs<0;const nxt=P?P.cons.find(c=>c.d>d+0.05):null;
     o.ver=climbing?'VFLCH':desc?'VPATH':'VALT';o.verA=inApp&&fi>F.act-1&&!ils?'VGP':'';
     o.altSel=climbing?P.crz:(nxt&&nxt.a<=alt?nxt.a:alt)}
-  o.panel={lat:'NAV',ver:'VNAV',app:!!o.verA||inFin,ias:true};
+  // ローカライザーの進入は FMS では最終進入を飛べない（FMS パイロットガイド 6 章）：計画どおりの表示では、FAF の手前は PRV で LOC2 を予告して LOC・GS を ARM、最終は LOC2 で LOC・GS（LOC・LDA だけなら VS）
+  if(ils&&!miss){if(inFin){o.lat='LOC';o.latA='';o.ver=gsA?'GS':'VS';o.verA='';o._legNav='LOC2'}else if(inApp&&fi>F.act-1){o.latA='LOC';o.verA=gsA?'GS':'';o._legPrv='LOC2'}}
+  else if(!ils&&o.verA==='VGP'&&!vgpAngOk(L,pl))o.verA='';
+  if(!ils&&inFin&&o.ver==='VGP'&&!vgpAngOk(L,pl))o.ver='VPATH';
+  o._d=d;o._dF=dF;o._endD=P?P.endD:null;o._locApp=ils;
+  o.panel={lat:o.lat==='LOC'?'APP':'NAV',ver:o.ver==='GS'?'APP':'VNAV',app:!!o.verA||inFin||!!o.latA,ias:true};
   if(F.ap)apFill(o,L,P,d,ils,inFin);
   // 外気温・気圧：到着地（なければ出発地）の METAR から。外気温は 2°C／1000ft で高度分を下げた目安（推定）
   try{for(const ic of [pl.route.dst,pl.route.dep]){if(!ic)continue;const m=wxFor(ic).metar;if(!m||!m.raw)continue;const t=tempOf(m.raw);const E=ap(ic);if(t!=null&&o.oat==null&&alt!=null)o.oat=Math.round(t-2*(alt-(E?E.e||0:0))/1000);

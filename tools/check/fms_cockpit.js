@@ -11,7 +11,7 @@ const {chromium}=require('playwright');
 await p.goto('http://localhost:8765/');await p.evaluate(()=>{localStorage.removeItem('ifr-fms');localStorage.setItem('ifr-fm-ck','0')});await p.reload();await p.waitForTimeout(1500);await p.evaluate(()=>window.fmPgLoad&&fmPgLoad());await p.waitForFunction(()=>!!window.PGEO,null,{timeout:30000});
 const r=await p.evaluate(()=>{S.route.dep='RJAF';S.route.dst='RJSN';S.route.rte='HAPPO Y155 HAKBA Y45 TERAD';S.proc={drw:'18',drwManual:1,sid:'',sidT:-1,sidE:0,star:'',starE:0,app:'RNP Z RWY10',arrMode:'full'};save();renderAll();window.fmsOpen();
  const D=fmsDbg,F=D.F();F.posOk=true;F.src='SIM';D.reset();F.sim.run=true;F.sim.x=16;const o={max:0,preFaf:null,fin:[],lastAlt:null,modes:new Set()};
- for(let k=0;k<3000;k++){D.tick();if(!F.sim.run)break;const c=fmsCockpit();const L=fmsLegs();const a=L[F.act];o.max=Math.max(o.max,c.alt||0);o.modes.add(c.ver+'/'+(c.verA||'-'));
+ for(let k=0;k<3000;k++){D.tick();if(!F.sim.run)break;const c=fmsCockpit();const L=fmsLegs();const a=L[F.act];o.max=Math.max(o.max,c.alt||0);if(c.fmsAnn&&c.fmsAnn.app)o.annApp=(o.annApp||0)+1;o.modes.add(c.ver+'/'+(c.verA||'-'));
    if(a&&a.id==='FOIRU'&&c.dist<1.5)o.preFaf=c.ver+'/'+c.verA+'/'+c.alt;if(a&&a.id==='RW10'){o.fin.push([c.ver,c.alt,c.vs,+c.dist.toFixed(2)]);o.lastAlt=c.alt}}
  o.modes=[...o.modes];o.fin=[o.fin[0],o.fin[o.fin.length-1]];return o});
 // TEMP COMP（-11°C）を ACTIVATE したときの FAF 手前の高度
@@ -30,16 +30,22 @@ const ap=await p.evaluate(()=>{const D=fmsDbg,F=D.F();D.reset();F.sim.run=true;F
 // ILS（秋田 ILS Y RWY28）と DC・RIC（PRIMUS EPIC パイロットガイド 4 章）
 // ・ナビソース FMS2 で APP → VGP UNAVAILABLE（ローカライザーの進入）。DC の PRV で LOC2 を予告して APP → LOC・GS ARM、横は LNAV のまま → LOC 捕捉でナビソースが LOC2 に → GS 捕捉して降下
 // ・DC の NAV でナビソースを LOC2（横は HDG に）、LNAV で FMS2→FMS1（副操縦士と同じなのでアンバー）→FMS2
+// ・パネルを触らない ILS は FAF 手前で PRV LOC2・LOC/GS ARM、最終は LOC2 で LOC・GS（FMS では最終を飛べない）。周回進入は VGP の角度なし。RNP の最終で FMS の APP 表示
 // ・ALT SEL 1 クリック 50ft、DH は最初 200ft→10ft ずつ、BARO で表示高度がずれる、WX/TERR は NO WX/TAWS INSTALL
 const il=await p.evaluate(()=>{const D=fmsDbg,F=D.F();const apps=(DB.RJSK.iac||[]).map(x=>x.n);const n=apps.find(x=>/^ILS Y/.test(x));const sv=[S.route.dep,S.route.dst,S.route.rte,JSON.stringify(S.proc)];
  S.route.dep='RJSN';S.route.dst='RJSK';S.route.rte='';S.proc={drw:'10',drwManual:1,sid:'',sidT:-1,sidE:0,star:'',starE:0,app:n,arrMode:'full'};save();D.reset();F.sim.run=true;F.sim.x=4;const o={};
  const L0=fmsLegs();const fi=L0.findIndex(l=>l.role==='FAF');for(let k=0;k<3000&&F.sim.run;k++){D.tick();if(F.act>=fi-1)break}
- o.src0=fmsCockpit().src2+'/'+fmsCockpit().srcCol;o.fms=fmsAp('APP');o.prv=fmsDc('PRV');o.loc=fmsAp('APP')||'armed';const q=fmsCockpit();o.arm=q.verA+'/'+q.latA+'/'+q.lat+'/'+q.src2+'/'+q.prvLbl;
+ {const c0=fmsCockpit();o.leg=[c0.verA,c0.latA,c0.lat,c0.src2,c0.prvLbl,c0.fmsAnn&&c0.fmsAnn.app].join('/')}o.src0=fmsCockpit().src2+'/'+fmsCockpit().srcCol;o.dis=fmsAp('APP');fmsDcState().prv='';o.fms=fmsAp('APP');o.prv=fmsDc('PRV');o.loc=fmsAp('APP')||'armed';const q=fmsCockpit();o.arm=q.verA+'/'+q.latA+'/'+q.lat+'/'+q.src2+'/'+q.prvLbl;
  const R=Math.PI/180,L2=fmsLegs(),ri=L2.findIndex((l,i)=>i>fi&&(/^RW/.test(l.id)||l.role==='MAPt'));const thr=L2[ri].pos,f=L2[fi].pos;
  const brg=(a,b)=>{const y=Math.sin((b[1]-a[1])*R)*Math.cos(b[0]*R),x=Math.cos(a[0]*R)*Math.sin(b[0]*R)-Math.sin(a[0]*R)*Math.cos(b[0]*R)*Math.cos((b[1]-a[1])*R);return (Math.atan2(y,x)/R+360)%360};
  const dst=(p,b,nm)=>{const d=nm/3440.065,br=b*R,la=p[0]*R,lo=p[1]*R;const la2=Math.asin(Math.sin(la)*Math.cos(d)+Math.cos(la)*Math.sin(d)*Math.cos(br));return [la2/R,(lo+Math.atan2(Math.sin(br)*Math.sin(d)*Math.cos(la),Math.cos(d)-Math.sin(la)*Math.sin(la2)))/R]};
  const fc=brg(f,thr);F.pos=dst(dst(thr,(fc+180)%360,11),(fc+90)%360,0.8);F.hdgT=(fc-30+360)%360;fmsAp('HDG');fmsApSet('hdg','sync');Object.assign(fmsApState(),{alt:1800,altHold:1800,ver:'ALT',vs:0});
  let locCap=null,gsCap=null,last=null,srcAt=null;for(let k=0;k<600&&F.sim.run;k++){D.tick();const c=fmsCockpit();if(locCap==null&&c.lat==='LOC'){locCap=k;srcAt=c.src2+'/'+c.srcCol}if(gsCap==null&&c.ver==='GS')gsCap=c.alt;last=c}o.locCap=locCap;o.srcAt=srcAt;o.gsCap=gsCap;o.end=last&&last.ver+'/'+last.lat+'/'+last.altTrue;
+ // パネルを触らずに ILS の最終まで：LOC2 で LOC・GS
+ D.reset();F.sim.run=true;F.sim.x=4;let lf=null;for(let k=0;k<4000&&F.sim.run;k++){D.tick();const c=fmsCockpit();if(c.lat==='LOC'){lf=[c.ver,c.lat,c.src2,c.srcCol,c.fmsAnn.app].join('/');break}}o.legFin=lf;
+ // 周回進入（名前に RWY がない）は VGP の角度なし
+ {const B=Object.keys(DB).find(k=>(DB[k].iac||[]).some(x=>/^VOR [A-Z]$/.test(x.n)));const nn=(DB[B].iac||[]).find(x=>/^VOR [A-Z]$/.test(x.n)).n;S.route.dst=B;S.proc={drw:'10',drwManual:1,sid:'',sidT:-1,sidE:0,star:'',starE:0,app:nn,arrMode:'full'};save();D.reset();F.sim.run=true;F.sim.x=16;
+  for(let k=0;k<4000&&F.sim.run;k++){D.tick();const L=fmsLegs();const r=L.findIndex(l=>l.seg==='APP');if(r>0&&F.act>=r)break}o.vora=B+' '+nn+' '+fmsAp('APP');S.route.dst='RJSK';S.proc={drw:'10',drwManual:1,sid:'',sidT:-1,sidE:0,star:'',starE:0,app:n,arrMode:'full'};save()}
  // DC の NAV・LNAV
  D.reset();F.sim.run=true;F.sim.x=4;for(let k=0;k<100;k++)D.tick();o.navK=fmsDc('NAV');const c1=fmsCockpit();o.nav=c1.src2+'/'+c1.lat+'/'+c1.srcCol;o.lnav1=fmsDc('LNAV');const c2=fmsCockpit();o.l1=c2.src2+'/'+c2.srcCol;fmsDc('LNAV');const c3=fmsCockpit();o.l2=c3.src2+'/'+c3.srcCol;
  fmsAp('NAV');const c4=fmsCockpit();o.l3=c4.src2+'/'+c4.srcCol+'/'+c4.lat;
@@ -74,8 +80,8 @@ const ui=await p.evaluate(async()=>{const D=fmsDbg,F=D.F();D.reset();F.sim.run=t
  document.getElementById('fmCkBtn').click();await new Promise(r=>setTimeout(r,300));const map2=getComputedStyle(document.getElementById('fmMap')).display;
  return {sw,run,sim:/SIM/.test(txt)&&/LNAV/.test(txt)&&/IAS/.test(txt),map,gps:/ATT/.test(g)&&/GPS/.test(g)&&!/LNAV/.test(g),map2}});
 const okAp=/^\d+\/ALT$/.test(ap.alt)&&ap.vsA==='ALTA'&&/^ALT\/2[45]\d\d$/.test(ap.cap)&&Math.abs(ap.hdg)<=3&&ap.lat==='HDG'&&ap.nav==='LNAV'&&ap.armed==='VGP'&&ap.vgpCap!=null&&ap.fafAlt!=null&&Math.abs(ap.fafAlt-1700)<=40&&/^VGP\/[0-3]\d\d$/.test(ap.end)&&/未対応/.test(ap.unk);
-const okIl=il.src0==='FMS2/m'&&/VGP は使えません/.test(il.fms)&&/予告 LOC2/.test(il.prv)&&il.arm==='GS/LOC/LNAV/FMS2/LOC2'&&il.locCap!=null&&il.srcAt==='LOC2/m'&&il.gsCap!=null&&/^GS\/LOC\/\d+$/.test(il.end||'')
+const okIl=il.leg==='GS/LOC/LNAV/FMS2/LOC2/false'&&il.dis==='APP 解除'&&il.legFin==='GS/LOC/LOC2/m/false'&&/NO VNAV ANGLE|NO FAF/.test(il.vora||'')&&il.src0==='FMS2/m'&&/VGP は使えません/.test(il.fms)&&/予告 LOC2/.test(il.prv)&&il.arm==='GS/LOC/LNAV/FMS2/LOC2'&&il.locCap!=null&&il.srcAt==='LOC2/m'&&il.gsCap!=null&&/^GS\/LOC\/\d+$/.test(il.end||'')
  &&/^LOC2\/HDG\/c$/.test(il.nav)&&il.l1==='FMS2/c'&&il.l2==='FMS1/a'&&il.l3==='FMS1/a/NAV'.replace('NAV','LNAV')&&il.alt===-100&&il.dh==='200/210'&&il.baro>12&&il.baro<25&&il.wx==='NO WX/TAWS INSTALL'&&il.hdgEng===false&&il.hdgEng2==='true/HDG'&&/^ac-mg/.test(il.fms2);
 const okOne=one.fm&&one.fms&&one.on&&one.title==='none'&&one.bar&&one.closed;
-const ok=okOne&&okAp&&okIl&&r.max>=4900&&/^VALT\/VGP\/1[67]\d\d$/.test(r.preFaf||'')&&r.fin[0]&&r.fin[0][0]==='VGP'&&r.fin[0][2]<-400&&r.lastAlt!=null&&r.lastAlt<400&&tc.a!=null&&tc.a>=1850&&tc.a<=1890&&ui.sw===true&&ui.run&&ui.sim&&ui.map==='none'&&ui.gps&&ui.map2!=='none'&&!errs.length;
+const ok=okOne&&r.annApp>0&&okAp&&okIl&&r.max>=4900&&/^VALT\/VGP\/1[67]\d\d$/.test(r.preFaf||'')&&r.fin[0]&&r.fin[0][0]==='VGP'&&r.fin[0][2]<-400&&r.lastAlt!=null&&r.lastAlt<400&&tc.a!=null&&tc.a>=1850&&tc.a<=1890&&ui.sw===true&&ui.run&&ui.sim&&ui.map==='none'&&ui.gps&&ui.map2!=='none'&&!errs.length;
 console.log(ok?'OK':'NG',JSON.stringify({one,r,tc,ap,il,ui,errs}));process.exitCode=ok?0:1;await b.close()})();

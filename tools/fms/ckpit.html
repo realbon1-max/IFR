@@ -149,6 +149,10 @@ function hsi(d,s){const dc=d.dc||{};const arc=dc.hsi==='ARC';const cx=490,cy=arc
     if(arc&&dc.map)s.push('<g data-k="n:RNG:1"><rect x="150" y="1160" width="110" height="44" fill="#111" stroke="#666"/>'+T(205,1191,(dc.mapR||10)+' NM',{s:24,a:'middle'})+'</g>')}
   // 左下：TO 地点（結合していればマゼンタ、していなければシアン：表 3-1・5 章）
   if(d.wpt){const wc=sim&&d.coupled===false?C.c:C.m;s.push(T(70,1060,d.wpt,{c:wc,s:30})+T(70,1095,(d.dist!=null?d.dist.toFixed(d.dist<100?1:0):'---')+' NM',{c:wc,s:28})+(d.ete!=null||d.src2&&d.src2.startsWith('FMS')?T(70,1128,(d.ete!=null?pad(Math.min(99,d.ete),2):'--')+' ETE',{c:wc,s:28}):'')+(d.rnp&&d.src2&&d.src2.startsWith('FMS')?T(70,1160,'RNP'+d.rnp.toFixed(2)+'NM',{c:wc,s:26}):''))}
+  // FMS の表示（PI の下・TO 地点の上。色は推定：白、DGR はアンバー）
+  if(sim&&d.fmsAnn){const f=d.fmsAnn;if(f.app||f.ofst)s.push(T(70,1032,f.app?'APP':'OFST',{c:'#fff',s:26}));
+    if(f.msg)s.push(f.msgNew?'<rect x="150" y="1008" width="66" height="32" fill="#fff"/>'+T(183,1032,'MSG',{c:'#000',s:24,a:'middle'}):T(183,1032,'MSG',{c:'#fff',s:24,a:'middle'}));
+    if(f.dgr)s.push(T(300,1160,'DGR',{c:C.a,s:26}))}
   // 方位ポインターの名前（下）
   if(sim){if(d.brg1)s.push(T(300,1205,d.brg1.l+' ○',{c:'#fff',s:24}));if(d.brg2)s.push(T(600,1205,d.brg2.l+' ◇',{c:C.g,s:24}))}
   // 右下：風・外気温
