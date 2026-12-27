@@ -11,6 +11,9 @@
 #fmCkEd[hidden]{display:none}#fmCkEd .t{font-size:13px;color:#9fd8ff}#fmCkEd .v{font-size:30px;font-weight:800;color:#36E0E8;margin:2px 0 6px}#fmCkEd .v small{font-size:14px}
 #fmCkEd .r{display:flex;gap:6px;justify-content:center;margin-top:6px}#fmCkEd button{min-width:56px;min-height:44px;border-radius:8px;border:1px solid #6b7785;background:#2a313a;color:#fff;font:inherit;font-size:16px;font-weight:700}
 #fmCkFms{--ic:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'><rect x='4' y='2' width='16' height='20' rx='2'/><rect x='7' y='5' width='10' height='6'/><path d='M8 15h2M12 15h2M16 15h0M8 18h2M12 18h2'/></svg>")}
+/* 飛行モードから開いた FMS：下のバー（閉じる・PFD・FMS…）を出したまま、その上に FMS を出す。FMS 上の「PFD に戻る」「閉じる」は出さない（下のバーで切り替える） */
+html.fm-open #fms{bottom:calc(env(safe-area-inset-bottom,0px) + 57px)!important}
+html.fm-open #fmsFly,html.fm-open #fmsClose{display:none!important}
 #fmCkBtn{--ic:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'><rect x='3' y='3' width='18' height='18' rx='2'/><path d='M3 13 21 10'/><path d='M9 7h6M10 16h4'/></svg>")}
 </style>
 <script>
@@ -150,7 +153,11 @@ function draw(){if(!CK.on||!window.FM||!window.FM.on||document.documentElement.c
   s.push(T(20,1335,d.mode==='SIM'?'SIM ×'+(d.x||1):d.mode==='GPS'?'GPS':'NO DATA',{c:d.mode==='NONE'?C.a:C.c,s:26}));
   s.push('</svg>');$('fmCkS').innerHTML=s.join('');
   $('fmCkNote').textContent=d.mode==='SIM'?'参考表示（FMS の練習用）：高度・昇降率・姿勢・モード表示・エンジン計器は計算した目安です':d.mode==='GPS'?'参考表示：iPad の GPS（対地速度・GPS 高度・航跡）だけ。IAS・姿勢・計器の値は出ません。計器飛行には使わないでください':'GPS の位置がありません。FMS の練習は FMS エミュレーターで SIM を START してから「飛行モードで見る」'}
-function apply(){const fm=$('fm');if(!fm)return;fm.classList.toggle('ck',CK.on);const b=$('fmCkBtn');if(b)b.classList.toggle('on',CK.on);clearInterval(CK.t);CK.t=null;
+const fmsOn=()=>document.documentElement.classList.contains('fms-on');
+function sync(){const fm=$('fm');const open=!!(fm&&fm.classList.contains('on'));document.documentElement.classList.toggle('fm-open',open);
+  const b=$('fmCkBtn'),f=$('fmCkFms');if(b)b.classList.toggle('on',CK.on&&!fmsOn());if(f)f.classList.toggle('on',open&&fmsOn())}
+function setCk(v){CK.on=v;try{localStorage.setItem('ifr-fm-ck',v?'1':'0')}catch(e){}apply()}
+function apply(){const fm=$('fm');if(!fm)return;fm.classList.toggle('ck',CK.on);sync();clearInterval(CK.t);CK.t=null;
   if(CK.on&&window.FM&&window.FM.on){draw();CK.t=setInterval(draw,250)}}
 function init(){const bot=$('fmBot'),fm=$('fm');if(!bot||!fm||$('fmCkBtn'))return;
   const ck=document.createElement('div');ck.id='fmCk';ck.innerHTML='<div id="fmCkS" style="position:absolute;inset:0 0 18px 0"></div><div id="fmCkNote"></div>';fm.insertBefore(ck,$('fmBot'));
@@ -162,8 +169,12 @@ function init(){const bot=$('fmBot'),fm=$('fm');if(!bot||!fm||$('fmCkBtn'))retur
   const b=document.createElement('button');b.type='button';b.id='fmCkBtn';b.title='コックピット表示（PFD）と地図を切り替える';b.textContent='PFD';
   const cl=$('fmClose');cl.insertAdjacentElement('afterend',b);
   // FMS（CDU）へワンボタンで。FMS の「PFD に戻る」でここへ戻る（シミュレーターは止めない）
-  const fb=document.createElement('button');fb.type='button';fb.id='fmCkFms';fb.title='FMS（CDU）を開く。FMS の「PFD に戻る」で戻る';fb.textContent='FMS';b.insertAdjacentElement('afterend',fb);fb.onclick=()=>{if(window.fmsOpen)window.fmsOpen()};
-  b.onclick=()=>{CK.on=!CK.on;try{localStorage.setItem('ifr-fm-ck',CK.on?'1':'0')}catch(e){}apply()};
+  const fb=document.createElement('button');fb.type='button';fb.id='fmCkFms';fb.title='FMS（CDU）を開く。FMS の「PFD に戻る」で戻る';fb.textContent='FMS';b.insertAdjacentElement('afterend',fb);fb.onclick=()=>{if(fmsOn()){if(window.fmsClose)window.fmsClose(true);setCk(false)}else if(window.fmsOpen){window.fmsOpen();sync()}};
+  // 閉じる：FMS が開いていれば一緒に閉じる
+  cl.addEventListener('click',()=>{if(fmsOn()&&window.fmsClose)window.fmsClose(true)},true);
+  new MutationObserver(()=>sync()).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+  // PFD・FMS：押すとその画面、もう一度押すと地図。場所は変わらない（FMS もこの下のバーの上に開く）
+  b.onclick=()=>{if(fmsOn()&&window.fmsClose){window.fmsClose(true);setCk(true)}else setCk(!CK.on)};
   // 飛行モードを開いた・閉じたとき
   new MutationObserver(()=>apply()).observe(fm,{attributes:true,attributeFilter:['class']});apply()}
 const EDT={hdg:['HDG（ヘディングバグ）',[-10,-1,1,10],'°'],alt:['ALT SEL（選択高度）',[-1000,-100,100,1000],'ft'],vs:['VS（昇降率）',[-500,-100,100,500],'fpm'],ias:['IAS（速度）',[-10,-1,1,10],'kt']};

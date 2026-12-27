@@ -1748,7 +1748,7 @@ function cockpit(){const L=legs();const pl=activePlan();const v=mv(pl);const on=
     const q=m.raw.match(/\sQ(\d{4})\b/),aa=m.raw.match(/\sA(\d{4})\b/);if(!o.qnh&&(q||aa))o.qnh=(aa?(+aa[1]/100):(+q[1]/33.8639)).toFixed(2)+' IN';if(o.oat!=null&&o.qnh)break}}catch(e){}
   if(o.vdev==null)o.vdev=0;o.src2=(F.ap?F.ap.lat==='LOC':(ils&&inFin))?'LOC':'FMS1';return o}
 window.fmsVPath=()=>vPath(legs());window.fmsAp=k=>{try{const r=apKey(k);draw();return r}catch(e){return String(e)}};window.fmsApSet=(f,v)=>{try{apSet(f,v)}catch(e){}};window.fmsApState=()=>F.ap;window.fmsCockpit=()=>{try{return cockpit()}catch(e){return {on:false,err:String(e)}}};
-window.fmsOpen=open;window.fmsLegs=()=>legs();window.fmsDbg={entriesFor:(a,b)=>entriesFor(a,b),tick:()=>simTick(),simStop:()=>simStop(),reset:()=>simReset(),PV,PAGES,go,key,X,F:()=>F,draw:()=>mapDraw()};
+window.fmsOpen=open;window.fmsClose=k=>close(k);window.fmsLegs=()=>legs();window.fmsDbg={entriesFor:(a,b)=>entriesFor(a,b),tick:()=>simTick(),simStop:()=>simStop(),reset:()=>simReset(),PV,PAGES,go,key,X,F:()=>F,draw:()=>mapDraw()};
 function addBtn(){const fb=document.getElementById('fmBtn');if(!fb||document.getElementById('fmsBtn'))return;const b=document.createElement('button');b.className='sub';b.id='fmsBtn';b.type='button';b.innerHTML='<svg class="hic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h3M14 15h2"/></svg><span class="bl">FMS</span>';b.title='FMS エミュレーター（練習・ブリーフィング用）';b.onclick=open;fb.parentNode.insertBefore(b,fb.nextSibling)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addBtn);else addBtn();setTimeout(addBtn,800);
 })();
