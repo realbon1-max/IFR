@@ -1251,6 +1251,9 @@ html.fms-on,html.fms-on body{overflow:hidden}
 #fms .fz-scr i.tri.r::before{border-width:.3em 0 .3em .5em;border-left-color:currentColor}
 /* ヘリコプター用（試行運用）の方式は灰色（2026-12-26） */
 #fms .fz-scr .kd{color:#8b939a}
+
+/* FMS の上の題名（FMS エミュレーター・説明）は出さない */
+#fms .fz-bar>b,#fms .fz-bar>small{display:none}
 /*FMSCSS-END*/
 /*RPZCSS-BEGIN*/.rpz{position:sticky;z-index:4;background:var(--paper);margin:-8px 0 8px;padding:6px 0 8px;border-bottom:1px solid var(--line)}
 .rpz[hidden],.rpz-next[hidden]{display:none}
@@ -5163,7 +5166,7 @@ function tfInfo(){const el=$('fmTfcInfo');const b=$('fmTfc');b.classList.toggle(
   if(TF.err&&(!TF.t||age>30)){el.className='err';el.innerHTML='他機：取得できません（8秒ごとに再試行） <button type="button" id="fmTfDet">'+(TF.det?'閉じる':'詳細')+'</button>'+(TF.det?'<div class="det">'+esc(TF.err)+'<br><button type="button" id="fmPxBtn">中継サーバー'+(tfPx()?'（設定済み）':'を設定')+'</button></div>':'');return}
   el.className=TF.near?'err':'';el.textContent='他機 '+(TF.n||0)+'機'+(TF.near?'（接近 '+TF.near+'）':'')+' ・ '+age+'秒前 ・ '+(TF.src?TF.src.lic:'')+' ・ 参考表示'}
 /* ---- ベクター（ルート・飛行場・自機） ---- */
-const PGV='20261227075755';
+const PGV='20261227082836';
 /* ---- SID・STAR・アプローチの線を地図に重ねる（pgeo.js：AIPのwaypoint座標・コーディング表とチャートから作った線） ---- */
 const PGC={SID:'#3CE07A',STAR:'#FFB020',APP:'#FF6B8B'};
 let pgLoading=false;
@@ -7382,7 +7385,8 @@ function cockpit(){const L=legs();const pl=activePlan();const v=mv(pl);const on=
   if(o.vdev==null)o.vdev=0;dcFill(o,L,pl);return o}
 window.fmsVPath=()=>vPath(legs());window.fmsDc=k=>{try{const r=dcKey(k);draw();return r}catch(e){return String(e)}};window.fmsKnob=(k,n)=>{try{dcKnob(k,n)}catch(e){}};window.fmsDcState=()=>DC();window.fmsAp=k=>{try{const r=apKey(k);draw();return r}catch(e){return String(e)}};window.fmsApSet=(f,v)=>{try{apSet(f,v)}catch(e){}};window.fmsApState=()=>F.ap;window.fmsCockpit=()=>{try{return cockpit()}catch(e){return {on:false,err:String(e)}}};
 window.fmsOpen=open;window.fmsClose=k=>close(k);window.fmsLegs=()=>legs();window.fmsDbg={entriesFor:(a,b)=>entriesFor(a,b),tick:()=>simTick(),simStop:()=>simStop(),reset:()=>simReset(),PV,PAGES,go,key,X,F:()=>F,draw:()=>mapDraw()};
-function addBtn(){const fb=document.getElementById('fmBtn');if(!fb||document.getElementById('fmsBtn'))return;const b=document.createElement('button');b.className='sub';b.id='fmsBtn';b.type='button';b.innerHTML='<svg class="hic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h3M14 15h2"/></svg><span class="bl">FMS</span>';b.title='FMS エミュレーター（練習・ブリーフィング用）';b.onclick=open;fb.parentNode.insertBefore(b,fb.nextSibling)}
+function addBtn(){const fb=document.getElementById('fmBtn');if(!fb||document.getElementById('fmsBtn'))return;const b=document.createElement('button');b.className='sub';b.id='fmsBtn';b.type='button';b.innerHTML='<svg class="hic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h3M14 15h2"/></svg><span class="bl">FMS</span>';b.title='FMS エミュレーター（練習・ブリーフィング用）';// FMS は飛行モードの中の FMS に一本化：飛行モードを開いて、その上（下のバーを残して）に FMS を開く
+  b.onclick=()=>{if(window.fmOpen){window.fmOpen();setTimeout(()=>{open();window.dispatchEvent(new Event('resize'))},60)}else open()};fb.parentNode.insertBefore(b,fb.nextSibling)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addBtn);else addBtn();setTimeout(addBtn,800);
 })();
 </script>
@@ -7903,7 +7907,7 @@ function knob(name,cx,cy,lbl,push,sim){const r=78;return T(cx,cy-r-16,lbl,{c:'#d
   '<path data-k="n:'+name+':-1" d="M'+cx+' '+(cy-r)+'A'+r+' '+r+' 0 0 0 '+cx+' '+(cy+r)+'z" fill="transparent"/><path data-k="n:'+name+':1" d="M'+cx+' '+(cy-r)+'A'+r+' '+r+' 0 0 1 '+cx+' '+(cy+r)+'z" fill="transparent"/>'+
   T(cx-r+20,cy+10,'−',{c:'#9aa',s:34,a:'middle'})+T(cx+r-20,cy+10,'＋',{c:'#9aa',s:30,a:'middle'})+
   (push?'<g data-k="d:'+push[0]+'"><circle cx="'+cx+'" cy="'+cy+'" r="36" fill="#2a2c2f" stroke="#555" stroke-width="2"/>'+T(cx,cy-4,'PUSH',{c:'#ddd',s:16,a:'middle'})+T(cx,cy+16,push[1],{c:'#ddd',s:16,a:'middle'})+'</g>':'')}
-function tabs(d,s){const tb=[['GC','ガイダンス'],['DC','DC'],['RIC','RIC']];tb.forEach(([k,l],i)=>{const x=230+i*190,on=CK.tab===k;s.push('<g data-k="t:'+k+'"><rect x="'+x+'" y="1342" width="176" height="48" rx="8" fill="'+(on?'#2F6FB2':'#1d2024')+'" stroke="#555"/>'+T(x+88,1374,l,{c:'#fff',s:24,a:'middle'})+'</g>')})}
+function tabs(d,s){const tb=[['GC','FD'],['DC','DC'],['RIC','RIC']];tb.forEach(([k,l],i)=>{const x=230+i*190,on=CK.tab===k;s.push('<g data-k="t:'+k+'"><rect x="'+x+'" y="1342" width="176" height="48" rx="8" fill="'+(on?'#2F6FB2':'#1d2024')+'" stroke="#555"/>'+T(x+88,1374,l,{c:'#fff',s:24,a:'middle'})+'</g>')})}
 function panel(d,s){const y0=PY;const sim=d.mode==='SIM';s.push('<rect x="40" y="'+y0+'" width="920" height="370" rx="10" fill="#26282b" stroke="#444" stroke-width="2"/>');
   if(CK.tab==='DC'){const dc=d.dc||{};
     [['d:BRG1','BRG ○',90],['d:NAV','NAV',260],['d:PRV','PRV',420],['d:LNAV','LNAV',580],['d:BRG2','BRG ◇',750]].forEach(([k,l,x])=>s.push(btn(k,x,y0+26,150,62,l,sim)));
@@ -7968,7 +7972,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 <!--/CKPIT-->
 <script>
-window.APPV='20261227075756';
+window.APPV='20261227082836';
 (function(){const a=document.querySelector('.airac');if(a){const s=document.createElement('span');s.className='appv';const v=window.APPV;s.textContent=' · アプリ版 '+v.slice(4,6)+'/'+v.slice(6,8)+' '+v.slice(8,10)+':'+v.slice(10,12);a.appendChild(s);const k=document.createElement('a');k.href='./check.html';k.className='appv';k.textContent=' · 方式線の照合';k.style.color='inherit';a.appendChild(k)}})();
 if('serviceWorker' in navigator&&window.isSecureContext){const had=!!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!window.__swr){window.__swr=1;location.reload()}});

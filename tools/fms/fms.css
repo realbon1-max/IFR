@@ -202,3 +202,6 @@ html.fms-on,html.fms-on body{overflow:hidden}
 #fms .fz-scr i.tri.r::before{border-width:.3em 0 .3em .5em;border-left-color:currentColor}
 /* ヘリコプター用（試行運用）の方式は灰色（2026-12-26） */
 #fms .fz-scr .kd{color:#8b939a}
+
+/* FMS の上の題名（FMS エミュレーター・説明）は出さない */
+#fms .fz-bar>b,#fms .fz-bar>small{display:none}

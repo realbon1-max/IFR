@@ -3,6 +3,7 @@
 // ・TEMP COMP を入れると FAF の高度が補正後（1870）になる
 // ・AFCS パネル：ALT で保持、VS＋ALTA で選択高度に捕捉、HDG でバグへ旋回、NAV で戻る、APP で VGP を捕捉して FAF からパスどおり降下
 // ・ILS：ナビソース FMS2 では VGP UNAVAILABLE、PFD の FMS2 を押して LOC2 にすると LOC・GS。さらに押すと FMS1（クロスサイド）→ FMS2。FMS の地図の FMS2 はオンサイドなのでマゼンタ
+// ・アプリの「FMS」ボタンは飛行モードの FMS に一本化（FMS の上の題名なし）。タブの名前は FD・DC・RIC
 // ・下のバーの「PFD」「FMS」：押すとその画面、もう一度押すと地図。FMS も下のバーの上に開くのでボタンの場所が変わらない。行き来してもシミュレーターは止まらない
 // ・「飛行モードで見る」でシミュレーターが止まらない／PFD ボタンで地図と切り替え／GPS だけのときは ATT の旗
 const {chromium}=require('playwright');
@@ -47,6 +48,11 @@ const il=await p.evaluate(()=>{const D=fmsDbg,F=D.F();const apps=(DB.RJSK.iac||[
  const al0=fmsCockpit().alt;fmsKnob('BARO',1);fmsKnob('BARO',1);o.baro=fmsCockpit().alt-al0;fmsDc('WX');o.wx=fmsCockpit().dc.note;fmsKnob('HDG',5);o.hdgEng=fmsCockpit().hdgEng;fmsAp('HDG');o.hdgEng2=fmsCockpit().hdgEng+'/'+fmsCockpit().lat;
  S.route.dep=sv[0];S.route.dst=sv[1];S.route.rte=sv[2];S.proc=JSON.parse(sv[3]);save();D.reset();if(F.dc){F.dc.dh=null;F.dc.baro=null;F.dc.hsi='FULL';F.dc.map=false}
  o.fms2=[...document.querySelectorAll('#fms svg text')].filter(t=>t.textContent==='FMS2').map(t=>t.getAttribute('class')).join(',')||'none';return o});
+// アプリの「FMS」ボタン：飛行モードを開いて、その上に FMS（下のバーあり、FMS が点灯）。FMS の上の題名は出さない
+const one=await p.evaluate(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));if(document.getElementById('fms')&&!document.getElementById('fms').hidden)fmsClose&&fmsClose();if(FM.on)document.getElementById('fmClose').click();await W(200);
+ document.getElementById('fmsBtn').click();await W(500);const r={fm:FM.on,fms:!document.getElementById('fms').hidden,on:document.getElementById('fmCkFms').classList.contains('on'),title:getComputedStyle(document.querySelector('#fms .fz-bar>b')).display};
+ const b=document.getElementById('fmCkBtn').getBoundingClientRect();const el=document.elementFromPoint(b.left+b.width/2,b.top+b.height/2);r.bar=!!(el&&el.closest('#fmBot'));
+ document.getElementById('fmClose').click();await W(300);r.closed=!FM.on&&document.getElementById('fms').hidden;r.tab=[...document.querySelectorAll('#fmCkS [data-k="t:GC"] text')].map(t=>t.textContent).join('');return r});
 // 画面：飛行モードで見る → PFD
 const ui=await p.evaluate(async()=>{const D=fmsDbg,F=D.F();D.reset();F.sim.run=true;F.sim.x=16;for(let k=0;k<300;k++)D.tick();F.sim.x=1;
  document.getElementById('fmsFly').click();await new Promise(r=>setTimeout(r,500));const run=F.sim.run;document.getElementById('fmCkBtn').click();await new Promise(r=>setTimeout(r,600));
@@ -70,5 +76,6 @@ const ui=await p.evaluate(async()=>{const D=fmsDbg,F=D.F();D.reset();F.sim.run=t
 const okAp=/^\d+\/ALT$/.test(ap.alt)&&ap.vsA==='ALTA'&&/^ALT\/2[45]\d\d$/.test(ap.cap)&&Math.abs(ap.hdg)<=3&&ap.lat==='HDG'&&ap.nav==='LNAV'&&ap.armed==='VGP'&&ap.vgpCap!=null&&ap.fafAlt!=null&&Math.abs(ap.fafAlt-1700)<=40&&/^VGP\/[0-3]\d\d$/.test(ap.end)&&/未対応/.test(ap.unk);
 const okIl=il.src0==='FMS2/m'&&/VGP は使えません/.test(il.fms)&&/予告 LOC2/.test(il.prv)&&il.arm==='GS/LOC/LNAV/FMS2/LOC2'&&il.locCap!=null&&il.srcAt==='LOC2/m'&&il.gsCap!=null&&/^GS\/LOC\/\d+$/.test(il.end||'')
  &&/^LOC2\/HDG\/c$/.test(il.nav)&&il.l1==='FMS2/c'&&il.l2==='FMS1/a'&&il.l3==='FMS1/a/NAV'.replace('NAV','LNAV')&&il.alt===-100&&il.dh==='200/210'&&il.baro>12&&il.baro<25&&il.wx==='NO WX/TAWS INSTALL'&&il.hdgEng===false&&il.hdgEng2==='true/HDG'&&/^ac-mg/.test(il.fms2);
-const ok=okAp&&okIl&&r.max>=4900&&/^VALT\/VGP\/1[67]\d\d$/.test(r.preFaf||'')&&r.fin[0]&&r.fin[0][0]==='VGP'&&r.fin[0][2]<-400&&r.lastAlt!=null&&r.lastAlt<400&&tc.a!=null&&tc.a>=1850&&tc.a<=1890&&ui.sw===true&&ui.run&&ui.sim&&ui.map==='none'&&ui.gps&&ui.map2!=='none'&&!errs.length;
-console.log(ok?'OK':'NG',JSON.stringify({r,tc,ap,il,ui,errs}));process.exitCode=ok?0:1;await b.close()})();
+const okOne=one.fm&&one.fms&&one.on&&one.title==='none'&&one.bar&&one.closed;
+const ok=okOne&&okAp&&okIl&&r.max>=4900&&/^VALT\/VGP\/1[67]\d\d$/.test(r.preFaf||'')&&r.fin[0]&&r.fin[0][0]==='VGP'&&r.fin[0][2]<-400&&r.lastAlt!=null&&r.lastAlt<400&&tc.a!=null&&tc.a>=1850&&tc.a<=1890&&ui.sw===true&&ui.run&&ui.sim&&ui.map==='none'&&ui.gps&&ui.map2!=='none'&&!errs.length;
+console.log(ok?'OK':'NG',JSON.stringify({one,r,tc,ap,il,ui,errs}));process.exitCode=ok?0:1;await b.close()})();

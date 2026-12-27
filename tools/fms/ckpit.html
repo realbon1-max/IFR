@@ -178,7 +178,7 @@ function knob(name,cx,cy,lbl,push,sim){const r=78;return T(cx,cy-r-16,lbl,{c:'#d
   '<path data-k="n:'+name+':-1" d="M'+cx+' '+(cy-r)+'A'+r+' '+r+' 0 0 0 '+cx+' '+(cy+r)+'z" fill="transparent"/><path data-k="n:'+name+':1" d="M'+cx+' '+(cy-r)+'A'+r+' '+r+' 0 0 1 '+cx+' '+(cy+r)+'z" fill="transparent"/>'+
   T(cx-r+20,cy+10,'−',{c:'#9aa',s:34,a:'middle'})+T(cx+r-20,cy+10,'＋',{c:'#9aa',s:30,a:'middle'})+
   (push?'<g data-k="d:'+push[0]+'"><circle cx="'+cx+'" cy="'+cy+'" r="36" fill="#2a2c2f" stroke="#555" stroke-width="2"/>'+T(cx,cy-4,'PUSH',{c:'#ddd',s:16,a:'middle'})+T(cx,cy+16,push[1],{c:'#ddd',s:16,a:'middle'})+'</g>':'')}
-function tabs(d,s){const tb=[['GC','ガイダンス'],['DC','DC'],['RIC','RIC']];tb.forEach(([k,l],i)=>{const x=230+i*190,on=CK.tab===k;s.push('<g data-k="t:'+k+'"><rect x="'+x+'" y="1342" width="176" height="48" rx="8" fill="'+(on?'#2F6FB2':'#1d2024')+'" stroke="#555"/>'+T(x+88,1374,l,{c:'#fff',s:24,a:'middle'})+'</g>')})}
+function tabs(d,s){const tb=[['GC','FD'],['DC','DC'],['RIC','RIC']];tb.forEach(([k,l],i)=>{const x=230+i*190,on=CK.tab===k;s.push('<g data-k="t:'+k+'"><rect x="'+x+'" y="1342" width="176" height="48" rx="8" fill="'+(on?'#2F6FB2':'#1d2024')+'" stroke="#555"/>'+T(x+88,1374,l,{c:'#fff',s:24,a:'middle'})+'</g>')})}
 function panel(d,s){const y0=PY;const sim=d.mode==='SIM';s.push('<rect x="40" y="'+y0+'" width="920" height="370" rx="10" fill="#26282b" stroke="#444" stroke-width="2"/>');
   if(CK.tab==='DC'){const dc=d.dc||{};
     [['d:BRG1','BRG ○',90],['d:NAV','NAV',260],['d:PRV','PRV',420],['d:LNAV','LNAV',580],['d:BRG2','BRG ◇',750]].forEach(([k,l,x])=>s.push(btn(k,x,y0+26,150,62,l,sim)));
