@@ -1348,7 +1348,7 @@ function remain(L,p){const o={to:null,next:null,tot:null,xtk:null};const l=L[F.a
 let burned=0;
 function simStart(){if(F.src!=='SIM')return;if(!F.pos){const L=legs();if(L[0]&&L[0].pos)F.pos=L[0].pos.slice()}F.sim.run=true;clearInterval(F.sim.timer);F.sim.timer=setInterval(simTick,500)}
 function simStop(){F.sim.run=false;clearInterval(F.sim.timer);F.sim.timer=null}
-function simReset(){simStop();F.ap=null;const L=legs();F.pos=L[0]&&L[0].pos?L[0].pos.slice():null;F.act=Math.min(1,Math.max(0,L.length-1));F.dto=null;F.vec=null;F.seqT={};F.hs=null;F.os=null;F.hdgT=null;F.holdExit=false;F.missAct=false;F.altAct=false;F.ofs='';F.ofsW=false;F.fs=null;F.mot=null;F.motSus=null;F.spdLatch=null;F.spdGA=false;F.polar=false;F.cal=null;burned=0;draw()}
+function simReset(){simStop();F.ap=null;if(F.dc){F.dc.nav="FMS2";F.dc.prv=""}const L=legs();F.pos=L[0]&&L[0].pos?L[0].pos.slice():null;F.act=Math.min(1,Math.max(0,L.length-1));F.dto=null;F.vec=null;F.seqT={};F.hs=null;F.os=null;F.hdgT=null;F.holdExit=false;F.missAct=false;F.altAct=false;F.ofs='';F.ofsW=false;F.fs=null;F.mot=null;F.motSus=null;F.spdLatch=null;F.spdGA=false;F.polar=false;F.cal=null;burned=0;draw()}
 function simTick(){const L=legs();if(!F.pos||!L[F.act]||!L[F.act].pos){simStop();draw();return}const _h0=F.hdgT;
   try{rnpChk(L)}catch(e){}
   let tsec=0.5*F.sim.x;const gs=F.mot?motGs(L):gsNow();F.fs=F.fs||{air:0,gnd:0};if(!F.fs.to||F.fs.land){F.fs={to:Date.now(),land:null,air:0,gnd:0}}F.fs.gnd+=gs*tsec/3600;F.fs.air+=(+PV.get('tas')||gs)*tsec/3600;burned+=(+PV.get('ff')||0)/3600*0.5*F.sim.x;
@@ -1555,7 +1555,7 @@ function arcDraw(sv,w,h){const A=legs();const pl=activePlan();const v=mv(pl);con
   const bw=fs*2.9,bh=fs*1.7,by=cy-R-bh-fs*0.5;s+=`<path d="M${cx-bw/2},${by}L${cx+bw/2},${by}L${cx+bw/2},${by+bh}L${cx+fs*0.4},${by+bh}L${cx},${by+bh+fs*0.5}L${cx-fs*0.4},${by+bh}L${cx-bw/2},${by+bh}Z" class="ac-hbox"/><text x="${cx}" y="${by+bh/2}" class="ac-hd" font-size="${fs*1.55}" text-anchor="middle" dominant-baseline="central">${String(hdg).padStart(3,'0')}</text>`;
   // 左上：航法の元と希望進路（DTK）、右上：TO waypoint の ETE・距離
   const dtk=to&&to.pos&&from?Math.round(magOf(crs(from,to.pos),v))%360:null;const L=fs*1.05;
-  s+=`<text x="${fs}" y="${fs*1.9}" class="ac-am" font-size="${fs*1.6}">FMS2</text>`;if(dtk!=null)s+=`<text x="${fs*1.2}" y="${fs*3.6}" class="ac-mg" font-size="${fs*1.6}">${String(dtk||360).padStart(3,'0')}</text>`;
+  s+=`<text x="${fs}" y="${fs*1.9}" class="ac-mg" font-size="${fs*1.6}">FMS2</text>`;if(dtk!=null)s+=`<text x="${fs*1.2}" y="${fs*3.6}" class="ac-mg" font-size="${fs*1.6}">${String(dtk||360).padStart(3,'0')}</text>`;
   if(to&&rem.to!=null){const m=rem.to/gsNow()*60;const ete=m<60?String(Math.round(m)).padStart(2,'0'):Math.floor(m/60)+'+'+String(Math.round(m%60)).padStart(2,'0');const x=w-fs*0.8;
     s+=`<text x="${x}" y="${fs*2}" text-anchor="end" font-size="${fs*1.4}"><tspan class="ac-mg">${ete}</tspan><tspan class="ac-wtx"> ETE</tspan></text>`;
     s+=`<text x="${x}" y="${fs*3.7}" text-anchor="end" font-size="${fs*1.4}"><tspan class="ac-mg">${nm(rem.to)}</tspan><tspan class="ac-wtx"> NM</tspan></text>`;
@@ -1662,8 +1662,8 @@ function vPath(L){const sp=staticPath(L);if(!sp||sp.pts.length<2)return null;con
 const casS=a=>Math.pow(1-6.8756e-6*(a||0),4.2559);
 const tasFromCas=(c,a)=>c/Math.sqrt(casS(a));
 function apInit(){if(F.ap)return F.ap;const c=cockpit();if(!c.on)return null;
-  F.ap={alt:c.alt||0,vs:c.vs||0,lat:c.lat==='LOC'?'LOC':'NAV',latA:'',ver:c.ver==='VGP'||(c.ver==='GS'&&c.src2==='LOC1')?c.ver:'VNAV',verA:c.verA==='VGP'?'VGP':'',pit:'IAS',dcl:0,
-    src:c.src2==='LOC'?'LOC':'FMS',hdgB:Math.round(c.hdg||0),altSel:c.altSel!=null?c.altSel:Math.round((c.alt||0)/100)*100,altHold:c.alt||0,vsSel:Math.round((c.vs||0)/100)*100,iasSel:c.ias||100,side:'R'};return F.ap}
+  F.ap={alt:c.altTrue!=null?c.altTrue:(c.alt||0),vs:c.vs||0,lat:c.lat==='HDG'?'HDG':'NAV',latA:'',ver:c.ver==='VGP'?c.ver:'VNAV',verA:c.verA==='VGP'?'VGP':'',pit:'IAS',dcl:0,
+    src:DC().nav==='FMS2'?'FMS':DC().nav==='FMS1'?'FMSX':'LOC',hdgB:Math.round(c.hdg||0),altSel:c.altSel!=null?c.altSel:Math.round((c.alt||0)/100)*100,altHold:c.altTrue!=null?c.altTrue:(c.alt||0),vsSel:Math.round((c.vs||0)/100)*100,iasSel:c.ias||100,side:'R'};return F.ap}
 function apTurn(dt){const a=F.ap;const tgt=a.lat==='HDG'?(a.hdgB+mv(activePlan())+360)%360:(F.hdgT||0);const cur=F.hdgT||0;const e=((tgt-cur+540)%360)-180;const r=Math.max(-3*dt,Math.min(3*dt,e));F.hdgT=(cur+r+360)%360}
 function apArmOk(L){const pl=activePlan();if(!pl.proc.app)return 'NO APPROACH';const a=L[F.act];const fi=L.findIndex(l=>l.role==='FAF');if(fi<0)return 'NO FAF';
   const rem=remain(L,F.pos);if(rem.tot!=null&&rem.tot>30)return 'NOT WITHIN 30NM';return ''}
@@ -1672,23 +1672,20 @@ function apKey(k){if(!apInit())return 'FMS の飛行中（シミュレーター�
   switch(k){
     case 'STBY':Object.assign(a,{lat:'',latA:'',ver:'',verA:'',pit:'',dcl:0});return 'STBY：上位モードを全部解除';
     case 'HDG':if(a.lat==='HDG'){a.lat='';return 'HDG 解除'}vgpOff();a.lat='HDG';if(a.hdgB==null)a.hdgB=Math.round(((F.hdgT||0)-mv(pl)+360)%360);return '';
-    case 'NAV':if(a.lat==='NAV'||a.lat==='LOC'||a.latA==='LOC'){a.lat=a.lat==='HDG'?'HDG':'';a.latA='';return 'NAV 解除'}vgpOff();if(a.src==='LOC'){if(!locApp)return 'LOC の進入が入っていません（ナビソースを FMS1 に戻してください）';if(a.lat!=='HDG')a.lat='HDG';a.latA='LOC';return ''}a.lat='NAV';a.latA='';return '';
-    case 'SRC':{// PFD のナビソース（FMS1 ⇔ LOC1）。切り替えると NAV・VNAV・VGP・LOC・GS は外れる（横は HDG、縦は今の昇降率の VS）
-      a.src=a.src==='FMS'?'LOC':'FMS';const lt=a.lat==='NAV'||a.lat==='LOC';if(lt){a.lat='HDG';a.hdgB=Math.round(((F.hdgT||0)-mv(pl)+360)%360)}a.latA='';
-      if(a.ver==='VNAV'||a.ver==='VGP'||a.ver==='GS'){a.ver='VS';a.vsSel=Math.round(a.vs/100)*100}if(a.verA==='VGP'||a.verA==='GS')a.verA='';a.dcl=0;
-      if(a.src==='LOC'){const q=F.radio&&F.radio.nav1;return 'ナビソース LOC1'+(locApp?'':'（LOC の進入が入っていません）')+(lt?'。横は HDG に変わりました':'')}return 'ナビソース FMS1'+(lt?'。横は HDG に変わりました':'')}
-    case 'VNAV':if(a.ver==='VNAV'){a.ver='';return 'VNAV 解除'}if(a.src!=='FMS')return 'VNAV はナビソース FMS1 のときだけ';if(a.lat!=='NAV')return 'VNAV は LNAV（NAV）を入れてから';a.ver='VNAV';a.verA=a.verA==='ALTA'?'':a.verA;return '';
+    case 'NAV':if(a.lat==='NAV'||a.lat==='LOC'||a.latA==='LOC'){a.lat=a.lat==='HDG'?'HDG':'';a.latA='';return 'NAV 解除'}vgpOff();if(a.src==='LOC'){if(!locApp)return 'VOR モードはこのエミュレーターでは未対応（DC の LNAV でナビソースを FMS に）';if(a.lat!=='HDG')a.lat='HDG';a.latA='LOC';return ''}a.lat='NAV';a.latA='';return '';
+    case 'VNAV':if(a.ver==='VNAV'){a.ver='';return 'VNAV 解除'}if(a.src==='LOC')return 'VNAV はナビソースが FMS のときだけ';if(a.lat!=='NAV')return 'VNAV は LNAV（NAV）を入れてから';a.ver='VNAV';a.verA=a.verA==='ALTA'?'':a.verA;return '';
     case 'IAS':if(a.pit==='IAS'){a.pit='';a.dcl=0;return 'IAS 解除'}a.pit='IAS';a.iasSel=Math.round(casFromTas(gsNow(),a.alt));if(a.dcl===2)a.dcl=0;return '';
     case 'VS':if(a.ver==='VS'){a.ver='';a.verA=a.verA==='ALTA'?'':a.verA;return 'VS 解除'}a.ver='VS';a.vsSel=Math.round(a.vs/100)*100;if(Math.abs(a.altSel-a.alt)>50)a.verA='ALTA';return '';
     case 'ALT':if(a.ver==='ALT'){a.ver='';return 'ALT 解除'}a.ver='ALT';a.altHold=Math.round(a.alt);if(a.verA==='ALTA')a.verA='';return '';
     case 'ALTA':if(a.ver==='ALTA'||a.verA==='ALTA'){if(a.ver==='ALTA')a.ver='';a.verA=a.verA==='ALTA'?'':a.verA;return 'ALTA 解除'}if(Math.abs(a.altSel-a.alt)<=50)return '選択高度が今の高度と同じです';
       if(a.ver==='VS'&&Math.sign(a.vsSel)===Math.sign(a.altSel-a.alt))a.verA='ALTA';else{vgpOff();a.ver='ALTA'}if(a.dcl===2)a.dcl=0;return '';
     case 'APP':{if(a.verA==='VGP'||a.verA==='GS'||a.ver==='VGP'||a.ver==='GS'||a.latA==='LOC'||a.lat==='LOC'){if(a.ver==='VGP'||a.ver==='GS'){a.ver='VS';a.vsSel=Math.round(a.vs/100)*100}if(a.lat==='LOC')a.lat='HDG';a.verA='';a.latA='';a.dcl=0;return 'APP 解除'}
-      // ナビソース FMS1：VGP（ローカライザーでない進入だけ。マニュアル 9 章の ARM 条件）。LOC1：LOC と、ILS なら GS
-      if(a.src==='FMS'){if(locApp){msg('VGP UNAVAILABLE');return 'VGP は使えません：'+appType(pl.proc.app)+' はローカライザーの進入です。ILS・LOC は PFD の「FMS1」を押してナビソースを LOC1 にしてから APP'}
+      // ナビソース FMS：VGP（ローカライザーでない進入だけ。マニュアル 9 章の ARM 条件）。LOC2：LOC と、ILS なら GS
+      if(a.src!=='LOC'){if(locApp){const pv=DC().prv;if(pv){a.latA='LOC';a.verA=ils?'GS':'';return ils?'':'LOC のみ（グライドスロープなし）：縦は VS・ALT で'}
+          msg('VGP UNAVAILABLE');return 'VGP は使えません：'+appType(pl.proc.app)+' はローカライザーの進入です。DC の PRV で LOC を予告してから APP（捕捉で LOC に切り替わる）か、DC の NAV でナビソースを LOC にしてから APP'}
         const e=apArmOk(L);if(e){msg('VGP UNAVAILABLE');return 'VGP を入れられません（'+e+'）'}a.verA='VGP';if(a.lat!=='NAV')a.latA='LNAV';return ''}
-      if(!locApp)return 'LOC の進入が入っていません（ナビソースを FMS1 に戻してください）';if(a.lat!=='LOC'){if(a.lat!=='HDG')a.lat='HDG';a.latA='LOC'}a.verA=ils?'GS':'';return ils?'':'LOC のみ（グライドスロープなし）：縦は VS・ALT で'}
-    case 'DCL':{if(a.dcl){a.dcl=0;return 'DCL 解除'}if(locApp||a.src!=='FMS')return 'DCL は FMS の進入（VGP）だけ（ナビソース FMS1）';const e=apArmOk(L);if(e){msg('VGP UNAVAILABLE');return 'DCL を入れられません（'+e+'）'}
+      if(!locApp)return 'LOC の進入が入っていません（DC の LNAV でナビソースを FMS に戻してください）';if(a.lat!=='LOC'){if(a.lat!=='HDG')a.lat='HDG';a.latA='LOC'}a.verA=ils?'GS':'';return ils?'':'LOC のみ（グライドスロープなし）：縦は VS・ALT で'}
+    case 'DCL':{if(a.dcl){a.dcl=0;return 'DCL 解除'}if(locApp||a.src==='LOC')return 'DCL は FMS の進入（VGP）だけ（ナビソース FMS）';const e=apArmOk(L);if(e){msg('VGP UNAVAILABLE');return 'DCL を入れられません（'+e+'）'}
       a.verA=a.ver==='VGP'?'':'VGP';if(a.lat!=='NAV'){a.lat='HDG';a.latA='LNAV'}a.pit='IAS';a.iasSel=Math.round(casFromTas(gsNow(),a.alt));a.dcl=a.ver==='VGP'?2:1;return PV.get('app')&&PV.get('appf')?'':'DCL：APPROACH SPEED の INIT SPEED・FINAL SPEED が入っていないので、速度は今のまま'}
     case 'PFD':a.side=a.side==='R'?'L':'R';return '';}
   return k+'：このエミュレーターでは未対応（IFR のモードだけ）'}
@@ -1705,9 +1702,9 @@ function apStep(L,dt){const a=F.ap;const P=vPath(L);const d=P?P.flown:0;const gs
   // VGP・GS の捕捉：LNAV（LOC）中、FAF が次の地点か FAF まで 5NM 以内、パスが下りてきて機体の高さになったら
   if((a.verA==='VGP'||a.verA==='GS')&&(a.lat==='NAV'||a.lat==='LOC')&&dF!=null&&(F.act>=fi||dF-d<5)&&pf<=a.alt+20&&pf>=a.alt-150&&slF<0){a.ver=a.verA;a.verA='';if(a.dcl===1)a.dcl=2}
   // LOC の捕捉：最終進入のコース（FAF→滑走路末端）から横 1NM 以内、末端の手前 25NM 以内、向きが 100° 以内（推定）。捕捉したら FMS の地点を FAF（過ぎていれば末端）に合わせる
-  if(a.latA==='LOC'&&a.src==='LOC'&&fi>0){const ri=L.findIndex((l,i)=>i>fi&&(/^RW\d/.test(l.id)||l.role==='MAPt'));if(ri>0&&L[fi].pos&&L[ri].pos&&F.pos){const thr=L[ri].pos,fc=crs(L[fi].pos,thr);const d13=gc(thr,F.pos),b13=crs(thr,F.pos);const rel=(b13-fc-180)*Math.PI/180;
+  if(a.latA==='LOC'&&(a.src==='LOC'||DC().prv)&&fi>0){const ri=L.findIndex((l,i)=>i>fi&&(/^RW\d/.test(l.id)||l.role==='MAPt'));if(ri>0&&L[fi].pos&&L[ri].pos&&F.pos){const thr=L[ri].pos,fc=crs(L[fi].pos,thr);const d13=gc(thr,F.pos),b13=crs(thr,F.pos);const rel=(b13-fc-180)*Math.PI/180;
       const along=d13*Math.cos(rel),xt=d13*Math.sin(rel),hd=Math.abs(((F.hdgT||0)-fc+540)%360-180);
-      if(Math.abs(xt)<1&&along>0.3&&along<25&&hd<100){a.lat='LOC';a.latA='';const past=along<gc(L[fi].pos,thr);F.act=past?ri:fi;F.dto={i:F.act,from:dest(thr,(fc+180)%360,along+8),t:Date.now()};F.hdgT=F.hdgT}}}
+      if(Math.abs(xt)<1&&along>0.3&&along<25&&hd<100){if(a.src!=='LOC'){const D=DC();D.nav=D.prv||'LOC2';D.prv='';a.src='LOC';if(D.crs==null)D.crs=finalCrs()}a.lat='LOC';a.latA='';const past=along<gc(L[fi].pos,thr);F.act=past?ri:fi;F.dto={i:F.act,from:dest(thr,(fc+180)%360,along+8),t:Date.now()};F.hdgT=F.hdgT}}}
   if(a.latA==='LNAV'&&a.lat==='HDG'&&dF!=null&&(F.act>=fi-1||dF-d<8)){a.lat='NAV';a.latA=''}
   switch(a.ver){
     case 'ALT':vc=cl((a.altHold-a.alt)*2,-500,500);break;
@@ -1730,6 +1727,75 @@ function apFill(o,L,P,d,ils,inFin){const a=F.ap;o.alt=Math.round(a.alt);o.vs=Mat
   o.panel={lat:a.lat==='LOC'?'APP':a.lat,ver:a.ver==='VGP'||a.ver==='GS'?'APP':a.ver,app:!!(a.verA==='VGP'||a.verA==='GS'||a.ver==='VGP'||a.ver==='GS'||a.latA==='LOC'||a.lat==='LOC'),ias:a.pit==='IAS',dcl:!!a.dcl,altaA:a.verA==='ALTA'};
   if(P&&(a.ver==='VGP'||a.ver==='GS'||((a.verA==='VGP'&&a.lat==='NAV')||(a.verA==='GS'&&a.lat==='LOC')))){{const L2=legs();const fi2=L2.findIndex(l=>l.role==='FAF');const dF2=fi2>0?P.legD(fi2):null;const pf2=dF2!=null&&d<dF2?P.altAt(dF2)+(dF2-d)*P.k2:P.altAt(d);o.vdev=Math.round(a.alt-pf2)}}else if(a.verA==='VGP'||a.verA==='GS')o.vdevNo=1
   if(a.ver==='ALT'||a.ver==='VS'||a.ver==='ALTA'||a.ver===''){/* VNAV 以外：計画の縦断面からの高さの差は出さない */}}
+/* ---------- DC（ディスプレイコントローラー）・RIC（リモートインスツルメントコントローラー）：PRIMUS EPIC AW139 パイロットガイド 4 章 ----------
+   この席は 2 番側（FMS の地図が FMS2）。オンサイド＝2、クロスサイド＝1。副操縦士側の PFD は FMS1 を選んでいるものとする（推定。同じソースならアンバー：表 5-14）。
+   DC：○BRG（OFF→VOR1→ADF1→DF→FMS1→OFF）・◇BRG（OFF→VOR2→FMS2→OFF。ADF2 はオプションで未装備）・NAV（オンサイド VOR/LOC→クロスサイド→オンサイド）・
+       PRV（FMS のとき VOR/LOC を予告：OFF→オンサイド→クロスサイド→OFF。APP で捕捉したら予告のソースに切り替わる）・LNAV（オンサイド FMS→クロスサイド→オンサイド）・
+       HSI（FULL⇔ARC。HOV は未対応）・MAP（ARC＋FMS の地図）・WX/TERR（未装備：NO WX/TAWS INSTALL を 5 秒）・ALT SEL（1 クリック 50ft）・BARO
+   RIC：COURSE（PUSH DIR：VOR 局へ直行のコース）・DH（最初のひと回しで 200ft、1 クリック 10ft、20ft 未満で消える。PUSH TEST：電波高度計のテスト）・HEADING（PUSH SYNC） */
+function DC(){if(!F.dc)F.dc={nav:'FMS2',prv:'',brg1:'OFF',brg2:'OFF',hsi:'FULL',map:false,mapR:10,baro:null,baroT:0,dh:null,crs:null,note:'',noteT:0,raT:0};return F.dc}
+const isLocF=f=>{const v=+f;return v>=108&&v<112&&Math.round(v*10)%2===1};
+function navLbl(n){if(n.startsWith('FMS'))return n;const side=n.slice(-1);const pl=activePlan();const at=appType(pl.proc.app||'');const fq=F.radio&&F.radio['nav'+side];
+  return (/^(ILS|LOC|LDA)/.test(at)&&(!fq||fq==='---.--'||isLocF(fq))?'LOC':'VOR')+side}
+function finalCrs(){const L=legs();const fi=L.findIndex(l=>l.role==='FAF');const ri=L.findIndex((l,i)=>i>fi&&(/^RW\d/.test(l.id)||l.role==='MAPt'));const v=mv(activePlan());
+  if(fi>0&&ri>0&&L[fi].pos&&L[ri].pos)return Math.round((crs(L[fi].pos,L[ri].pos)-v+360)%360)||360;return F.hdgT!=null?Math.round((F.hdgT-v+360)%360):360}
+function dcNote(t){const d=DC();d.note=t;d.noteT=Date.now()}
+function dcSrc(n){const d=DC();const old=d.nav;if(old===n)return '';const toF=n.startsWith('FMS'),fromF=old.startsWith('FMS');
+  if(F.ap||flying()){apInit()}d.nav=n;if(!toF){d.prv='';if(d.crs==null)d.crs=finalCrs()}
+  const a=F.ap;if(a){a.src=n==='FMS2'?'FMS':n==='FMS1'?'FMSX':'LOC';
+    if(toF!==fromF){const pl=activePlan();const lt=a.lat==='NAV'||a.lat==='LOC';if(lt){a.lat='HDG';a.hdgB=Math.round(((F.hdgT||0)-mv(pl)+360)%360)}a.latA='';
+      if(a.ver==='VNAV'||a.ver==='VGP'||a.ver==='GS'){a.ver='VS';a.vsSel=Math.round(a.vs/100)*100}if(a.verA==='VGP'||a.verA==='GS')a.verA='';a.dcl=0;return lt?'横は HDG に変わりました':''}}return ''}
+function dcKey(k){const d=DC();
+  switch(k){
+    case 'BRG1':{const s=['OFF','VOR1','ADF1','DF','FMS1'];d.brg1=s[(s.indexOf(d.brg1)+1)%s.length];return ''}
+    case 'BRG2':{const s=['OFF','VOR2','FMS2'];d.brg2=s[(s.indexOf(d.brg2)+1)%s.length];return ''}
+    case 'NAV':{const n=d.nav==='LOC2'||d.nav==='VOR2'?'LOC1':'LOC2';const r=dcSrc(n);return 'ナビソース '+navLbl(n)+(r?'。'+r:'')}
+    case 'LNAV':{const n=d.nav==='FMS2'?'FMS1':'FMS2';const r=dcSrc(n);return 'ナビソース '+n+(n==='FMS1'?'（クロスサイド）':'')+(r?'。'+r:'')}
+    case 'PRV':{if(!d.nav.startsWith('FMS'))return 'PRV はナビソースが FMS のときだけ';d.prv=d.prv===''?'LOC2':d.prv==='LOC2'?'LOC1':'';if(d.prv&&d.crs==null)d.crs=finalCrs();return d.prv?'予告 '+navLbl(d.prv):'予告 OFF'}
+    case 'HSI':d.hsi=d.hsi==='FULL'?'ARC':'FULL';if(d.hsi==='FULL')d.map=false;return '';
+    case 'MAP':if(d.map){d.map=false}else{d.map=true;d.hsi='ARC'}return '';
+    case 'WX':dcNote('NO WX/TAWS INSTALL');return '';
+    case 'PUSH_DIR':{if(!/^VOR/.test(navLbl(d.nav)))return '';const st=NAV.F[F['nav'+d.nav.slice(-1)]];if(st&&F.pos)d.crs=Math.round((crs(F.pos,[st[0],st[1]])-mv(activePlan())+360)%360)||360;return ''}
+    case 'PUSH_TEST':d.raT=Date.now();return '';
+    case 'PUSH_SYNC':apSet('hdg','sync');return '';
+  }return ''}
+function dcKnob(k,n){const d=DC();
+  if(k==='ALT')return apSet('alt',50*n);
+  if(k==='HDG')return apSet('hdg',n);
+  if(k==='CRS'){if(d.crs==null)d.crs=finalCrs();d.crs=((d.crs+n-1)%360+360)%360+1;return}
+  if(k==='DH'){if(d.dh==null){d.dh=200;return}d.dh=Math.max(0,Math.min(2500,d.dh+10*n));if(d.dh<20)d.dh=null;return}
+  if(k==='BARO'){if(d.baro==null)d.baro=qnhNow()||29.92;d.baro=Math.round((d.baro+0.01*n)*100)/100;d.baroT=Date.now();return}
+  if(k==='RNG'){const s=[5,10,20,40];d.mapR=s[(s.indexOf(d.mapR)+(n>0?1:s.length-1))%s.length]}}
+function qnhNow(){try{const pl=activePlan();for(const ic of [pl.route.dst,pl.route.dep]){if(!ic)continue;const m=wxFor(ic).metar;if(!m||!m.raw)continue;const q=m.raw.match(/\sQ(\d{4})\b/),aa=m.raw.match(/\sA(\d{4})\b/);if(q||aa)return aa?+aa[1]/100:Math.round(+q[1]/33.8639*100)/100}}catch(e){}return null}
+function dcFill(o,L,pl){const d=DC();const v=mv(pl);const a=F.ap;const at=appType(pl.proc.app||'');
+  o.dc={nav:d.nav,prv:d.prv,brg1:d.brg1,brg2:d.brg2,hsi:d.hsi,map:d.map,mapR:d.mapR,dh:d.dh,note:Date.now()-d.noteT<5000?d.note:'',raTest:Date.now()-d.raT<5000,baroChg:Date.now()-d.baroT<6000};
+  o.src2=navLbl(d.nav);o.prvLbl=d.prv?navLbl(d.prv):'';o.hdgT=F.hdgT;o.dcCrs=d.crs;
+  // 気圧：実際の QNH（METAR）と DC の BARO の差の分、表示高度がずれる（1hPa＝27.3ft。推定）
+  const q=qnhNow()||29.92;if(d.baro==null)d.baro=q;o.baro=d.baro;if(o.alt!=null){o.altTrue=o.alt;o.alt=Math.round(o.alt+(d.baro-q)*33.8639*27.3)}
+  // 結合しているか（表 5-14・コースポインター）：FMS は LNAV（MOT）、VOR/LOC は LOC モード
+  const lat=a?a.lat:(o.lat==='LNAV'?'NAV':o.lat);const isF=d.nav.startsWith('FMS');o.coupled=isF?lat==='NAV':lat==='LOC';
+  o.srcCol=d.nav==='FMS1'?'a':o.coupled?'m':'c';o.hdgEng=lat==='HDG';o.altaFD=!!(a&&(a.ver==='ALTA'||a.verA==='ALTA'));o.altRef=a&&a.ver==='ALT'?Math.round(a.altHold+(o.alt-(o.altTrue!=null?o.altTrue:o.alt))):null;
+  // CDI：FMS は横ずれ（1 ドット＝RNP の半分。推定）、LOC は最終進入コースからの角度（1 ドット＝1.25°。推定）、VOR は選択コースとラジアルの差（1 ドット＝5°）
+  o.cdi=null;o.cdiFlag=false;
+  if(isF){if(o.xtk!=null){const sc=(o.rnp||1)/2;o.cdi=-o.xtk/sc}}
+  else{const lb=navLbl(d.nav);o.crs=d.crs!=null?d.crs:finalCrs();
+    if(lb.startsWith('LOC')){const fi=L.findIndex(l=>l.role==='FAF');const ri=L.findIndex((l,i)=>i>fi&&(/^RW\d/.test(l.id)||l.role==='MAPt'));
+      if(fi>0&&ri>0&&F.pos){const thr=L[ri].pos,fc=crs(L[fi].pos,thr);const d13=gc(thr,F.pos),rel=(crs(thr,F.pos)-fc-180)*Math.PI/180;const al=d13*Math.cos(rel),xt=d13*Math.sin(rel);
+        if(al>0.1&&al<25&&Math.abs(rel)<35*Math.PI/180){o.cdi=-Math.atan2(xt,al)*180/Math.PI/1.25;o.locAl=al;o.wpt='';}else o.cdiFlag=true}else o.cdiFlag=true}
+    else{const st=NAV.F[F['nav'+d.nav.slice(-1)]];if(st&&F.pos){const rad=(crs([st[0],st[1]],F.pos)-v+360)%360;const df=((rad-o.crs+540)%360)-180;const to=Math.abs(df)>90;
+        const dev=to?(((rad+180)-o.crs+540)%360)-180:-df;o.cdi=dev/5;o.toFrom=to?'TO':'FROM';o.wpt=F['nav'+d.nav.slice(-1)];o.dist=gc(F.pos,[st[0],st[1]])}else o.cdiFlag=true}}
+  if(o.cdi!=null)o.cdi=Math.max(-2.4,Math.min(2.4,o.cdi));
+  // GS のずれ（ドット：1 ドット＝0.35°。推定）
+  if(a&&(a.ver==='GS'||a.verA==='GS')&&o.locAl&&o.vdev!=null){o.vdevDots=Math.max(-2.4,Math.min(2.4,Math.atan2(o.vdev,o.locAl*6076)*180/Math.PI/0.35))}
+  // 方位ポインター
+  const brg=s=>{if(s==='OFF')return null;if(/^VOR/.test(s)){const st=NAV.F[F['nav'+s.slice(-1)]];return st&&F.pos?{l:s,b:(crs(F.pos,[st[0],st[1]])-v+360)%360}:{l:s,b:null}}
+    if(/^FMS/.test(s)){const t=L[F.act];return t&&t.pos&&F.pos?{l:s,b:(crs(F.pos,t.pos)-v+360)%360}:{l:s,b:null}}return {l:s,b:null}};
+  o.brg1=brg(d.brg1);o.brg2=brg(d.brg2);
+  // ARC＋MAP：FMS の地点（自機からの真方位と距離）
+  if(d.map&&F.pos){o.mapPts=[];for(let i=Math.max(0,F.act-1);i<Math.min(L.length,F.act+8);i++){const l=L[i];if(!l.pos)continue;o.mapPts.push({id:l.id,b:crs(F.pos,l.pos),d:gc(F.pos,l.pos),act:i===F.act,miss:l.seg==='MISS'})}}
+  // 電波高度：近くの飛行場の標高から出した目安（2500ft 未満だけ。推定）
+  {const near=[pl.route.dst,pl.route.dep].map(ic=>ap(ic)).filter(Boolean).find(A=>F.pos&&A.p&&gc(F.pos,A.p)<15);if(near&&o.altTrue!=null){const ra=o.altTrue-(near.e||0);if(ra<2500)o.ra=Math.max(0,ra<250?Math.round(ra):Math.round(ra/10)*10)}}
+}
 function cockpit(){const L=legs();const pl=activePlan();const v=mv(pl);const on=!!(F.pos&&L.length>1&&(F.sim.run||flying()));
   const o={on,src:F.src,run:!!F.sim.run,radio:Object.assign({},F.radio),rnp:null};if(!on)return o;
   const P=vPath(L);const rem=remain(L,F.pos);const tas=gsNow();const d=P?P.flown:0;
@@ -1746,20 +1812,20 @@ function cockpit(){const L=legs();const pl=activePlan();const v=mv(pl);const on=
   // FMA（推定）：ピッチ軸 IAS、コレクティブ軸 VS／ALT／VGP（ILS は GS）、ロール軸 LNAV（ILS の最終は LOC）、HDG（ベクター）
   const fi=L.findIndex(l=>l.role==='FAF');const ils=/^(ILS|LOC|LDA)/.test(appType(pl.proc.app||''));const gsA=/^ILS/.test(appType(pl.proc.app||''));const dF=fi>0&&P?P.legD(fi):null;
   const inFin=dF!=null&&d>=dF-0.05&&(!P.endD||d<=P.endD+0.01);const inApp=a&&a.seg==='APP';const miss=a&&a.seg==='MISS';
-  o.lat=F.vec&&F.vec.i===F.act?'HDG':(ils&&inFin?'LOC':'LNAV');o.latA=(ils&&inApp&&!inFin)?'LOC':'';o.pit='IAS';
+  o.lat=F.vec&&F.vec.i===F.act?'HDG':'LNAV';o.latA='';o.pit='IAS';
   // パネルを触っていないとき：VNAV と APP を入れて計画どおり飛んでいるものとして表示（VFLCH 上昇・VPATH 降下・VALT 水平。マニュアル 9 章）
   if(miss){o.ver='GA';o.verA='';o.altSel=P&&P.maA?P.maA:null}
-  else if(inFin){o.ver=gsA?'GS':ils?'VS':'VGP';o.verA='';o.altSel=P&&P.maA?P.maA:null}
+  else if(inFin){o.ver=ils?'VPATH':'VGP';o.verA='';o.altSel=P&&P.maA?P.maA:null}
   else{const climbing=o.vs>0,desc=o.vs<0;const nxt=P?P.cons.find(c=>c.d>d+0.05):null;
-    o.ver=climbing?'VFLCH':desc?'VPATH':'VALT';o.verA=inApp&&fi>F.act-1?(gsA?'GS':ils?'':'VGP'):'';
+    o.ver=climbing?'VFLCH':desc?'VPATH':'VALT';o.verA=inApp&&fi>F.act-1&&!ils?'VGP':'';
     o.altSel=climbing?P.crz:(nxt&&nxt.a<=alt?nxt.a:alt)}
   o.panel={lat:'NAV',ver:'VNAV',app:!!o.verA||inFin,ias:true};
   if(F.ap)apFill(o,L,P,d,ils,inFin);
   // 外気温・気圧：到着地（なければ出発地）の METAR から。外気温は 2°C／1000ft で高度分を下げた目安（推定）
   try{for(const ic of [pl.route.dst,pl.route.dep]){if(!ic)continue;const m=wxFor(ic).metar;if(!m||!m.raw)continue;const t=tempOf(m.raw);const E=ap(ic);if(t!=null&&o.oat==null&&alt!=null)o.oat=Math.round(t-2*(alt-(E?E.e||0:0))/1000);
     const q=m.raw.match(/\sQ(\d{4})\b/),aa=m.raw.match(/\sA(\d{4})\b/);if(!o.qnh&&(q||aa))o.qnh=(aa?(+aa[1]/100):(+q[1]/33.8639)).toFixed(2)+' IN';if(o.oat!=null&&o.qnh)break}}catch(e){}
-  if(o.vdev==null)o.vdev=0;o.src2=(F.ap?F.ap.src==='LOC':(ils&&(inFin||inApp)))?'LOC1':'FMS1';return o}
-window.fmsVPath=()=>vPath(legs());window.fmsAp=k=>{try{const r=apKey(k);draw();return r}catch(e){return String(e)}};window.fmsApSet=(f,v)=>{try{apSet(f,v)}catch(e){}};window.fmsApState=()=>F.ap;window.fmsCockpit=()=>{try{return cockpit()}catch(e){return {on:false,err:String(e)}}};
+  if(o.vdev==null)o.vdev=0;dcFill(o,L,pl);return o}
+window.fmsVPath=()=>vPath(legs());window.fmsDc=k=>{try{const r=dcKey(k);draw();return r}catch(e){return String(e)}};window.fmsKnob=(k,n)=>{try{dcKnob(k,n)}catch(e){}};window.fmsDcState=()=>DC();window.fmsAp=k=>{try{const r=apKey(k);draw();return r}catch(e){return String(e)}};window.fmsApSet=(f,v)=>{try{apSet(f,v)}catch(e){}};window.fmsApState=()=>F.ap;window.fmsCockpit=()=>{try{return cockpit()}catch(e){return {on:false,err:String(e)}}};
 window.fmsOpen=open;window.fmsClose=k=>close(k);window.fmsLegs=()=>legs();window.fmsDbg={entriesFor:(a,b)=>entriesFor(a,b),tick:()=>simTick(),simStop:()=>simStop(),reset:()=>simReset(),PV,PAGES,go,key,X,F:()=>F,draw:()=>mapDraw()};
 function addBtn(){const fb=document.getElementById('fmBtn');if(!fb||document.getElementById('fmsBtn'))return;const b=document.createElement('button');b.className='sub';b.id='fmsBtn';b.type='button';b.innerHTML='<svg class="hic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h3M14 15h2"/></svg><span class="bl">FMS</span>';b.title='FMS エミュレーター（練習・ブリーフィング用）';b.onclick=open;fb.parentNode.insertBefore(b,fb.nextSibling)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addBtn);else addBtn();setTimeout(addBtn,800);
