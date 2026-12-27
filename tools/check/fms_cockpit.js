@@ -2,6 +2,7 @@
 // ・シミュレーターの縦の動き：上昇→巡航→STAR/進入の高度制限でステップダウン→FAF 手前は ALT・VGP ARM→FAF から VGP で降下→末端＋50ft 付近
 // ・TEMP COMP を入れると FAF の高度が補正後（1870）になる
 // ・AFCS パネル：ALT で保持、VS＋ALTA で選択高度に捕捉、HDG でバグへ旋回、NAV で戻る、APP で VGP を捕捉して FAF からパスどおり降下
+// ・PFD の下のバーの「FMS」で FMS を開き、「PFD に戻る」（または閉じる）で戻る。行き来してもシミュレーターは止まらない
 // ・「飛行モードで見る」でシミュレーターが止まらない／PFD ボタンで地図と切り替え／GPS だけのときは ATT の旗
 const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:390,height:844}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
@@ -27,11 +28,16 @@ const ap=await p.evaluate(()=>{const D=fmsDbg,F=D.F();D.reset();F.sim.run=true;F
 // 画面：飛行モードで見る → PFD
 const ui=await p.evaluate(async()=>{const D=fmsDbg,F=D.F();D.reset();F.sim.run=true;F.sim.x=16;for(let k=0;k<300;k++)D.tick();F.sim.x=1;
  document.getElementById('fmsFly').click();await new Promise(r=>setTimeout(r,500));const run=F.sim.run;document.getElementById('fmCkBtn').click();await new Promise(r=>setTimeout(r,600));
+ // FMS へワンボタン → 「PFD に戻る」で戻る（シミュレーターは止めない）
+ document.getElementById('fmCkFms').click();await new Promise(r=>setTimeout(r,400));const fo=!document.getElementById('fms').hidden,lbl=document.getElementById('fmsFly').textContent,run2=F.sim.run;
+ document.getElementById('fmsFly').click();await new Promise(r=>setTimeout(r,400));const back=document.getElementById('fms').hidden&&FM.on&&document.getElementById('fm').classList.contains('ck')&&F.sim.run;
+ document.getElementById('fmCkFms').click();await new Promise(r=>setTimeout(r,300));document.getElementById('fmsClose').click();await new Promise(r=>setTimeout(r,300));const back2=document.getElementById('fms').hidden&&FM.on&&F.sim.run;
+ const sw=fo&&lbl==='PFD に戻る'&&run2&&back&&back2;
  const svg=document.querySelector('#fmCkS svg');const txt=svg?svg.textContent:'';const map=getComputedStyle(document.getElementById('fmMap')).display;
  // GPS だけ
  D.reset();F.sim.run=false;F.act=0;FM.pos={lat:36.4,lon:137.95,alt:1600,acc:5,trk:20,gs:118,t:Date.now()};await new Promise(r=>setTimeout(r,600));const g=document.querySelector('#fmCkS svg').textContent;
  document.getElementById('fmCkBtn').click();await new Promise(r=>setTimeout(r,300));const map2=getComputedStyle(document.getElementById('fmMap')).display;
- return {run,sim:/SIM/.test(txt)&&/LNAV/.test(txt)&&/IAS/.test(txt),map,gps:/ATT/.test(g)&&/GPS/.test(g)&&!/LNAV/.test(g),map2}});
+ return {sw,run,sim:/SIM/.test(txt)&&/LNAV/.test(txt)&&/IAS/.test(txt),map,gps:/ATT/.test(g)&&/GPS/.test(g)&&!/LNAV/.test(g),map2}});
 const okAp=/^\d+\/ALT$/.test(ap.alt)&&ap.vsA==='ALTA'&&/^ALT\/2[45]\d\d$/.test(ap.cap)&&Math.abs(ap.hdg)<=3&&ap.lat==='HDG'&&ap.nav==='LNAV'&&ap.armed==='VGP'&&ap.vgpCap!=null&&ap.fafAlt!=null&&Math.abs(ap.fafAlt-1700)<=40&&/^VGP\/[0-3]\d\d$/.test(ap.end)&&/未対応/.test(ap.unk);
-const ok=okAp&&r.max>=4900&&/^VALT\/VGP\/1[67]\d\d$/.test(r.preFaf||'')&&r.fin[0]&&r.fin[0][0]==='VGP'&&r.fin[0][2]<-400&&r.lastAlt!=null&&r.lastAlt<400&&tc.a!=null&&tc.a>=1850&&tc.a<=1890&&ui.run&&ui.sim&&ui.map==='none'&&ui.gps&&ui.map2!=='none'&&!errs.length;
+const ok=okAp&&r.max>=4900&&/^VALT\/VGP\/1[67]\d\d$/.test(r.preFaf||'')&&r.fin[0]&&r.fin[0][0]==='VGP'&&r.fin[0][2]<-400&&r.lastAlt!=null&&r.lastAlt<400&&tc.a!=null&&tc.a>=1850&&tc.a<=1890&&ui.sw&&ui.run&&ui.sim&&ui.map==='none'&&ui.gps&&ui.map2!=='none'&&!errs.length;
 console.log(ok?'OK':'NG',JSON.stringify({r,tc,ap,ui,errs}));process.exitCode=ok?0:1;await b.close()})();

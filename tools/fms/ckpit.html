@@ -1,7 +1,7 @@
 <!--CKPIT-->
 <style>
 /* 飛行モード：コックピット表示（AW139 Primus EPIC の PFD 風。参考表示）。ON のときだけ描画 */
-#fmCk{position:absolute;left:0;right:0;top:0;bottom:calc(env(safe-area-inset-bottom,0px) + 62px);background:#000;display:none;z-index:6}
+#fmCk{position:absolute;left:0;right:0;top:env(safe-area-inset-top,0px);bottom:calc(env(safe-area-inset-bottom,0px) + 62px);background:#000;display:none;z-index:6}
 #fm.ck #fmCk{display:block}
 #fm.ck #fmMap,#fm.ck #fm3dMap,#fm.ck #fm3dLbl,#fm.ck #fmTop,#fm.ck .fmtape,#fm.ck #fmBtns,#fm.ck #fmTaxi,#fm.ck #fmApM,#fm.ck #fmTfcInfo,#fm.ck #fmNote,#fm.ck #fmErcOpL,#fm.ck #fmVfrChip{display:none!important}
 #fmCk svg{width:100%;height:100%;display:block}
@@ -10,6 +10,7 @@
 #fmCkEd{position:absolute;left:50%;top:34%;transform:translateX(-50%);z-index:3;background:rgba(20,24,30,.96);border:1px solid #5a6573;border-radius:10px;padding:8px 10px;min-width:280px;color:#fff;text-align:center}
 #fmCkEd[hidden]{display:none}#fmCkEd .t{font-size:13px;color:#9fd8ff}#fmCkEd .v{font-size:30px;font-weight:800;color:#36E0E8;margin:2px 0 6px}#fmCkEd .v small{font-size:14px}
 #fmCkEd .r{display:flex;gap:6px;justify-content:center;margin-top:6px}#fmCkEd button{min-width:56px;min-height:44px;border-radius:8px;border:1px solid #6b7785;background:#2a313a;color:#fff;font:inherit;font-size:16px;font-weight:700}
+#fmCkFms{--ic:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'><rect x='4' y='2' width='16' height='20' rx='2'/><rect x='7' y='5' width='10' height='6'/><path d='M8 15h2M12 15h2M16 15h0M8 18h2M12 18h2'/></svg>")}
 #fmCkBtn{--ic:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'><rect x='3' y='3' width='18' height='18' rx='2'/><path d='M3 13 21 10'/><path d='M9 7h6M10 16h4'/></svg>")}
 </style>
 <script>
@@ -141,7 +142,7 @@ function panel(d,s){const y0=1345;s.push('<rect x="40" y="'+y0+'" width="920" he
     s.push('<g data-k="b:'+k+'"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6" fill="#141517" stroke="#000" stroke-width="3"/><rect x="'+(x+14)+'" y="'+(y+22)+'" width="8" height="22" rx="3" fill="'+(on?C.g:'#3a3d40')+'"/>'+T(x+w/2+8,y+43,k,{c:sim?'#e8e8e8':'#777',s:28,a:'middle'})+'</g>')}
   const ax=70+4*170+150+12,ay=y0+20+33;s.push('<path d="'+(d.side==='L'?'M'+(ax+24)+' '+(ay-18)+'l-24 18 24 18z':'M'+ax+' '+(ay-18)+'l24 18-24 18z')+'" fill="'+(sim?C.g:'#555')+'"/>');
   s.push(T(940,y0+360,'Honeywell',{c:'#bbb',s:20,a:'end'}))}
-function draw(){if(!CK.on||!window.FM||!window.FM.on)return;const d=data();
+function draw(){if(!CK.on||!window.FM||!window.FM.on||document.documentElement.classList.contains('fms-on'))return;const d=data();
   if(d.mode==='SIM'){const tb=d.bank||0;CK.bank=CK.bank+(tb-CK.bank)*0.35}else CK.bank=0;
   const s=['<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect width="'+W+'" height="'+H+'" fill="#000"/>'];
   s.push('<defs><clipPath id="ckAtt2"><rect x="20" y="85" width="115" height="550"/></clipPath></defs>');
@@ -160,6 +161,8 @@ function init(){const bot=$('fmBot'),fm=$('fm');if(!bot||!fm||$('fmCkBtn'))retur
   ed.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const v=t.dataset.v;if(v==='x'){CK.ed=null;ed.hidden=true;return}if(window.fmsApSet)window.fmsApSet(CK.ed,v==='sync'?'sync':+v);draw();edShow()});
   const b=document.createElement('button');b.type='button';b.id='fmCkBtn';b.title='コックピット表示（PFD）と地図を切り替える';b.textContent='PFD';
   const cl=$('fmClose');cl.insertAdjacentElement('afterend',b);
+  // FMS（CDU）へワンボタンで。FMS の「PFD に戻る」でここへ戻る（シミュレーターは止めない）
+  const fb=document.createElement('button');fb.type='button';fb.id='fmCkFms';fb.title='FMS（CDU）を開く。FMS の「PFD に戻る」で戻る';fb.textContent='FMS';b.insertAdjacentElement('afterend',fb);fb.onclick=()=>{if(window.fmsOpen)window.fmsOpen()};
   b.onclick=()=>{CK.on=!CK.on;try{localStorage.setItem('ifr-fm-ck',CK.on?'1':'0')}catch(e){}apply()};
   // 飛行モードを開いた・閉じたとき
   new MutationObserver(()=>apply()).observe(fm,{attributes:true,attributeFilter:['class']});apply()}

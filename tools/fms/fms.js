@@ -1604,7 +1604,7 @@ function build(){if(document.getElementById('fms'))return;
   $('fmsClose').onclick=()=>close();
   $('fmsLink').onclick=toggleLink;
   $('fmsHide').onclick=()=>{F.hideMap=!F.hideMap;saveF();$('fmsHide').classList.toggle('on',F.hideMap);mapDraw()};
-  $('fmsFly').onclick=()=>{if(!F.link){toast('練習用の計画は飛行モードに出ません。「計画：練習用」を押して連動に戻すと出ます','bad');return}close(true);if(window.fmOpen)window.fmOpen()};
+  $('fmsFly').onclick=()=>{if(window.FM&&window.FM.on){close(true);return}if(!F.link){toast('練習用の計画は飛行モードに出ません。「計画：練習用」を押して連動に戻すと出ます','bad');return}close(true);if(window.fmOpen)window.fmOpen()};
   $('fmsLogB').onclick=()=>{const L=$('fmsLog');L.hidden=!L.hidden;logDraw()};
   $('fmsLogX').onclick=()=>{$('fmsLog').hidden=true};
   $('fmsLogClr').onclick=()=>{F.log=[];F.t0=null;logDraw()};
@@ -1630,9 +1630,9 @@ function build(){if(document.getElementById('fms'))return;
     else if(k==='Backspace'){key('CLR');e.preventDefault()}else if(k==='Delete'){key('DEL');e.preventDefault()}else if(k==='PageDown'){key('NEXT');e.preventDefault()}else if(k==='PageUp'){key('PREV');e.preventDefault()}else if(k==='Escape'){close()}});
   addEventListener('resize',()=>{if(F.open){fitScr();lskAlign();mapDraw()}});}
 function pgReady(){if(window.PGEO)return;if(window.fmPgLoad)window.fmPgLoad();let n=0;const t=setInterval(()=>{if(window.PGEO||++n>40){clearInterval(t);if(window.PGEO)draw()}},250)}
-function open(){pwApply();build();pgReady();F.open=true;$('fms').hidden=false;setTimeout(()=>{try{knobLayout()}catch(e){}},30);document.documentElement.classList.add('fms-on');$('fmsHide').classList.toggle('on',F.hideMap);srcApply();fitScr();if(!F.posOk){F.page='IDENT';F.pg=0}
+function open(){pwApply();build();pgReady();F.open=true;$('fms').hidden=false;{const fb=$('fmsFly');if(fb){const on=window.FM&&window.FM.on;fb.textContent=on?(document.getElementById('fm')&&document.getElementById('fm').classList.contains('ck')?'PFD に戻る':'飛行モードに戻る'):'飛行モードで見る';fb.classList.toggle('on',!!on)}}setTimeout(()=>{try{knobLayout()}catch(e){}},30);document.documentElement.classList.add('fms-on');$('fmsHide').classList.toggle('on',F.hideMap);srcApply();fitScr();if(!F.posOk){F.page='IDENT';F.pg=0}
   if(!F.pos&&F.src==='SIM'){const L=legs();if(L[0]&&L[0].pos)F.pos=L[0].pos.slice();F.act=Math.min(1,Math.max(0,L.length-1))}draw()}
-function close(keep){F.open=false;if(F.pos){F.lastPos=F.pos.slice();saveF()}if(keep)return void((()=>{const e=$('fms');if(e)e.hidden=true;document.documentElement.classList.remove('fms-on')})());simStop();if(F.gpsW!=null){navigator.geolocation.clearWatch(F.gpsW);F.gpsW=null}const e=$('fms');if(e)e.hidden=true;document.documentElement.classList.remove('fms-on')}
+function close(keep){if(!keep&&window.FM&&window.FM.on)keep=true;F.open=false;if(F.pos){F.lastPos=F.pos.slice();saveF()}if(keep)return void((()=>{const e=$('fms');if(e)e.hidden=true;document.documentElement.classList.remove('fms-on')})());simStop();if(F.gpsW!=null){navigator.geolocation.clearWatch(F.gpsW);F.gpsW=null}const e=$('fms');if(e)e.hidden=true;document.documentElement.classList.remove('fms-on')}
 /* ---------- コックピット表示（飛行モード）用：シミュレーターの状態を PFD・HSI 用にまとめる ----------
    シミュレーターは横の動きだけなので、高度は「計画の縦断面をそのまま飛んだら」の値（推定）：
    上昇は S.perf.roc、降下は降下角（PV ang）。STAR・進入の高度制限は「次の制限高度まで早めに降りて水平」（ステップダウン）、
