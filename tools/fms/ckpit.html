@@ -104,6 +104,7 @@ function hsi(d,s){const cx=490,cy=930,R=215;const hd=d.mode==='SIM'?d.hdg:d.trk;
   s.push('<rect x="0" y="700" width="'+W+'" height="520" fill="#000"/>');
   // 左上：航法ソースとコース、右上：方位
   if(d.src2)s.push(T(250,735,d.src2,{c:d.src2==='GPS'?C.c:C.y,s:32})+(d.mode==='SIM'&&(d.ver==='VGP'||d.verA==='VGP')?T(352,735,'VGP',{c:d.ver==='VGP'?C.g:C.w,s:26}):''));
+  if(d.mode==='SIM')s.push('<rect data-k="b:SRC" x="235" y="695" width="190" height="90" fill="transparent"/>');
   const cr=d.crs!=null?d.crs:d.brg;if(cr!=null)s.push(T(250,772,pad(h360(cr),3),{c:C.m,s:34}));
   const hb=d.mode==='SIM'&&d.hdgB!=null?d.hdgB:hd;s.push(T(690,735,d.mode==='GPS'?'TRK':'HDG',{c:C.c,s:30,a:'middle'})+T(690,772,hb!=null?pad(h360(hb),3):'---',{c:C.c,s:34,a:'middle'}));if(d.mode==='SIM')s.push('<rect data-k="e:hdg" x="620" y="700" width="140" height="85" fill="transparent"/>');
   if(hd==null){s.push('<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="#555" stroke-width="3"/>'+T(cx,cy+12,d.mode==='GPS'?'航跡なし（停止中）':'HDG',{c:d.mode==='GPS'?C.gr:C.r,s:d.mode==='GPS'?26:40,a:'middle'}));}
