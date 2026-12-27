@@ -25,3 +25,4 @@ hoistops/ifr にも check.html と uncertain.js をコピーする。
 - `node fms_gpsd.js`：GPS 1 STATUS の MODE と PROGRESS 1/3 の GPS-D の表示がそろっている（SBAS ON／OFF）。
 - `node fms_tcomp.js`：TEMP COMP の計算が実機の写真と合う（新潟 RNP Z RWY10、OAT -11°C：4000→4400、1700→1870、RW10→0090、MDA 580→640）。
 - `node fms_origin.js`：ORIGIN の行は空港だけ（RJSF）。アプリが風から自動で選んだ滑走路は入らず、滑走路を選ぶと「RW01 RJSF」になる。
+- `node fms_cockpit.js`：飛行モードのコックピット表示。シミュレーターの高度（上昇→ステップダウン→FAF 手前 ALT・VGP ARM→VGP で降下）、TEMP COMP で FAF 1870、「飛行モードで見る」でシミュレーターが止まらない、PFD と地図の切り替え、GPS だけのときは ATT の旗。

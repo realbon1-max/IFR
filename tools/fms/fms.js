@@ -1349,7 +1349,7 @@ let burned=0;
 function simStart(){if(F.src!=='SIM')return;if(!F.pos){const L=legs();if(L[0]&&L[0].pos)F.pos=L[0].pos.slice()}F.sim.run=true;clearInterval(F.sim.timer);F.sim.timer=setInterval(simTick,500)}
 function simStop(){F.sim.run=false;clearInterval(F.sim.timer);F.sim.timer=null}
 function simReset(){simStop();const L=legs();F.pos=L[0]&&L[0].pos?L[0].pos.slice():null;F.act=Math.min(1,Math.max(0,L.length-1));F.dto=null;F.vec=null;F.seqT={};F.hs=null;F.os=null;F.hdgT=null;F.holdExit=false;F.missAct=false;F.altAct=false;F.ofs='';F.ofsW=false;F.fs=null;F.mot=null;F.motSus=null;F.spdLatch=null;F.spdGA=false;F.polar=false;F.cal=null;burned=0;draw()}
-function simTick(){const L=legs();if(!F.pos||!L[F.act]||!L[F.act].pos){simStop();draw();return}
+function simTick(){const L=legs();if(!F.pos||!L[F.act]||!L[F.act].pos){simStop();draw();return}const _h0=F.hdgT;
   try{rnpChk(L)}catch(e){}
   let tsec=0.5*F.sim.x;const gs=F.mot?motGs(L):gsNow();F.fs=F.fs||{air:0,gnd:0};if(!F.fs.to||F.fs.land){F.fs={to:Date.now(),land:null,air:0,gnd:0}}F.fs.gnd+=gs*tsec/3600;F.fs.air+=(+PV.get('tas')||gs)*tsec/3600;burned+=(+PV.get('ff')||0)/3600*0.5*F.sim.x;
   while(tsec>0){const dt=Math.min(1,tsec);tsec-=dt;const step=gs*dt/3600;
@@ -1368,6 +1368,7 @@ function simTick(){const L=legs();if(!F.pos||!L[F.act]||!L[F.act].pos){simStop()
     {const l=L[F.act];if(l&&l.seg==='APP'&&!F._lpvMsg){const c=minSel(activePlan());if(c&&(c.k==='LPV'||c.k==='LP')){const fi=L.findIndex((q,k)=>k>=F.act&&q.role==='FAF');if(fi>=0&&raimAt(Date.now()+300000,raimS().prnD,'D'+activePlan().route.dst)==='NO'){F._lpvMsg=true;msg('PREDICT LPV UNAVAIL')}}}}
     const r=guide(st,LG,gs,dt);F.pos=st.pos;F.hdgT=st.hdg;if(st.td)F.tdI=F.act;
     if(r==='seq'){if(F.ofs&&ofsEnds(L,F.act)){F.ofs='';F.ofsW=false}if(F.dto&&F.dto.i===F.act)F.dto=null;const l=L[F.act];if(F.pat[l.id]&&F.pat[l.id].sus&&!l.tmp){F.susp=true;continue}if(F.holds[l.id]&&!F.hs&&!l.tmp){F.hs={i:F.act,s:0};F.pos=l.pos.slice();continue}if(!advance(L))break}}
+  if(_h0!=null&&F.hdgT!=null){const dh=((F.hdgT-_h0+540)%360)-180;F.turnR=dh/(0.5*F.sim.x)}else F.turnR=0;
   polarChk();F.lastPos=F.pos&&F.pos.slice();if(Math.random()<0.05)saveF();draw()}
 function advance(L){const n=L[F.act+1];F.seqT=F.seqT||{};{const l=L[F.act];if(l&&l.alt&&!F.mot&&/STAR|APP/.test(l.seg)&&!L.slice(F.act+1).some(q=>q.alt&&/STAR|APP/.test(q.seg)&&q.role!=='MAPt'&&!/^RW/.test(q.id))){const si=spdInfo();const cas=casFromTas(gsNow(),+String(l.alt).replace(/\D/g,'')||0);if(si.v!=null&&si.v>cas+5)F.spdLatch=Math.round(cas)}}if(L[F.act])F.seqT[L[F.act].id]=Date.now();if(n&&(n.seg!=='MISS'||F.missAct)){F.act++;F.vec=null;return true}simStop();if(F.fs)F.fs.land=Date.now();if(CFG().out.mcdu)setTimeout(()=>{if(F.open&&F.fs&&F.fs.land)go('FLTSUM')},15000);if(F.raim){F.raim.prnD=['','','',''];F.raim.prnP=['','','','']}F._lpvMsg=false;msg(L[F.act]&&L[F.act].role==='MAPt'?'MAP REACHED':'END OF FLT PLAN');return false}
 function srcApply(){if(F.src==='GPS'){simStop();if(!F.gpsW&&navigator.geolocation){F.gpsW=navigator.geolocation.watchPosition(g=>{F.gpsPos=[g.coords.latitude,g.coords.longitude];F.pos=F.gpsPos.slice();F.gpsGs=g.coords.speed!=null?g.coords.speed*1.94384:null;gpsSeq();draw()},()=>msg('NO GPS'),{enableHighAccuracy:true,maximumAge:2000})}}
@@ -1599,10 +1600,10 @@ function build(){if(document.getElementById('fms'))return;
     if(b.dataset.r==='f'){F.view='plan';F.pv=null;$('fmsView').textContent='ARC';mapDraw();return}
     if(F.view==='plan'||!F.pos){planZoom(b.dataset.r==='+'?2:0.5);return}arcStep(b.dataset.r==='+'?-1:1)};
   mapGest($('fmsMap'));
-  $('fmsClose').onclick=close;
+  $('fmsClose').onclick=()=>close();
   $('fmsLink').onclick=toggleLink;
   $('fmsHide').onclick=()=>{F.hideMap=!F.hideMap;saveF();$('fmsHide').classList.toggle('on',F.hideMap);mapDraw()};
-  $('fmsFly').onclick=()=>{if(!F.link){toast('練習用の計画は飛行モードに出ません。「計画：練習用」を押して連動に戻すと出ます','bad');return}close();if(window.fmOpen)window.fmOpen()};
+  $('fmsFly').onclick=()=>{if(!F.link){toast('練習用の計画は飛行モードに出ません。「計画：練習用」を押して連動に戻すと出ます','bad');return}close(true);if(window.fmOpen)window.fmOpen()};
   $('fmsLogB').onclick=()=>{const L=$('fmsLog');L.hidden=!L.hidden;logDraw()};
   $('fmsLogX').onclick=()=>{$('fmsLog').hidden=true};
   $('fmsLogClr').onclick=()=>{F.log=[];F.t0=null;logDraw()};
@@ -1630,7 +1631,57 @@ function build(){if(document.getElementById('fms'))return;
 function pgReady(){if(window.PGEO)return;if(window.fmPgLoad)window.fmPgLoad();let n=0;const t=setInterval(()=>{if(window.PGEO||++n>40){clearInterval(t);if(window.PGEO)draw()}},250)}
 function open(){pwApply();build();pgReady();F.open=true;$('fms').hidden=false;setTimeout(()=>{try{knobLayout()}catch(e){}},30);document.documentElement.classList.add('fms-on');$('fmsHide').classList.toggle('on',F.hideMap);srcApply();fitScr();if(!F.posOk){F.page='IDENT';F.pg=0}
   if(!F.pos&&F.src==='SIM'){const L=legs();if(L[0]&&L[0].pos)F.pos=L[0].pos.slice();F.act=Math.min(1,Math.max(0,L.length-1))}draw()}
-function close(){F.open=false;if(F.pos){F.lastPos=F.pos.slice();saveF()}simStop();if(F.gpsW!=null){navigator.geolocation.clearWatch(F.gpsW);F.gpsW=null}const e=$('fms');if(e)e.hidden=true;document.documentElement.classList.remove('fms-on')}
+function close(keep){F.open=false;if(F.pos){F.lastPos=F.pos.slice();saveF()}if(keep)return void((()=>{const e=$('fms');if(e)e.hidden=true;document.documentElement.classList.remove('fms-on')})());simStop();if(F.gpsW!=null){navigator.geolocation.clearWatch(F.gpsW);F.gpsW=null}const e=$('fms');if(e)e.hidden=true;document.documentElement.classList.remove('fms-on')}
+/* ---------- コックピット表示（飛行モード）用：シミュレーターの状態を PFD・HSI 用にまとめる ----------
+   シミュレーターは横の動きだけなので、高度は「計画の縦断面をそのまま飛んだら」の値（推定）：
+   上昇は S.perf.roc、降下は降下角（PV ang）。STAR・進入の高度制限は「次の制限高度まで早めに降りて水平」（ステップダウン）、
+   最終進入（FAF→滑走路末端＋50ft）は降下角のパス。TEMP COMP を ACTIVATE していれば補正後の高度を使う。 */
+function vPath(L){const sp=staticPath(L);if(!sp||sp.pts.length<2)return null;const pts=sp.pts;const cum=[0];for(let k=1;k<pts.length;k++)cum[k]=cum[k-1]+gc(pts[k-1],pts[k]);
+  const legD=i=>sp.seq[i]!=null?cum[sp.seq[i]]:null;const pl=activePlan();const A=ap(pl.route.dep),B=ap(pl.route.dst);const crz=lvlFt(PV.get('lvl'))||5000;const gs=+PV.get('tas')||120;
+  const roc=+S.perf.roc||1000;const ang=+(PV.get('ang')||3);const k1=roc*60/gs,k2=6076*Math.tan(ang*Math.PI/180);const e0=A?A.e||0:0;
+  const num=l=>{const v=(F.vc[l.id]&&F.vc[l.id].alt)||l.alt;if(!v)return null;const m=String(v).match(/^(FL)?(\d+)([AB])?/);return m?{a:m[1]?+m[2]*100:+m[2],t:m[3]||''}:null};
+  const cons=[];let endD=null,endA=null,mi=-1;
+  for(let i=1;i<L.length;i++){const l=L[i];if(l.seg==='MISS'){mi=i;break}const d=legD(i);if(d==null)continue;
+    if(/^RW\d/.test(l.id)&&B){const r=B.rw.find(q=>'RW'+q.id===l.id);const ta=(F.vc[l.id]&&F.vc[l.id].alt)?num(l).a:Math.round((r&&r.te!=null?r.te:(B.e||0))+50);endD=d;endA=ta;continue}
+    if(!/STAR|APP/.test(l.seg))continue;const n=num(l);if(n&&n.a<crz)cons.push({d,a:n.a,t:n.t,i,role:l.role})}
+  if(endD==null&&B){const last=(mi>0?mi:L.length)-1;const d=legD(last);if(d!=null){endD=d;endA=(B.e||0)+50}}
+  const anc=cons.filter(c=>c.t!=='A');if(endD!=null)anc.push({d:endD,a:endA,t:''});
+  const late=x=>{let v=Infinity;for(const c of anc)if(c.d>=x-1e-6)v=Math.min(v,c.a+(c.d-x)*k2);return v};
+  const seq=cons.slice();if(endD!=null)seq.push({d:endD,a:endA,t:'',end:1});
+  const tod=(()=>{const t=seq[0];if(!t)return null;return Math.max(0,t.d-(crz-t.a)/k2)})();
+  const des=x=>{if(tod==null||x<=tod)return Math.min(crz,late(x));let d0=tod,a0=crz;
+    for(const c of seq){if(c.d<=d0)continue;const fl=c.t==='B'?-Infinity:c.a;const at=y=>Math.min(late(y),Math.max(fl,a0-(y-d0)*k2));if(c.d>=x)return at(x);a0=at(c.d);d0=c.d}return Math.min(late(x),a0)};
+  let maA=null;if(mi>0)for(let i=mi;i<L.length;i++){const n=num(L[i]);if(n){maA=Math.max(maA||0,n.a)}}
+  const altAt=x=>{if(endD!=null&&x>endD+0.01)return Math.min(maA||crz,endA+(x-endD)*k1);return Math.max(Math.min(e0,endA!=null?endA:e0),Math.min(crz,e0+x*k1,des(x)))};
+  let flown=0;if(F.pos&&L[F.act]&&L[F.act].pos&&legD(F.act)!=null)flown=Math.max(0,legD(F.act)-gc(F.pos,L[F.act].pos));
+  return {altAt,cons,endD,endA,maA,crz,flown,legD,k1,k2,e0,seq:sp.seq,n:pts.length}}
+function cockpit(){const L=legs();const pl=activePlan();const v=mv(pl);const on=!!(F.pos&&L.length>1&&(F.sim.run||flying()));
+  const o={on,src:F.src,run:!!F.sim.run,radio:Object.assign({},F.radio),rnp:null};if(!on)return o;
+  const P=vPath(L);const rem=remain(L,F.pos);const tas=gsNow();const d=P?P.flown:0;
+  const alt=P?Math.round(P.altAt(d)):null;const vs=P?Math.round((P.altAt(d+0.2)-P.altAt(d))/0.2*tas/60):0;
+  o.alt=alt;o.vs=Math.abs(vs)<50?0:vs;o.tas=Math.round(tas);o.ias=alt!=null?casFromTas(tas,alt):Math.round(tas);o.gs=Math.round(tas);
+  {const w=windNow();if(w){o.wind=w}}
+  o.hdg=F.hdgT!=null?((F.hdgT-v)%360+360)%360:null;
+  const tr=F.turnR||0;o.bank=Math.max(-30,Math.min(30,Math.atan(tas*0.5144*tr*Math.PI/180/9.81)*180/Math.PI));
+  o.pitch=Math.atan(o.vs/(Math.max(30,tas)*101.27))*180/Math.PI;
+  const a=L[F.act];const from=F.dto&&F.dto.i===F.act?F.dto.from:(L[F.act-1]&&L[F.act-1].pos);
+  o.wpt=a?a.id:'';o.dist=rem.to;o.ete=rem.to!=null&&tas>0?rem.to/tas*60:null;o.xtk=rem.xtk;o.rnp=rnpNow(L);
+  o.crs=a&&a.pos&&from?((crs(from,a.pos)-v)%360+360)%360:o.hdg;
+  {const si=spdInfo();o.spdRef=si&&si.v!=null?si.v:o.ias}
+  // FMA（推定）：ピッチ軸 IAS、コレクティブ軸 VS／ALT／VGP（ILS は GS）、ロール軸 LNAV（ILS の最終は LOC）、HDG（ベクター）
+  const fi=L.findIndex(l=>l.role==='FAF');const ils=/^(ILS|LOC|LDA)/.test(appType(pl.proc.app||''));const dF=fi>0&&P?P.legD(fi):null;
+  const inFin=dF!=null&&d>=dF-0.05&&(!P.endD||d<=P.endD+0.01);const inApp=a&&a.seg==='APP';const miss=a&&a.seg==='MISS';
+  o.lat=F.vec&&F.vec.i===F.act?'HDG':(ils&&inFin?'LOC':'LNAV');o.latA=(ils&&inApp&&!inFin)?'LOC':'';o.pit='IAS';
+  if(miss){o.ver='GA';o.verA='';o.altSel=P&&P.maA?P.maA:null}
+  else if(inFin){o.ver=ils?'GS':'VGP';o.verA='';o.altSel=P&&P.maA?P.maA:null}
+  else{const climbing=o.vs>0,desc=o.vs<0;const nxt=P?P.cons.find(c=>c.d>d+0.05):null;
+    o.ver=climbing||desc?'VS':'ALT';o.verA=(climbing||desc)?'ALTA':(inApp&&fi>F.act-1?(ils?'GS':'VGP'):'');
+    o.altSel=climbing?P.crz:(nxt&&nxt.a<=alt?nxt.a:alt)}
+  // 外気温・気圧：到着地（なければ出発地）の METAR から。外気温は 2°C／1000ft で高度分を下げた目安（推定）
+  try{for(const ic of [pl.route.dst,pl.route.dep]){if(!ic)continue;const m=wxFor(ic).metar;if(!m||!m.raw)continue;const t=tempOf(m.raw);const E=ap(ic);if(t!=null&&o.oat==null&&alt!=null)o.oat=Math.round(t-2*(alt-(E?E.e||0:0))/1000);
+    const q=m.raw.match(/\sQ(\d{4})\b/),aa=m.raw.match(/\sA(\d{4})\b/);if(!o.qnh&&(q||aa))o.qnh=(aa?(+aa[1]/100):(+q[1]/33.8639)).toFixed(2)+' IN';if(o.oat!=null&&o.qnh)break}}catch(e){}
+  o.vdev=0;o.src2=ils&&inFin?'LOC':'FMS1';return o}
+window.fmsVPath=()=>vPath(legs());window.fmsCockpit=()=>{try{return cockpit()}catch(e){return {on:false,err:String(e)}}};
 window.fmsOpen=open;window.fmsLegs=()=>legs();window.fmsDbg={entriesFor:(a,b)=>entriesFor(a,b),tick:()=>simTick(),simStop:()=>simStop(),reset:()=>simReset(),PV,PAGES,go,key,X,F:()=>F,draw:()=>mapDraw()};
 function addBtn(){const fb=document.getElementById('fmBtn');if(!fb||document.getElementById('fmsBtn'))return;const b=document.createElement('button');b.className='sub';b.id='fmsBtn';b.type='button';b.innerHTML='<svg class="hic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h3M14 15h2"/></svg><span class="bl">FMS</span>';b.title='FMS エミュレーター（練習・ブリーフィング用）';b.onclick=open;fb.parentNode.insertBefore(b,fb.nextSibling)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addBtn);else addBtn();setTimeout(addBtn,800);
