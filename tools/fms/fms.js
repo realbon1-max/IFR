@@ -188,7 +188,7 @@ function pages(n){F._pages=n;F.pg=((F.pg%n)+n)%n}
 
 /* ---------- ACTIVE FLT PLAN ---------- */
 const flying=()=>F.act>1||F.sim.run||!!F.hs||!!F.dto;
-function gsNow(){return F.src==='GPS'&&F.gpsGs!=null&&F.gpsGs>30?F.gpsGs:(F.sim.gs||+PV.get('tas')||120)}
+function gsNow(){return F.src==='GPS'&&F.gpsGs!=null&&F.gpsGs>30?F.gpsGs:(F.ap&&F.ap.tas&&F.src==='SIM'?F.ap.tas:(F.sim.gs||+PV.get('tas')||120))}
 // 各区間までの残り距離（現在位置から）
 function cumDist(L){const o=[];const p=F.pos;let c=0;for(let i=0;i<L.length;i++){if(i<F.act){o[i]=null;continue}
   if(i===F.act){c=p&&L[i].pos?gc(p,L[i].pos):(L[i].d||0)}else c+=L[i].d||0;o[i]=c}return o}
@@ -1348,11 +1348,12 @@ function remain(L,p){const o={to:null,next:null,tot:null,xtk:null};const l=L[F.a
 let burned=0;
 function simStart(){if(F.src!=='SIM')return;if(!F.pos){const L=legs();if(L[0]&&L[0].pos)F.pos=L[0].pos.slice()}F.sim.run=true;clearInterval(F.sim.timer);F.sim.timer=setInterval(simTick,500)}
 function simStop(){F.sim.run=false;clearInterval(F.sim.timer);F.sim.timer=null}
-function simReset(){simStop();const L=legs();F.pos=L[0]&&L[0].pos?L[0].pos.slice():null;F.act=Math.min(1,Math.max(0,L.length-1));F.dto=null;F.vec=null;F.seqT={};F.hs=null;F.os=null;F.hdgT=null;F.holdExit=false;F.missAct=false;F.altAct=false;F.ofs='';F.ofsW=false;F.fs=null;F.mot=null;F.motSus=null;F.spdLatch=null;F.spdGA=false;F.polar=false;F.cal=null;burned=0;draw()}
+function simReset(){simStop();F.ap=null;const L=legs();F.pos=L[0]&&L[0].pos?L[0].pos.slice():null;F.act=Math.min(1,Math.max(0,L.length-1));F.dto=null;F.vec=null;F.seqT={};F.hs=null;F.os=null;F.hdgT=null;F.holdExit=false;F.missAct=false;F.altAct=false;F.ofs='';F.ofsW=false;F.fs=null;F.mot=null;F.motSus=null;F.spdLatch=null;F.spdGA=false;F.polar=false;F.cal=null;burned=0;draw()}
 function simTick(){const L=legs();if(!F.pos||!L[F.act]||!L[F.act].pos){simStop();draw();return}const _h0=F.hdgT;
   try{rnpChk(L)}catch(e){}
   let tsec=0.5*F.sim.x;const gs=F.mot?motGs(L):gsNow();F.fs=F.fs||{air:0,gnd:0};if(!F.fs.to||F.fs.land){F.fs={to:Date.now(),land:null,air:0,gnd:0}}F.fs.gnd+=gs*tsec/3600;F.fs.air+=(+PV.get('tas')||gs)*tsec/3600;burned+=(+PV.get('ff')||0)/3600*0.5*F.sim.x;
   while(tsec>0){const dt=Math.min(1,tsec);tsec-=dt;const step=gs*dt/3600;
+    if(F.ap){apStep(L,dt);if(F.ap.lat!=='NAV'&&F.ap.lat!=='LOC'){apTurn(dt);F.pos=dest(F.pos,F.hdgT||0,step);continue}}
     if(F.hs){const g=holdOf(L,F.hs.i);if(!g){F.hs=null;continue}const s1=F.hs.s+step;
       if(s1>=g.per&&F.holdExit){F.pos=L[F.hs.i].pos.slice();F.hdgT=crs(g.P(g.per-0.05),g.P(0));delete F.holds[L[F.hs.i].id];saveF();F.hs=null;F.holdExit=false;if(!advance(L))break;continue}
       F.hs.s=s1%g.per;F.pos=g.P(F.hs.s);F.hdgT=crs(F.pos,g.P(F.hs.s+0.05));continue}
@@ -1655,6 +1656,68 @@ function vPath(L){const sp=staticPath(L);if(!sp||sp.pts.length<2)return null;con
   const altAt=x=>{if(endD!=null&&x>endD+0.01)return Math.min(maA||crz,endA+(x-endD)*k1);return Math.max(Math.min(e0,endA!=null?endA:e0),Math.min(crz,e0+x*k1,des(x)))};
   let flown=0;if(F.pos&&L[F.act]&&L[F.act].pos&&legD(F.act)!=null)flown=Math.max(0,legD(F.act)-gc(F.pos,L[F.act].pos));
   return {altAt,cons,endD,endA,maA,crz,flown,legD,k1,k2,e0,seq:sp.seq,n:pts.length}}
+/* ---------- AFCS ガイダンスパネル（IFR のモード：STBY・HDG・NAV・VNAV・IAS・VS・ALT・ALTA・APP・DCL）----------
+   パネルを初めて押したとき、そのときの表示（VNAV・APP で計画どおり）から引き継ぐ。以後、高度・昇降率・速度は状態として積分する。
+   モードの名前・切り替えの条件は FMS パイロットガイド 9 章（VNAV・VGP・VGP DCL）。書いていない所（ALT・VS・ALTA の昇降率など）は推定。 */
+const casS=a=>Math.pow(1-6.8756e-6*(a||0),4.2559);
+const tasFromCas=(c,a)=>c/Math.sqrt(casS(a));
+function apInit(){if(F.ap)return F.ap;const c=cockpit();if(!c.on)return null;
+  F.ap={alt:c.alt||0,vs:c.vs||0,lat:'NAV',latA:'',ver:c.ver==='VGP'||c.ver==='GS'?c.ver:'VNAV',verA:c.verA==='VGP'||c.verA==='GS'?c.verA:'',pit:'IAS',dcl:0,
+    hdgB:Math.round(c.hdg||0),altSel:c.altSel!=null?c.altSel:Math.round((c.alt||0)/100)*100,altHold:c.alt||0,vsSel:Math.round((c.vs||0)/100)*100,iasSel:c.ias||100,side:'R'};return F.ap}
+function apTurn(dt){const a=F.ap;const tgt=a.lat==='HDG'?(a.hdgB+mv(activePlan())+360)%360:(F.hdgT||0);const cur=F.hdgT||0;const e=((tgt-cur+540)%360)-180;const r=Math.max(-3*dt,Math.min(3*dt,e));F.hdgT=(cur+r+360)%360}
+function apArmOk(L){const pl=activePlan();if(!pl.proc.app)return 'NO APPROACH';const a=L[F.act];const fi=L.findIndex(l=>l.role==='FAF');if(fi<0)return 'NO FAF';
+  const rem=remain(L,F.pos);if(rem.tot!=null&&rem.tot>30)return 'NOT WITHIN 30NM';return ''}
+function apKey(k){if(!apInit())return 'FMS の飛行中（シミュレーター）だけ使えます';const a=F.ap;const L=legs();const pl=activePlan();const ils=/^(ILS|LOC|LDA)/.test(appType(pl.proc.app||''));
+  const vgpOff=()=>{if(a.ver==='VGP'||a.ver==='GS'){a.ver='VS';a.vsSel=Math.round(a.vs/100)*100}};
+  switch(k){
+    case 'STBY':Object.assign(a,{lat:'',latA:'',ver:'',verA:'',pit:'',dcl:0});return 'STBY：上位モードを全部解除';
+    case 'HDG':if(a.lat==='HDG'){a.lat='';return 'HDG 解除'}vgpOff();a.lat='HDG';if(a.hdgB==null)a.hdgB=Math.round(((F.hdgT||0)-mv(pl)+360)%360);return '';
+    case 'NAV':if(a.lat==='NAV'||a.lat==='LOC'){a.lat='';a.latA='';return 'NAV 解除'}vgpOff();a.lat='NAV';a.latA='';return '';
+    case 'VNAV':if(a.ver==='VNAV'){a.ver='';return 'VNAV 解除'}if(a.lat!=='NAV')return 'VNAV は LNAV（NAV）を入れてから';a.ver='VNAV';a.verA=a.verA==='ALTA'?'':a.verA;return '';
+    case 'IAS':if(a.pit==='IAS'){a.pit='';a.dcl=0;return 'IAS 解除'}a.pit='IAS';a.iasSel=Math.round(casFromTas(gsNow(),a.alt));if(a.dcl===2)a.dcl=0;return '';
+    case 'VS':if(a.ver==='VS'){a.ver='';a.verA=a.verA==='ALTA'?'':a.verA;return 'VS 解除'}a.ver='VS';a.vsSel=Math.round(a.vs/100)*100;if(Math.abs(a.altSel-a.alt)>50)a.verA='ALTA';return '';
+    case 'ALT':if(a.ver==='ALT'){a.ver='';return 'ALT 解除'}a.ver='ALT';a.altHold=Math.round(a.alt);if(a.verA==='ALTA')a.verA='';return '';
+    case 'ALTA':if(a.ver==='ALTA'||a.verA==='ALTA'){if(a.ver==='ALTA')a.ver='';a.verA=a.verA==='ALTA'?'':a.verA;return 'ALTA 解除'}if(Math.abs(a.altSel-a.alt)<=50)return '選択高度が今の高度と同じです';
+      if(a.ver==='VS'&&Math.sign(a.vsSel)===Math.sign(a.altSel-a.alt))a.verA='ALTA';else{vgpOff();a.ver='ALTA'}if(a.dcl===2)a.dcl=0;return '';
+    case 'APP':{if(a.verA==='VGP'||a.verA==='GS'||a.ver==='VGP'||a.ver==='GS'){if(a.ver==='VGP'||a.ver==='GS'){a.ver='VS';a.vsSel=Math.round(a.vs/100)*100}a.verA='';a.latA='';a.dcl=0;return 'APP 解除'}
+      const e=apArmOk(L);if(e){msg(ils?'GS UNAVAILABLE':'VGP UNAVAILABLE');return (ils?'GS':'VGP')+' を入れられません（'+e+'）'}a.verA=ils?'GS':'VGP';if(ils&&a.lat!=='LOC')a.latA='LOC';if(a.lat!=='NAV'&&a.lat!=='LOC'&&!ils)a.latA='LNAV';return ''}
+    case 'DCL':{if(a.dcl){a.dcl=0;return 'DCL 解除'}if(ils)return 'DCL は FMS の進入（VGP）だけ';const e=apArmOk(L);if(e){msg('VGP UNAVAILABLE');return 'DCL を入れられません（'+e+'）'}
+      a.verA=a.ver==='VGP'?'':'VGP';if(a.lat!=='NAV'){a.lat='HDG';a.latA='LNAV'}a.pit='IAS';a.iasSel=Math.round(casFromTas(gsNow(),a.alt));a.dcl=a.ver==='VGP'?2:1;return PV.get('app')&&PV.get('appf')?'':'DCL：APPROACH SPEED の INIT SPEED・FINAL SPEED が入っていないので、速度は今のまま'}
+    case 'PFD':a.side=a.side==='R'?'L':'R';return '';}
+  return k+'：このエミュレーターでは未対応（IFR のモードだけ）'}
+function apSet(f,dv){if(!apInit())return;const a=F.ap;const pl=activePlan();
+  if(f==='hdg'){a.hdgB=dv==='sync'?Math.round(((F.hdgT||0)-mv(pl)+360)%360):((Math.round(a.hdgB+dv)-1+360)%360)+1}
+  else if(f==='alt'){a.altSel=dv==='sync'?Math.round(a.alt/100)*100:Math.max(0,Math.min(20000,a.altSel+dv));if(a.ver==='VS'&&Math.abs(a.altSel-a.alt)>50&&Math.sign(a.vsSel)===Math.sign(a.altSel-a.alt))a.verA='ALTA'}
+  else if(f==='vs'){a.vsSel=dv==='sync'?Math.round(a.vs/100)*100:Math.max(-3000,Math.min(3000,a.vsSel+dv))}
+  else if(f==='ias'){a.iasSel=dv==='sync'?Math.round(casFromTas(gsNow(),a.alt)):Math.max(40,Math.min(165,a.iasSel+dv))}}
+function apStep(L,dt){const a=F.ap;const P=vPath(L);const d=P?P.flown:0;const gs=gsNow();const pa=P?P.altAt(d):a.alt;const slope=P?(P.altAt(d+0.2)-pa)/0.2*gs/60:0;const roc=+S.perf.roc||1000;
+  const fi=L.findIndex(l=>l.role==='FAF');const dF=fi>0&&P?P.legD(fi):null;const pl=activePlan();const ils=/^(ILS|LOC|LDA)/.test(appType(pl.proc.app||''));
+  const cl=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));let vc=0;
+  // VGP・GS の捕捉：LNAV（LOC）中、FAF が次の地点か FAF まで 5NM 以内、パスが下りてきて機体の高さになったら
+  if((a.verA==='VGP'||a.verA==='GS')&&(a.lat==='NAV'||a.lat==='LOC')&&dF!=null&&(F.act>=fi||dF-d<5)&&pa<=a.alt+20&&pa>=a.alt-150&&slope<0){a.ver=a.verA;a.verA='';if(a.dcl===1)a.dcl=2}
+  if(a.latA==='LOC'&&dF!=null&&(F.act>=fi||dF-d<5)){a.lat='LOC';a.latA=''}
+  if(a.latA==='LNAV'&&a.lat==='HDG'&&dF!=null&&(F.act>=fi-1||dF-d<8)){a.lat='NAV';a.latA=''}
+  switch(a.ver){
+    case 'ALT':vc=cl((a.altHold-a.alt)*2,-500,500);break;
+    case 'VS':vc=a.vsSel;break;
+    case 'ALTA':vc=cl((a.altSel-a.alt)*2,-1000,1000);break;
+    // VNAV：上昇は選択高度まで（VFLCH）、降下はパスに乗ってから選択高度まで（VPATH）。パスより下ならパスが来るまで水平（VALT。「できるだけ高く」）
+    case 'VNAV':{let t,sl=0;if(slope>0){t=Math.min(pa,a.altSel);sl=t===pa?slope:0}else if(pa<a.alt-20){t=Math.min(a.alt,Math.max(pa,a.altSel));sl=t===pa?slope:0}else t=a.alt+(pa>a.alt&&slope===0?Math.min(pa,a.altSel)-a.alt:0);vc=cl(sl+(t-a.alt)*3,-1500,roc);break}
+    case 'VGP':case 'GS':vc=cl(slope+(pa-a.alt)*3,-1500,500);break;
+    default:vc=0}
+  // ALTA：選択高度に近づいたら ALT（捕捉）
+  if((a.ver==='ALTA'||(a.verA==='ALTA'&&a.ver==='VS'))&&Math.abs(a.altSel-a.alt)<Math.max(30,Math.abs(a.vs)/10)){a.ver='ALT';a.altHold=a.altSel;a.verA=''}
+  a.vs+=cl(vc-a.vs,-300*dt,300*dt);a.alt+=a.vs*dt/60;
+  // 速度：IAS（DCL のときは INIT SPEED → FINAL SPEED、0.8kt/秒）
+  let tc=null;if(a.pit==='IAS'){tc=a.iasSel;if(a.dcl===2){const iv=+PV.get('app')||a.iasSel,fv=+PV.get('appf')||iv,fd=+(PV.get('appfd')||0.5);const rem=remain(L,F.pos);const togo=rem.tot!=null?rem.tot:99;
+      const dd=(iv+fv)/2*((iv-fv)/0.8)/3600;tc=togo<=fd+dd?fv+(iv-fv)*Math.max(0,(togo-fd)/Math.max(dd,0.01)):iv;a.dclT=Math.round(tc)}}
+  if(tc!=null){const cur=casFromTas(gsNow(),a.alt);const rate=a.dcl===2?0.8:1.5;const nc=cur+cl(tc-cur,-rate*dt,rate*dt);a.tas=Math.round(tasFromCas(nc,a.alt)*10)/10}}
+function apFill(o,L,P,d,ils,inFin){const a=F.ap;o.alt=Math.round(a.alt);o.vs=Math.abs(a.vs)<50?0:Math.round(a.vs);o.ias=casFromTas(gsNow(),a.alt);o.pitch=Math.atan(o.vs/(Math.max(30,gsNow())*101.27))*180/Math.PI;
+  const v=a.ver==='VNAV'?(o.vs>100?'VFLCH':o.vs<-100?'VPATH':'VALT'):a.ver;o.ver=v||'';o.verA=a.verA||'';o.lat=a.lat==='NAV'?'LNAV':(a.lat||'');o.latA=a.latA||'';o.pit=a.dcl===2?'DCL':(a.pit||'');
+  if(a.dcl===1)o.verA=(o.verA?o.verA+' ':'')+'DCL';o.altSel=a.altSel;o.hdgB=a.hdgB;o.vsSel=a.ver==='VS'?a.vsSel:null;o.spdRef=a.pit==='IAS'?(a.dcl===2&&a.dclT?a.dclT:a.iasSel):null;o.side=a.side;o.ap=1;
+  o.panel={lat:a.lat==='LOC'?'APP':a.lat,ver:a.ver==='VGP'||a.ver==='GS'?'APP':a.ver,app:!!(a.verA==='VGP'||a.verA==='GS'||a.ver==='VGP'||a.ver==='GS'||a.latA==='LOC'||a.lat==='LOC'),ias:a.pit==='IAS',dcl:!!a.dcl,altaA:a.verA==='ALTA'};
+  if(P&&(a.ver==='VGP'||a.ver==='GS'||a.verA==='VGP'||a.verA==='GS')){o.vdev=Math.round(a.alt-P.altAt(d))}
+  if(a.ver==='ALT'||a.ver==='VS'||a.ver==='ALTA'||a.ver===''){/* VNAV 以外：計画の縦断面からの高さの差は出さない */}}
 function cockpit(){const L=legs();const pl=activePlan();const v=mv(pl);const on=!!(F.pos&&L.length>1&&(F.sim.run||flying()));
   const o={on,src:F.src,run:!!F.sim.run,radio:Object.assign({},F.radio),rnp:null};if(!on)return o;
   const P=vPath(L);const rem=remain(L,F.pos);const tas=gsNow();const d=P?P.flown:0;
@@ -1672,16 +1735,19 @@ function cockpit(){const L=legs();const pl=activePlan();const v=mv(pl);const on=
   const fi=L.findIndex(l=>l.role==='FAF');const ils=/^(ILS|LOC|LDA)/.test(appType(pl.proc.app||''));const dF=fi>0&&P?P.legD(fi):null;
   const inFin=dF!=null&&d>=dF-0.05&&(!P.endD||d<=P.endD+0.01);const inApp=a&&a.seg==='APP';const miss=a&&a.seg==='MISS';
   o.lat=F.vec&&F.vec.i===F.act?'HDG':(ils&&inFin?'LOC':'LNAV');o.latA=(ils&&inApp&&!inFin)?'LOC':'';o.pit='IAS';
+  // パネルを触っていないとき：VNAV と APP を入れて計画どおり飛んでいるものとして表示（VFLCH 上昇・VPATH 降下・VALT 水平。マニュアル 9 章）
   if(miss){o.ver='GA';o.verA='';o.altSel=P&&P.maA?P.maA:null}
   else if(inFin){o.ver=ils?'GS':'VGP';o.verA='';o.altSel=P&&P.maA?P.maA:null}
   else{const climbing=o.vs>0,desc=o.vs<0;const nxt=P?P.cons.find(c=>c.d>d+0.05):null;
-    o.ver=climbing||desc?'VS':'ALT';o.verA=(climbing||desc)?'ALTA':(inApp&&fi>F.act-1?(ils?'GS':'VGP'):'');
+    o.ver=climbing?'VFLCH':desc?'VPATH':'VALT';o.verA=inApp&&fi>F.act-1?(ils?'GS':'VGP'):'';
     o.altSel=climbing?P.crz:(nxt&&nxt.a<=alt?nxt.a:alt)}
+  o.panel={lat:'NAV',ver:'VNAV',app:!!o.verA||inFin,ias:true};
+  if(F.ap)apFill(o,L,P,d,ils,inFin);
   // 外気温・気圧：到着地（なければ出発地）の METAR から。外気温は 2°C／1000ft で高度分を下げた目安（推定）
   try{for(const ic of [pl.route.dst,pl.route.dep]){if(!ic)continue;const m=wxFor(ic).metar;if(!m||!m.raw)continue;const t=tempOf(m.raw);const E=ap(ic);if(t!=null&&o.oat==null&&alt!=null)o.oat=Math.round(t-2*(alt-(E?E.e||0:0))/1000);
     const q=m.raw.match(/\sQ(\d{4})\b/),aa=m.raw.match(/\sA(\d{4})\b/);if(!o.qnh&&(q||aa))o.qnh=(aa?(+aa[1]/100):(+q[1]/33.8639)).toFixed(2)+' IN';if(o.oat!=null&&o.qnh)break}}catch(e){}
-  o.vdev=0;o.src2=ils&&inFin?'LOC':'FMS1';return o}
-window.fmsVPath=()=>vPath(legs());window.fmsCockpit=()=>{try{return cockpit()}catch(e){return {on:false,err:String(e)}}};
+  if(o.vdev==null)o.vdev=0;o.src2=(F.ap?F.ap.lat==='LOC':(ils&&inFin))?'LOC':'FMS1';return o}
+window.fmsVPath=()=>vPath(legs());window.fmsAp=k=>{try{const r=apKey(k);draw();return r}catch(e){return String(e)}};window.fmsApSet=(f,v)=>{try{apSet(f,v)}catch(e){}};window.fmsApState=()=>F.ap;window.fmsCockpit=()=>{try{return cockpit()}catch(e){return {on:false,err:String(e)}}};
 window.fmsOpen=open;window.fmsLegs=()=>legs();window.fmsDbg={entriesFor:(a,b)=>entriesFor(a,b),tick:()=>simTick(),simStop:()=>simStop(),reset:()=>simReset(),PV,PAGES,go,key,X,F:()=>F,draw:()=>mapDraw()};
 function addBtn(){const fb=document.getElementById('fmBtn');if(!fb||document.getElementById('fmsBtn'))return;const b=document.createElement('button');b.className='sub';b.id='fmsBtn';b.type='button';b.innerHTML='<svg class="hic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h3M14 15h2"/></svg><span class="bl">FMS</span>';b.title='FMS エミュレーター（練習・ブリーフィング用）';b.onclick=open;fb.parentNode.insertBefore(b,fb.nextSibling)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addBtn);else addBtn();setTimeout(addBtn,800);
