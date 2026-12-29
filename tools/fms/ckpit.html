@@ -53,63 +53,103 @@ function fma(d,s){s.push('<rect x="0" y="0" width="'+W+'" height="70" fill="#000
   s.push(T(585,52,d.lat||'',{c:C.g,s:38}));if(d.latA)s.push(T(720,52,d.latA,{c:C.w,s:30}));
   // 選択高度：50ft 単位。シアン、ALTA のときマゼンタ（パイロットガイド 5 章）
   if(d.altSel!=null){const a=Math.round(d.altSel/50)*50;const c=d.altaFD?C.m:C.c;s.push(T(938,54,String(Math.floor(a/100)),{c,s:44,a:'end'})+T(940,54,pad(a%100,2),{c,s:30}))}}
-function att(d,s){const X0=140,X1=840,Y0=80,Y1=640;
-  s.push('<defs><clipPath id="ckAtt"><rect x="'+X0+'" y="'+Y0+'" width="'+(X1-X0)+'" height="'+(Y1-Y0)+'"/></clipPath></defs>');
+/* ===== PFD（実機の写真に合わせた形と色：VGP 捕捉時の写真）=====
+   線と文字はクリーム色、テープは灰色。速度・高度は回るドラムの数字、昇降率計は左の一点から放射状の目盛り、
+   バンク目盛りは 10・20・30・45（三角）・60、上に固定の三角とロールポインター・すべり計。自機は L 字の翼、FD はマゼンタの十字。 */
+const CR='#EBDDB8',TG='#4b4946',VG='#57585b';
+function att(d,s){const X0=140,X1=850,Y0=80,Y1=640;
+  s.push('<defs><clipPath id="ckAtt"><rect x="'+X0+'" y="'+Y0+'" width="'+(X1-X0)+'" height="'+(Y1-Y0)+'"/></clipPath><clipPath id="ckWin"><rect x="'+(ACX-215)+'" y="'+(ACY-250)+'" width="430" height="530" rx="70"/></clipPath></defs>');
   if(d.mode!=='SIM'){s.push('<rect x="'+X0+'" y="'+Y0+'" width="'+(X1-X0)+'" height="'+(Y1-Y0)+'" fill="#1b1d20"/>');
     s.push('<rect x="'+(ACX-70)+'" y="'+(ACY-30)+'" width="140" height="56" fill="none" stroke="'+C.r+'" stroke-width="4"/>'+T(ACX,ACY+12,'ATT',{c:C.r,s:40,a:'middle'}));
     s.push(T(ACX,ACY+80,d.mode==='GPS'?'GPS のみ：姿勢は出ません':'データなし',{c:C.gr,s:24,a:'middle'}));return}
-  const b=CK.bank,pp=d.pitch*PPD;
-  s.push('<g clip-path="url(#ckAtt)"><g transform="rotate('+(-b).toFixed(2)+' '+ACX+' '+ACY+') translate(0 '+pp.toFixed(1)+')">');
-  s.push('<rect x="-600" y="-1500" width="2200" height="'+(1500+ACY)+'" fill="'+C.sky+'"/><rect x="-600" y="'+ACY+'" width="2200" height="1600" fill="'+C.gnd+'"/>');
-  s.push('<line x1="-600" y1="'+ACY+'" x2="1600" y2="'+ACY+'" stroke="#fff" stroke-width="3"/>');
-  for(let p=-30;p<=30;p+=5){if(!p)continue;const y=ACY-p*PPD;const w=p%10===0?110:50;s.push('<line x1="'+(ACX-w/2)+'" y1="'+y+'" x2="'+(ACX+w/2)+'" y2="'+y+'" stroke="#fff" stroke-width="3"/>');
-    if(p%10===0){const t=Math.abs(p);s.push(T(ACX-w/2-10,y+10,t,{s:28,a:'end'})+T(ACX+w/2+10,y+10,t,{s:28}))}}
+  const b=CK.bank,pp=d.pitch*PPD,rot='rotate('+(-b).toFixed(2)+' '+ACX+' '+ACY+') translate(0 '+pp.toFixed(1)+')';
+  const hz=(sky,gnd)=>'<rect x="-700" y="-1600" width="2400" height="'+(1600+ACY)+'" fill="'+sky+'"/><rect x="-700" y="'+ACY+'" width="2400" height="1700" fill="'+gnd+'"/>';
+  // 外側（濃い色）と中央の角の丸い窓（少し明るい色）
+  s.push('<g clip-path="url(#ckAtt)"><g transform="'+rot+'">'+hz('#1A5FD6','#713F22')+'</g></g>');
+  s.push('<g clip-path="url(#ckWin)"><g transform="'+rot+'">'+hz('#2373E6','#8A5129'));
+  s.push('<line x1="-700" y1="'+ACY+'" x2="1700" y2="'+ACY+'" stroke="'+CR+'" stroke-width="4"/>');
+  for(let p=-30;p<=30;p+=2.5){if(!p)continue;const y=ACY-p*PPD;const w=p%10===0?130:p%5===0?70:26;const sw=p%10===0?4:p%5===0?4:5;
+    s.push('<line x1="'+(ACX-w/2)+'" y1="'+y+'" x2="'+(ACX+w/2)+'" y2="'+y+'" stroke="'+CR+'" stroke-width="'+sw+'" stroke-linecap="round"/>');
+    if(p%10===0){const t=Math.abs(p);s.push(T(ACX-w/2-6,y+11,t,{c:CR,s:30,a:'end'})+T(ACX+w/2+6,y+11,t,{c:CR,s:30}))}}
   s.push('</g></g>');
-  // バンクの目盛り
-  const R=200;let arc='';[-60,-45,-30,-20,-10,10,20,30,45,60].forEach(a=>{const r=a*Math.PI/180,l=Math.abs(a)%30===0?26:14;const x1=ACX+R*Math.sin(r),y1=ACY-R*Math.cos(r),x2=ACX+(R+l)*Math.sin(r),y2=ACY-(R+l)*Math.cos(r);arc+='<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="#fff" stroke-width="3"/>'});
-  s.push(arc+'<path d="M'+ACX+' '+(ACY-R)+'l-14 -24h28z" fill="#fff"/>');
-  s.push('<g transform="rotate('+(-b).toFixed(2)+' '+ACX+' '+ACY+')"><path d="M'+ACX+' '+(ACY-R+2)+'l-16 26h32z" fill="'+C.y+'" stroke="#000" stroke-width="1.5"/></g>');
-  // フライトディレクター（マゼンタ）と自機の記号
-  s.push('<line x1="'+(ACX-110)+'" y1="'+ACY+'" x2="'+(ACX+110)+'" y2="'+ACY+'" stroke="'+C.m+'" stroke-width="9"/><line x1="'+ACX+'" y1="'+(ACY-90)+'" x2="'+ACX+'" y2="'+(ACY+90)+'" stroke="'+C.m+'" stroke-width="9"/>');
-  s.push('<path d="M'+(ACX-210)+' '+(ACY-6)+'h90v34h-16v-22h-74z M'+(ACX+210)+' '+(ACY-6)+'h-90v34h16v-22h74z" fill="#000" stroke="#fff" stroke-width="3"/><rect x="'+(ACX-7)+'" y="'+(ACY-7)+'" width="14" height="14" fill="#fff" stroke="#000"/>')}
-function spdTape(d,s){const x0=20,x1=135,y0=80,y1=640,cy=ACY;const v=d.mode==='SIM'?d.ias:d.mode==='GPS'?d.gs:null;
-  s.push('<rect x="'+x0+'" y="'+y0+'" width="'+(x1-x0)+'" height="'+(y1-y0)+'" fill="#000"/>');
-  if(v!=null){let t='';const lo=Math.floor((v-22)/10)*10,hi=v+24;for(let k=Math.max(0,lo);k<=hi;k+=5){const y=cy-(k-v)*12;if(y<y0+10||y>y1-10)continue;t+='<line x1="'+(x1-(k%10?14:24))+'" y1="'+y+'" x2="'+x1+'" y2="'+y+'" stroke="#fff" stroke-width="3"/>';if(k%10===0)t+=T(x1-30,y+10,k,{s:28,a:'end'})}
-    s.push('<g clip-path="url(#ckAtt2)">'+t+'</g>');
-    if(d.mode==='SIM'&&d.spdRef!=null){const y=cy-(d.spdRef-v)*12;if(y>y0&&y<y1)s.push('<path d="M'+(x1+2)+' '+(y-14)+'h12v28h-12l10-14z" fill="none" stroke="'+C.m+'" stroke-width="4"/>')}}
-  s.push('<path d="M'+(x0)+' '+(cy-30)+'h'+(x1-x0-8)+'l18 30-18 30h-'+(x1-x0-8)+'z" fill="#000" stroke="#fff" stroke-width="3"/>');
-  s.push(T(x1-12,cy+15,v!=null?pad(v,3):'---',{c:v!=null?C.g:C.r,s:44,a:'end'}));
-  s.push('<rect x="'+x0+'" y="648" width="140" height="40" fill="#000" stroke="#fff" stroke-width="2"/>'+T(x0+8,679,'GS '+(d.gs!=null?pad(d.gs,3):'---'),{c:C.g,s:28}));
+  // 外側の水平線（窓の外）
+  s.push('<g clip-path="url(#ckAtt)"><g transform="'+rot+'"><line x1="-700" y1="'+ACY+'" x2="1700" y2="'+ACY+'" stroke="'+CR+'" stroke-width="4"/></g></g>');
+  // バンク目盛り：10・20（短）、30（長）、45（三角）、60（短）。上に固定の三角（0°）
+  const R=215;let arc='';[-60,-45,-30,-20,-10,10,20,30,45,60].forEach(a=>{const r=a*Math.PI/180;const sx=Math.sin(r),cy2=Math.cos(r);
+    if(Math.abs(a)===45){const px=ACX+(R+6)*sx,py=ACY-(R+6)*cy2;arc+='<path d="M'+px.toFixed(1)+' '+py.toFixed(1)+'l-11 -22h22z" fill="'+CR+'" transform="rotate('+a+' '+px.toFixed(1)+' '+py.toFixed(1)+')"/>';return}
+    const l=Math.abs(a)===30?30:16;arc+='<line x1="'+(ACX+R*sx).toFixed(1)+'" y1="'+(ACY-R*cy2).toFixed(1)+'" x2="'+(ACX+(R+l)*sx).toFixed(1)+'" y2="'+(ACY-(R+l)*cy2).toFixed(1)+'" stroke="'+CR+'" stroke-width="5" stroke-linecap="round"/>'});
+  s.push(arc+'<path d="M'+(ACX-20)+' '+(ACY-R-34)+'h40l-20 32z" fill="'+CR+'"/>');
+  // ロールポインター（上向きの三角）とすべり計（台形）
+  s.push('<g transform="rotate('+(-b).toFixed(2)+' '+ACX+' '+ACY+')"><path d="M'+ACX+' '+(ACY-R+2)+'l-20 30h40z" fill="'+CR+'"/><rect x="'+(ACX-24)+'" y="'+(ACY-R+36)+'" width="48" height="12" fill="'+CR+'"/></g>');
+  // FD（マゼンタの十字）
+  s.push('<line x1="'+(ACX-215)+'" y1="'+ACY+'" x2="'+(ACX+215)+'" y2="'+ACY+'" stroke="'+C.m+'" stroke-width="11" stroke-linecap="round"/><line x1="'+ACX+'" y1="'+(ACY-200)+'" x2="'+ACX+'" y2="'+(ACY+200)+'" stroke="'+C.m+'" stroke-width="10"/>');
+  // 自機：L 字の翼と中央の四角（クリーム、黒の縁）
+  s.push('<path d="M'+(ACX-230)+' '+(ACY-8)+'h115v40h-22v-24h-93z M'+(ACX+230)+' '+(ACY-8)+'h-115v40h22v-24h93z" fill="'+CR+'" stroke="#000" stroke-width="3"/><rect x="'+(ACX-8)+'" y="'+(ACY-8)+'" width="16" height="16" fill="'+CR+'" stroke="#000" stroke-width="2"/>');
+  // コレクティブのキュー（3 キューの FD。パイロットガイド 5 章）：マゼンタの白抜き三角（基準）2 つの間を、指令で上下（指令の大きさは推定）
+  if(d.cue!=null){const cx2=196,yc=ACY-Math.max(-1,Math.min(1,d.cue))*150;s.push('<path d="M'+(cx2+6)+' '+(ACY-58)+'h32l-16 28z M'+(cx2+6)+' '+(ACY+58)+'h32l-16 -28z" fill="none" stroke="'+C.m+'" stroke-width="4"/>'+
+    '<path d="M'+(cx2-22)+' '+(yc-4).toFixed(1)+'h26v-12h40v34h-40v-8h-26z" fill="'+CR+'" stroke="#000" stroke-width="2"/>')}}
+// 回るドラムの数字：v を step 刻みで、上に大きい値・下に小さい値（窓の中で連続して動く）
+function drum(x,y,h,v,step,wd,fs){const base=Math.floor(v/step)*step,fr=(v-base)/step;let t='';for(let k=-2;k<=2;k++){const val=base+k*step;if(val<0)continue;const yy=y+(fr-k)*h;const M=step===1?10:100;t+=T(x,yy.toFixed(1),pad(((val%M)+M)%M,wd),{c:C.g,s:fs,a:'middle'})}return t}
+function spdTape(d,s){const x0=20,x1=135,y0=80,y1=640,cy=ACY;const v=d.mode==='SIM'?d.ias:d.mode==='GPS'?d.gs:null;const K=7;
+  s.push('<defs><clipPath id="ckSpd"><rect x="'+x0+'" y="'+y0+'" width="'+(x1-x0+4)+'" height="'+(y1-y0)+'"/></clipPath><clipPath id="ckSdr"><rect x="86" y="'+(cy-50)+'" width="40" height="100"/></clipPath></defs>');
+  s.push('<rect x="'+x0+'" y="'+y0+'" width="'+(x1-x0)+'" height="'+(y1-y0)+'" fill="'+TG+'"/><line x1="'+x1+'" y1="'+y0+'" x2="'+x1+'" y2="'+y1+'" stroke="'+CR+'" stroke-width="4"/>');
+  if(v!=null){let t='';for(let k=Math.max(0,Math.floor((v-45)/10)*10);k<=v+45;k+=10){const y=cy-(k-v)*K;if(y<y0+6||y>y1-6)continue;t+='<line x1="'+(x1-26)+'" y1="'+y+'" x2="'+x1+'" y2="'+y+'" stroke="'+CR+'" stroke-width="4"/>'+T(x1-32,y+11,pad(k,k<100?2:3),{c:CR,s:30,a:'end'})}
+    s.push('<g clip-path="url(#ckSpd)">'+t+'</g>');
+    // 速度の目標（マゼンタ、切り欠きのある四角）。範囲の外は端に止める
+    if(d.mode==='SIM'&&d.spdRef!=null){const y=Math.max(y0+20,Math.min(y1-20,cy-(d.spdRef-v)*K));s.push('<path d="M'+(x1-16)+' '+(y-22)+'h16v44h-16v-14l8-8-8-8z" fill="'+C.m+'"/>')}}
+  // 今の速度：十字形の箱（十の位まで大きく、一の位はドラム）
+  s.push('<path d="M'+(x0-8)+' '+(cy-30)+'h92v-22h42v32l14 20-14 20v32h-42v-22h-92z" fill="#000" stroke="'+CR+'" stroke-width="3"/>');
+  if(v!=null){const vv=Math.max(0,v);s.push(T(82,cy+16,Math.floor(vv/10),{c:C.g,s:46,a:'end'})+'<g clip-path="url(#ckSdr)">'+drum(106,cy+16,48,vv,1,1,46)+'</g>')}
+  else s.push(T(70,cy+16,'---',{c:C.r,s:40,a:'middle'}));
+  s.push('<rect x="'+x0+'" y="648" width="140" height="40" fill="#000" stroke="'+CR+'" stroke-width="2"/>'+T(x0+8,679,'GS '+(d.gs!=null?pad(d.gs,3):'---'),{c:C.g,s:28}));
   if(d.mode==='GPS')s.push(T((x0+x1)/2,y0+30,'GS',{c:C.c,s:26,a:'middle'}))}
-function altTape(d,s){const x0=870,x1=995,y0=80,y1=640,cy=ACY;const v=d.alt;const sim=d.mode==='SIM';
-  s.push('<rect x="'+x0+'" y="'+y0+'" width="'+(x1-x0)+'" height="'+(y1-y0)+'" fill="#000"/>');
-  if(v!=null){let t='';const st=100,pp=0.55;const lo=Math.floor((v-500)/st)*st,hi=v+520;for(let k=lo;k<=hi;k+=st){const y=cy-(k-v)*pp;if(y<y0+8||y>y1-8)continue;t+='<line x1="'+x0+'" y1="'+y+'" x2="'+(x0+(k%500?16:28))+'" y2="'+y+'" stroke="#fff" stroke-width="3"/>';if(k%500===0)t+=T(x0+36,y+10,k,{s:28})}
-    s.push(t);
-    // 選択高度の目盛り：シアン、ALTA（高度の捕捉）のときマゼンタ（パイロットガイド 5 章）
-    if(sim&&d.altSel!=null){const y=cy-(d.altSel-v)*pp;const yy=Math.max(y0+20,Math.min(y1-20,y));s.push('<path d="M'+(x0-2)+' '+(yy-18)+'h14v10l-8 8 8 8v10h-14z" fill="'+(d.altaFD?C.m:C.c)+'"/>')}
-    // ALT（高度保持）の基準：小さいマゼンタの目盛り
-    if(sim&&d.altRef!=null){const y=cy-(d.altRef-v)*pp;if(y>y0&&y<y1)s.push('<path d="M'+(x0+2)+' '+(y-11)+'h9v6l-5 5 5 5v6h-9z" fill="'+C.m+'"/>')}}
-  s.push('<path d="M'+(x0-18)+' '+cy+'l18 -30h'+(x1-x0)+'v60h-'+(x1-x0)+'z" fill="#000" stroke="#fff" stroke-width="3"/>');
-  if(v!=null){const hh=Math.floor(Math.abs(v)/100),tt=Math.abs(v)%100;s.push(T(x0+70,cy+16,(v<0?'-':'')+hh,{c:C.g,s:46,a:'end'})+T(x0+72,cy+12,pad(Math.round(tt/20)*20%100,2),{c:C.g,s:32}))}
+function altTape(d,s){const x0=870,x1=995,y0=80,y1=640,cy=ACY;const v=d.alt;const sim=d.mode==='SIM';const K=0.42;
+  s.push('<defs><clipPath id="ckAlt"><rect x="'+(x0-4)+'" y="'+y0+'" width="'+(x1-x0+8)+'" height="'+(y1-y0)+'"/></clipPath><clipPath id="ckAdr"><rect x="955" y="'+(cy-46)+'" width="46" height="92"/></clipPath></defs>');
+  s.push('<rect x="'+x0+'" y="'+y0+'" width="'+(x1-x0)+'" height="'+(y1-y0)+'" fill="'+TG+'"/><line x1="'+(x0+4)+'" y1="'+y0+'" x2="'+(x0+4)+'" y2="'+y1+'" stroke="'+CR+'" stroke-width="4"/>');
+  if(v!=null){let t='';const lo=Math.floor((v-800)/100)*100,hi=v+800;const Y=k=>cy-(k-v)*K;
+    for(let k=lo;k<=hi;k+=100){t+='<line x1="'+(x0+4)+'" y1="'+Y(k).toFixed(1)+'" x2="'+(x0+26)+'" y2="'+Y(k).toFixed(1)+'" stroke="'+CR+'" stroke-width="4"/>'}
+    // 500ft ごとの「く」の字の二重線と数字
+    const xr=x0+64;let pts=[];for(let k=Math.floor(lo/500)*500;k<=hi+500;k+=500){pts.push([xr,Y(k)+150*K*1.0],[x0+6,Y(k)],[xr,Y(k)-150*K])}
+    for(const off of [0,12]){let dd='';let first=true;for(let k=Math.floor(lo/500)*500-500;k<=hi+500;k+=500){const yk=Y(k);dd+=(first?'M':'L')+(xr+off)+' '+(yk+250*K).toFixed(1)+'L'+(xr+off)+' '+(yk+150*K).toFixed(1)+'L'+(x0+6+off)+' '+yk.toFixed(1)+'L'+(xr+off)+' '+(yk-150*K).toFixed(1)+'L'+(xr+off)+' '+(yk-250*K).toFixed(1);first=false}t+='<path d="'+dd+'" fill="none" stroke="'+CR+'" stroke-width="3"/>'}
+    for(let k=Math.floor(lo/500)*500;k<=hi;k+=500){const y=Y(k);t+=T(x1-6,y+11,k,{c:CR,s:28,a:'end'})}
+    s.push('<g clip-path="url(#ckAlt)">'+t+'</g>');
+    // 選択高度（シアン、切り欠き。ALTA のときマゼンタ）と ALT の基準（マゼンタ）。範囲の外は端に止める
+    if(sim&&d.altSel!=null){const yy=Math.max(y0+26,Math.min(y1-26,Y(d.altSel)));s.push('<path d="M'+(x0-14)+' '+(yy-26)+'h26v18l-12 8 12 8v18h-26z" fill="'+(d.altaFD?C.m:C.c)+'"/>')}
+    if(sim&&d.altRef!=null){const y=Y(d.altRef);if(y>y0&&y<y1)s.push('<rect x="'+(x0-30)+'" y="'+(y-10).toFixed(1)+'" width="14" height="20" fill="'+C.m+'"/>')}}
+  // 今の高度：左に尖った箱（百の位まで大きく）、下二桁は 20ft 刻みのドラム（縦長の窓）
+  s.push('<path d="M'+(x0-22)+' '+cy+'l26 -30h80v-18h48v96h-48v-18h-80z" fill="#000" stroke="'+CR+'" stroke-width="3"/>');
+  if(v!=null){const av=Math.abs(v);s.push(T(952,cy+18,(v<0?'-':'')+Math.floor(av/100),{c:C.g,s:50,a:'end'})+'<g clip-path="url(#ckAdr)">'+drum(978,cy+12,42,av,20,2,30)+'</g>')}
   else s.push(T(x0+60,cy+16,'----',{c:C.r,s:40,a:'middle'}));
-  // 気圧の窓（BARO を回している間と 6 秒は BARO の表示）
-  const baro=d.mode==='GPS'?'GPS ALT':(d.baro!=null?d.baro.toFixed(2)+' IN':(d.qnh||'29.92 IN'));s.push('<rect x="840" y="648" width="155" height="40" fill="#000" stroke="#fff" stroke-width="2"/>'+T(918,679,baro,{c:d.mode==='GPS'?C.c:C.w,s:26,a:'middle'}));
+  const baro=d.mode==='GPS'?'GPS ALT':(d.baro!=null?d.baro.toFixed(2)+' IN':(d.qnh||'29.92 IN'));s.push('<rect x="840" y="648" width="155" height="40" fill="#000" stroke="'+CR+'" stroke-width="2"/>'+T(918,679,baro,{c:d.mode==='GPS'?C.c:CR,s:26,a:'middle'}));
   if(sim&&d.dc&&d.dc.baroChg&&(Date.now()/500|0)%2)s.push('<rect x="880" y="604" width="90" height="32" fill="#fff"/>'+T(925,629,'BARO',{c:'#000',s:24,a:'middle'}))}
-function vsi(d,s){const x0=760,x1=850,y0=110,y1=610,cy=ACY;
-  s.push('<path d="M'+x0+' '+(y0+40)+'l40 -40h50v'+(y1-y0)+'h-50l-40 -40z" fill="#3a3d42" stroke="#555" stroke-width="2"/>');
-  const sc=v=>{const a=Math.min(2,Math.abs(v)/1000);const px=a<=1?a*120:120+(a-1)*90;return cy-Math.sign(v)*px};
-  [500,1000,1500,2000].forEach(k=>[1,-1].forEach(sg=>{const y=sc(k*sg);s.push('<line x1="'+(x1-22)+'" y1="'+y+'" x2="'+(x1-(k%1000?30:40))+'" y2="'+y+'" stroke="#fff" stroke-width="3"/>');if(k%1000===0)s.push(T(x1-12,y+9,k/1000,{s:24,a:'middle'}))}));
-  s.push('<line x1="'+(x1-46)+'" y1="'+cy+'" x2="'+(x1-20)+'" y2="'+cy+'" stroke="#fff" stroke-width="4"/>');
-  // 昇降率の目標：マゼンタ。表示は 1000fpm 以下 50 単位、それより上 100 単位、上下の矢印（パイロットガイド 5 章）
+// 昇降率計：灰色の枠、左の一点から放射状の目盛り（0・500・1000・1500・2000、1・2 の数字）、緑の細い針、昇降率の数字の箱（0 の高さ、左寄り）
+function vsi(d,s){const x0=752,x1=850,y0=110,y1=640,cy=ACY,PX=620;
+  s.push('<path d="M'+(x0+20)+' '+(y0+40)+'l40 -40h'+(x1-x0-60)+'v'+(y1-y0-20)+'h-'+(x1-x0-60)+'l-40 -40z" fill="'+VG+'" stroke="'+CR+'" stroke-width="3"/>');
+  const sc=v=>{const a=Math.min(2,Math.abs(v)/1000);const px=a<=1?a*125:125+(a-1)*95;return cy-Math.sign(v)*px};
+  const ray=(y,r1,r2)=>{const ang=Math.atan2(y-cy,x1-12-PX);return [PX+r1*Math.cos(ang),cy+r1*Math.sin(ang),PX+r2*Math.cos(ang),cy+r2*Math.sin(ang)]};
+  const R2=Math.hypot(x1-12-PX,0);
+  [250,500,750,1000,1500,2000].forEach(k=>[1,-1].forEach(sg=>{const y=sc(k*sg);const L=(Math.hypot(x1-12-PX,y-cy));const big=k%1000===0||k===500;const [a,b,c,e]=ray(y,L-(big?44:22),L);
+    s.push('<line x1="'+a.toFixed(1)+'" y1="'+b.toFixed(1)+'" x2="'+c.toFixed(1)+'" y2="'+e.toFixed(1)+'" stroke="'+CR+'" stroke-width="'+(big?5:4)+'" stroke-linecap="round"/>');if(k%1000===0)s.push(T(x1-26,y+(sg>0?28:-6),k/1000,{c:CR,s:26,a:'middle'}))}));
+  // 昇降率の目標（マゼンタ）：1000fpm 以下 50 単位、それより上 100 単位、上下の矢印
   if(d.mode==='SIM'){if(d.vsSel!=null){const y=sc(d.vsSel);const r=Math.abs(d.vsSel)<=1000?Math.round(Math.abs(d.vsSel)/50)*50:Math.round(Math.abs(d.vsSel)/100)*100;
-      s.push('<path d="M'+(x1-4)+' '+(y-12).toFixed(1)+'h-14v8l6 4-6 4v8h14z" fill="'+C.m+'"/>'+T(x0+34,y0-6,r,{c:C.m,s:26,a:'middle'})+(d.vsSel?'<path d="'+(d.vsSel>0?'M'+(x0+70)+' '+(y0-10)+'l8-14 8 14z':'M'+(x0+70)+' '+(y0-24)+'l8 14 8-14z')+'" fill="'+C.m+'"/>':''))}
+      s.push('<path d="M'+(x1+2)+' '+(y-12).toFixed(1)+'h-14v8l6 4-6 4v8h14z" fill="'+C.m+'"/>'+T(x0+44,y0-8,r,{c:C.m,s:26,a:'middle'})+(d.vsSel?'<path d="'+(d.vsSel>0?'M'+(x0+80)+' '+(y0-12)+'l8-14 8 14z':'M'+(x0+80)+' '+(y0-26)+'l8 14 8-14z')+'" fill="'+C.m+'"/>':''))}
     s.push('<rect data-k="e:vs" x="'+(x0-20)+'" y="'+(y0-30)+'" width="'+(x1-x0+20)+'" height="'+(y1-y0+30)+'" fill="transparent"/>')}
-  if(d.vs!=null){const y=sc(d.vs);s.push('<line x1="'+(x0+6)+'" y1="'+cy+'" x2="'+(x1-24)+'" y2="'+y.toFixed(1)+'" stroke="'+C.g+'" stroke-width="6"/>');
-    if(Math.abs(d.vs)>=100)s.push('<rect x="'+(x0-14)+'" y="'+(cy-22)+'" width="86" height="40" fill="#000" stroke="#fff" stroke-width="2"/>'+T(x0+29,cy+11,Math.round(Math.abs(d.vs)/50)*50,{c:C.g,s:28,a:'middle'}))}
-  // 縦のずれ：VGP はフィート（1 ドット＝75ft。推定）、GS はグライドスロープの角度（1 ドット＝0.35°。推定）
-  if(d.mode==='SIM'&&(d.ver==='VGP'||d.verA==='VGP'||d.ver==='GS'||d.verA==='GS')&&!d.vdevNo){const x=718;[-2,-1,1,2].forEach(k=>s.push('<circle cx="'+x+'" cy="'+(cy+k*60)+'" r="10" fill="none" stroke="#fff" stroke-width="3"/>'));
-    s.push('<rect x="'+(x-14)+'" y="'+(cy-4)+'" width="28" height="8" fill="#fff"/>');const gs=d.ver==='GS'||d.verA==='GS';const dv=Math.max(-2.2,Math.min(2.2,gs&&d.vdevDots!=null?d.vdevDots:(d.vdev||0)/75));const col=gs?C.g:C.m;
-    s.push('<path d="M'+x+' '+(cy+dv*60-16)+'l14 16-14 16-14-16z" fill="'+(d.ver==='VGP'||d.ver==='GS'?col:'none')+'" stroke="'+col+'" stroke-width="3"/>')}}
+  if(d.vs!=null){const y=sc(d.vs);const L=Math.hypot(x1-12-PX,y-cy);const [a,b,c,e]=ray(y,L-82,L-4);const ang=Math.atan2(y-cy,x1-12-PX);const nx=-Math.sin(ang)*5,ny=Math.cos(ang)*5;
+    s.push('<path d="M'+(a+nx).toFixed(1)+' '+(b+ny).toFixed(1)+'L'+c.toFixed(1)+' '+e.toFixed(1)+'L'+(a-nx).toFixed(1)+' '+(b-ny).toFixed(1)+'z" fill="'+C.g+'" stroke="#0a3" stroke-width="1"/>');
+    if(Math.abs(d.vs)>=100)s.push('<rect x="'+(x0+22)+'" y="'+(cy-26)+'" width="76" height="44" fill="#000" stroke="'+CR+'" stroke-width="3"/>'+T(x0+60,cy+9,Math.round(Math.abs(d.vs)/50)*50,{c:C.g,s:30,a:'middle'}))}
+  // 縦のずれの目盛りと針（パイロットガイド 5 章）：真ん中の四角が自機、ドット 2 つずつ。針は先を切った三角で中に種類の文字（V＝VNAV のパス、P＝VGP、I＝ILS の GS）
+  //  右側＝今のナビソースのずれ（FD と結合：コレクティブ軸が VPATH・VGP・GS ならマゼンタ、それ以外シアン）、左側＝予告（VGP を ARM 中。いつもシアン）
+  //  1 ドット：VNAV のパスは 250ft（±1000ft で止まる）、VGP（進入）は 75ft（±300ft）、GS は 75（表 5-8：2 ドット＝0.175DDM。ここではフィートの目安）
+  if(d.mode==='SIM'){const x=718;const gsK=d.ver==='GS'||d.verA==='GS';const vgpA=d.ver==='VGP',vgpArm=d.verA==='VGP'&&!d.vdevNo;const vp=d.vpDev!=null&&!gsK&&!vgpA;
+    if(gsK||vgpA||vgpArm||vp){[-2,-1,1,2].forEach(k=>s.push('<circle cx="'+x+'" cy="'+(cy+k*60)+'" r="10" fill="none" stroke="'+CR+'" stroke-width="4"/>'));s.push('<rect x="'+(x-14)+'" y="'+(cy-8)+'" width="28" height="16" fill="'+CR+'"/>');
+      const bug=(dev,ft,park,side,col,lt)=>{const pk=Math.abs(dev)>=park;
+        const yy=Math.max(cy-150,Math.min(cy+150,cy+(Math.max(-park,Math.min(park,dev))/ft)*60));const dir=side>0?1:-1;const bx=x+side*26;
+        return '<g'+(pk?' opacity=".55"':'')+'><path d="M'+(bx-dir*6)+' '+yy.toFixed(1)+'l'+(dir*14)+' -16h'+(dir*22)+'v32h'+(-dir*22)+'z" fill="'+col+'" stroke="#000" stroke-width="1.5"/>'+T(bx+dir*20,yy+8,lt,{c:'#000',s:20,a:'middle'})+'</g>'};
+      // ずれは「自機がパスより上なら針は下」：dev＝自機の高さ−パス
+      if(gsK)s.push(bug(d.vdevDots!=null?d.vdevDots*75:(d.vdev||0),75,300,1,d.ver==='GS'?C.m:C.c,'I'));
+      else if(vgpA)s.push(bug(d.vdev||0,75,300,1,C.m,'P'));
+      else if(vp)s.push(bug(d.vpDev,250,1000,1,(d.ver==='VPATH'||d.ver==='VALT'||d.ver==='VFLCH')?C.m:C.c,'V'));
+      if(vgpArm)s.push(bug(d.vdev||0,75,300,-1,C.c,'P'))}}}
 // 電波高度・DH・MIN（パイロットガイド 5 章）
 function raDh(d,s){if(d.mode!=='SIM')return;const dc=d.dc||{};
   if(d.ra!=null||dc.raTest){const t=dc.raTest?'TEST':String(d.ra);s.push('<rect x="425" y="592" width="130" height="40" fill="#000" stroke="#555" stroke-width="2"/>'+T(490,623,t,{c:C.g,s:30,a:'middle'}))}

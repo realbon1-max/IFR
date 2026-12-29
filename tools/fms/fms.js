@@ -1666,7 +1666,7 @@ function vPath(L){const sp=staticPath(L);if(!sp||sp.pts.length<2)return null;con
   let maA=null;if(mi>0)for(let i=mi;i<L.length;i++){const n=num(L[i]);if(n){maA=Math.max(maA||0,n.a)}}
   const altAt=x=>{if(endD!=null&&x>endD+0.01)return Math.min(maA||crz,endA+(x-endD)*k1);return Math.max(Math.min(e0,endA!=null?endA:e0),Math.min(crz,e0+x*k1,des(x)))};
   let flown=0;if(F.pos&&L[F.act]&&L[F.act].pos&&legD(F.act)!=null)flown=Math.max(0,legD(F.act)-gc(F.pos,L[F.act].pos));
-  return {altAt,cons,endD,endA,maA,crz,flown,legD,k1,k2,e0,seq:sp.seq,n:pts.length}}
+  return {altAt,cons,endD,endA,maA,crz,flown,legD,k1,k2,e0,tod,seq:sp.seq,n:pts.length}}
 /* ---------- AFCS ガイダンスパネル（IFR のモード：STBY・HDG・NAV・VNAV・IAS・VS・ALT・ALTA・APP・DCL）----------
    パネルを初めて押したとき、そのときの表示（VNAV・APP で計画どおり）から引き継ぐ。以後、高度・昇降率・速度は状態として積分する。
    モードの名前・切り替えの条件は FMS パイロットガイド 9 章（VNAV・VGP・VGP DCL）。書いていない所（ALT・VS・ALTA の昇降率など）は推定。 */
@@ -1732,7 +1732,7 @@ function apStep(L,dt){const a=F.ap;const P=vPath(L);const d=P?P.flown:0;const gs
     default:vc=0}
   // ALTA：選択高度に近づいたら ALT（捕捉）
   if((a.ver==='ALTA'||(a.verA==='ALTA'&&a.ver==='VS'))&&Math.abs(a.altSel-a.alt)<Math.max(30,Math.abs(a.vs)/10)){a.ver='ALT';a.altHold=a.altSel;a.verA=''}
-  a.vs+=cl(vc-a.vs,-300*dt,300*dt);a.alt+=a.vs*dt/60;if(a.alt<0){a.alt=0;a.vs=0}
+  a.cmd=a.ver?cl((vc-a.vs)/500,-1,1):null;a.vs+=cl(vc-a.vs,-300*dt,300*dt);a.alt+=a.vs*dt/60;if(a.alt<0){a.alt=0;a.vs=0}
   // 速度：IAS（DCL のときは INIT SPEED → FINAL SPEED、0.8kt/秒）
   let tc=null;if(a.pit==='IAS'){tc=a.iasSel;if(a.dcl===2){const iv=+PV.get('app')||a.iasSel,fv=+PV.get('appf')||iv,fd=+(PV.get('appfd')||0.5);const rem=remain(L,F.pos);const togo=rem.tot!=null?rem.tot:99;
       const dd=(iv+fv)/2*((iv-fv)/0.8)/3600;tc=togo<=fd+dd?fv+(iv-fv)*Math.max(0,(togo-fd)/Math.max(dd,0.01)):iv;a.dclT=Math.round(tc)}}
@@ -1848,6 +1848,10 @@ function cockpit(){const L=legs();const pl=activePlan();const v=mv(pl);const on=
   // 外気温・気圧：到着地（なければ出発地）の METAR から。外気温は 2°C／1000ft で高度分を下げた目安（推定）
   try{for(const ic of [pl.route.dst,pl.route.dep]){if(!ic)continue;const m=wxFor(ic).metar;if(!m||!m.raw)continue;const t=tempOf(m.raw);const E=ap(ic);if(t!=null&&o.oat==null&&alt!=null)o.oat=Math.round(t-2*(alt-(E?E.e||0:0))/1000);
     const q=m.raw.match(/\sQ(\d{4})\b/),aa=m.raw.match(/\sA(\d{4})\b/);if(!o.qnh&&(q||aa))o.qnh=(aa?(+aa[1]/100):(+q[1]/33.8639)).toFixed(2)+' IN';if(o.oat!=null&&o.qnh)break}}catch(e){}
+  // VNAV のパスのずれ（V の針）：FMS がナビソースで、降下に入ってから（TOD 以降）最終進入の前まで。1 ドット 250ft（パイロットガイド 5 章 表 5-9）
+  if(P&&P.tod!=null&&d>=P.tod-0.3&&!inFin&&!miss){const vnavOn=F.ap?F.ap.ver==='VNAV':true;if(vnavOn||!F.ap)o.vpDev=Math.round((o.alt!=null?o.alt:0)-P.altAt(d))}
+  // コレクティブのキュー（3 キューの FD）：コレクティブ軸のモードがあるとき。指令が 0 で自機の記号の高さ（推定：昇降率の指令差 ±500fpm で端まで）
+  o.cue=F.ap?(F.ap.ver?(F.ap.cmd||0):null):0;
   if(o.vdev==null)o.vdev=0;dcFill(o,L,pl);return o}
 window.fmsVPath=()=>vPath(legs());window.fmsDc=k=>{try{const r=dcKey(k);draw();return r}catch(e){return String(e)}};window.fmsKnob=(k,n)=>{try{dcKnob(k,n)}catch(e){}};window.fmsDcState=()=>DC();window.fmsAp=k=>{try{const r=apKey(k);draw();return r}catch(e){return String(e)}};window.fmsApSet=(f,v)=>{try{apSet(f,v)}catch(e){}};window.fmsApState=()=>F.ap;window.fmsCockpit=()=>{try{return cockpit()}catch(e){return {on:false,err:String(e)}}};
 window.fmsOpen=open;window.fmsClose=k=>close(k);window.fmsLegs=()=>legs();window.fmsDbg={entriesFor:(a,b)=>entriesFor(a,b),tick:()=>simTick(),simStop:()=>simStop(),reset:()=>simReset(),PV,PAGES,go,key,X,F:()=>F,draw:()=>mapDraw()};
