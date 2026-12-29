@@ -4950,7 +4950,7 @@ load();bind();navInit();airacCheck();show(S.tab||(S.route.dep&&S.route.dst?'sum'
   <div id="fmNote"></div>
   <div id="fmBot">
     <button type="button" id="fmClose">閉じる</button>
-    <div id="fmBaseW"><span id="fmBaseL" aria-hidden="true">写真</span><select id="fmBase" aria-label="背景"><option value="photo">写真</option><option value="std">地図</option><option value="pale">淡色地図</option></select></div>
+    <div id="fmBaseW"><span id="fmBaseL" aria-hidden="true">写真</span><select id="fmBase" aria-label="背景"><option value="photo">写真</option><option value="std">地図</option><option value="pale">淡色地図</option><option value="relief">色別標高</option></select></div>
     <button type="button" id="fmErcBtn" title="エンルートチャートを重ねる（ARCのある所はARC、ほかはENRC）">チャート</button>
     <button type="button" id="fmVfrBtn" title="航空情報（飛行場・無線施設・fix・空域など）を地図に重ねる">航空情報</button>
     <button type="button" id="fmMvaBtn" hidden>MVA</button>
@@ -5000,7 +5000,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 <script>
 (function(){
-const FMB={photo:['seamlessphoto','jpg',18],std:['std','png',18],pale:['pale','png',18]};
+const FMB={photo:['seamlessphoto','jpg',18],std:['std','png',18],pale:['pale','png',18],relief:['relief','png',15]};
 const FM={on:false,z:13,c:null,rot:0,up:'north',follow:true,base:'photo',ad:true,adOp:.85,trail:[],pos:null,wl:null,watch:null,tiles:new Map(),adc:new Map(),dirty:true,route:null,autoZ:false};
 try{const s=JSON.parse(localStorage.getItem('ifr-fm')||'{}');['up','base','ad','adOp','z','pl','tfc','erc','ercOp','mva','pr'].forEach(k=>{if(s[k]!=null)FM[k]=s[k]})}catch(e){}
 const saveP=()=>{try{localStorage.setItem('ifr-fm',JSON.stringify({up:FM.up,base:FM.base,ad:FM.ad,adOp:FM.adOp,z:FM.z,pl:FM.pl,tfc:FM.tfc,erc:FM.erc,ercOp:FM.ercOp,mva:FM.mva,pr:FM.pr}))}catch(e){}};
@@ -5171,7 +5171,7 @@ function tfInfo(){const el=$('fmTfcInfo');const b=$('fmTfc');b.classList.toggle(
   if(TF.err&&(!TF.t||age>30)){el.className='err';el.innerHTML='他機：取得できません（8秒ごとに再試行） <button type="button" id="fmTfDet">'+(TF.det?'閉じる':'詳細')+'</button>'+(TF.det?'<div class="det">'+esc(TF.err)+'<br><button type="button" id="fmPxBtn">中継サーバー'+(tfPx()?'（設定済み）':'を設定')+'</button></div>':'');return}
   el.className=TF.near?'err':'';el.textContent='他機 '+(TF.n||0)+'機'+(TF.near?'（接近 '+TF.near+'）':'')+' ・ '+age+'秒前 ・ '+(TF.src?TF.src.lic:'')+' ・ 参考表示'}
 /* ---- ベクター（ルート・飛行場・自機） ---- */
-const PGV='20261229050826';
+const PGV='20261229082733';
 /* ---- SID・STAR・アプローチの線を地図に重ねる（pgeo.js：AIPのwaypoint座標・コーディング表とチャートから作った線） ---- */
 const PGC={SID:'#3CE07A',STAR:'#FFB020',APP:'#FF6B8B'};
 let pgLoading=false;
@@ -5436,7 +5436,7 @@ function m3Orbit(m,el){let o=null,pan=null;
   el.addEventListener('contextmenu',e=>e.preventDefault())}
 function m3Make(){const B=FMB[FM.base]||FMB.photo;const el=$('fm3dMap');
   const m=new maplibregl.Map({container:el,attributionControl:false,maxPitch:85,pitch:60,bearing:FM.rot||0,zoom:Math.max(3,FM.z-1),center:[FM.c[1],FM.c[0]],
-    style:{version:8,sources:{bg:{type:'raster',tiles:['https://cyberjapandata.gsi.go.jp/xyz/'+B[0]+'/{z}/{x}/{y}.'+B[1]],tileSize:256,maxzoom:18}},layers:[{id:'bg',type:'raster',source:'bg'}],sky:{'sky-color':'#6FA6DD','horizon-color':'#D6E6F4','fog-color':'#D6E6F4','sky-horizon-blend':.6,'horizon-fog-blend':.5,'fog-ground-blend':.85}}});
+    style:{version:8,sources:{bg:{type:'raster',tiles:['https://cyberjapandata.gsi.go.jp/xyz/'+B[0]+'/{z}/{x}/{y}.'+B[1]],tileSize:256,maxzoom:B[2]}},layers:[{id:'bg',type:'raster',source:'bg'}],sky:{'sky-color':'#6FA6DD','horizon-color':'#D6E6F4','fog-color':'#D6E6F4','sky-horizon-blend':.6,'horizon-fog-blend':.5,'fog-ground-blend':.85}}});
   m.on('zoom',()=>req());m.on('move',m3Lbl);
   m.touchZoomRotate.enable();m.touchPitch&&m.touchPitch.disable();m.dragRotate.disable();m3Orbit(m,el);
   m.on('load',()=>{for(const s of ['vol','lin','own','gnd','edg','cur','edgG'])m.addSource(s,{type:'geojson',data:FC([])});
@@ -5450,7 +5450,8 @@ function m3Make(){const B=FMB[FM.base]||FMB.photo;const el=$('fm3dMap');
   m.on('moveend',()=>{const c=m.getCenter();FM.c=[c.lat,c.lng];FM.z=m.getZoom()+1});
   M3.map=m;M3.base=FM.base}
 function d3Update(){if(!M3.map){m3Load(()=>{if(!M3.map&&VFR.d3)m3Make()});return}if(!M3.ok)return;const m=M3.map;
-  if(M3.base!==FM.base){const B=FMB[FM.base]||FMB.photo;m.getSource('bg').setTiles(['https://cyberjapandata.gsi.go.jp/xyz/'+B[0]+'/{z}/{x}/{y}.'+B[1]]);M3.base=FM.base}
+  if(M3.base!==FM.base){const B=FMB[FM.base]||FMB.photo,B0=FMB[M3.base]||FMB.photo;const u='https://cyberjapandata.gsi.go.jp/xyz/'+B[0]+'/{z}/{x}/{y}.'+B[1];
+    if(B0[2]===B[2])m.getSource('bg').setTiles([u]);else{m.removeLayer('bg');m.removeSource('bg');m.addSource('bg',{type:'raster',tiles:[u],tileSize:256,maxzoom:B[2]});m.addLayer({id:'bg',type:'raster',source:'bg'},m.getStyle().layers[0]?m.getStyle().layers[0].id:undefined)}M3.base=FM.base}
   if(!window.ASP)aspLoad();if((FM.pr||[]).length&&!window.PGEO)pgLoad();
   const zb=Math.round(m.getZoom());M3.wk=Math.max(.6,Math.min(6,Math.pow(2,10-zb)));const sig=JSON.stringify([VFR.on,VFR.c,VFR.cur,FM.pl,FM.route&&FM.route.prof&&FM.route.prof.length,FM.pr,!!window.ASP,!!window.PGEO,!!FM.route,zb]);
   if(sig!==M3.sig){M3.sig=sig;m.getSource('vol').setData(FC(VFR.on?m3Vol():(M3.edg=[],M3.edgG=[],[])));m.getSource('edg').setData(FC(M3.edg));m.getSource('edgG').setData(FC(M3.edgG));m.getSource('lin').setData(FC(m3Lines()));m.getSource('cur').setData(FC(M3.cur||[]));m.getSource('gnd').setData(FC(m3Ground()))}
@@ -8085,7 +8086,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 <!--/CKPIT-->
 <script>
-window.APPV='20261229050826';
+window.APPV='20261229082733';
 (function(){const a=document.querySelector('.airac');if(a){const s=document.createElement('span');s.className='appv';const v=window.APPV;s.textContent=' · アプリ版 '+v.slice(4,6)+'/'+v.slice(6,8)+' '+v.slice(8,10)+':'+v.slice(10,12);a.appendChild(s);const k=document.createElement('a');k.href='./check.html';k.className='appv';k.textContent=' · 方式線の照合';k.style.color='inherit';a.appendChild(k)}})();
 if('serviceWorker' in navigator&&window.isSecureContext){const had=!!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!window.__swr){window.__swr=1;location.reload()}});
