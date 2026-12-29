@@ -5171,7 +5171,7 @@ function tfInfo(){const el=$('fmTfcInfo');const b=$('fmTfc');b.classList.toggle(
   if(TF.err&&(!TF.t||age>30)){el.className='err';el.innerHTML='他機：取得できません（8秒ごとに再試行） <button type="button" id="fmTfDet">'+(TF.det?'閉じる':'詳細')+'</button>'+(TF.det?'<div class="det">'+esc(TF.err)+'<br><button type="button" id="fmPxBtn">中継サーバー'+(tfPx()?'（設定済み）':'を設定')+'</button></div>':'');return}
   el.className=TF.near?'err':'';el.textContent='他機 '+(TF.n||0)+'機'+(TF.near?'（接近 '+TF.near+'）':'')+' ・ '+age+'秒前 ・ '+(TF.src?TF.src.lic:'')+' ・ 参考表示'}
 /* ---- ベクター（ルート・飛行場・自機） ---- */
-const PGV='20261229044458';
+const PGV='20261229050826';
 /* ---- SID・STAR・アプローチの線を地図に重ねる（pgeo.js：AIPのwaypoint座標・コーディング表とチャートから作った線） ---- */
 const PGC={SID:'#3CE07A',STAR:'#FFB020',APP:'#FF6B8B'};
 let pgLoading=false;
@@ -7381,6 +7381,8 @@ function dcFill(o,L,pl){const d0=DC();const d=F.ap?d0:Object.assign({},d0,{nav:o
       if(st==='act'&&c.k==='LPV'){const f=fasOf(pl);const g=f&&+f.gpa?+f.gpa:3;const dft=Math.max(0.03,(o._endD!=null?o._endD-o._d:1))*6076;
         const fs=Math.max(49,Math.min(492,Math.tan(g/4*Math.PI/180)*dft));lp.dots=Math.max(-2.4,Math.min(2.4,(o._gpDev!=null?o._gpDev:(o.vdev||0))/(fs/2)))}
       o.lpv=lp}else F._lpvAct=null}
+  // DME の距離（PFD の左下：1 側は白、2 側は緑。実機の写真から）。手で合わせていなければ近くの局（自動同調）。DME の有無は区別しない（推定）
+  {const c=closestNav(F.pos,1)[0];o.dme=[F.nav1||(c&&c.id),F.nav2||(c&&c.id)].map(id=>{const st=id&&(NAV.F[id]||(navaids().find(q=>q[0]===id)||[])[1]);if(!st||!F.pos)return null;const dd=gc(F.pos,[st[0],st[1]]);return dd<=199.9?{id,d:dd}:null})}
   // 方位ポインター
   const brg=s=>{if(s==='OFF')return null;if(/^VOR/.test(s)){const st=NAV.F[F['nav'+s.slice(-1)]];return st&&F.pos?{l:s,b:(crs(F.pos,[st[0],st[1]])-v+360)%360}:{l:s,b:null}}
     if(/^FMS/.test(s)){const t=L[F.act];return t&&t.pos&&F.pos?{l:s,b:(crs(F.pos,t.pos)-v+360)%360}:{l:s,b:null}}return {l:s,b:null}};
@@ -7883,7 +7885,7 @@ function spdTape(d,s){const x0=20,x1=135,y0=80,y1=640,cy=ACY;const v=d.mode==='S
   else s.push(T(70,cy+16,'---',{c:C.r,s:40,a:'middle'}));
   s.push('<rect x="'+x0+'" y="648" width="140" height="40" fill="#000" stroke="'+CR+'" stroke-width="2"/>'+T(x0+8,679,'GS '+(d.gs!=null?pad(d.gs,3):'---'),{c:C.g,s:28}));
   if(d.mode==='GPS')s.push(T((x0+x1)/2,y0+30,'GS',{c:C.c,s:26,a:'middle'}))}
-function altTape(d,s){const x0=870,x1=995,y0=80,y1=640,cy=ACY;const v=d.alt;const sim=d.mode==='SIM';const K=0.42;
+function altTape(d,s){const x0=870,x1=995,y0=80,y1=640,cy=ACY;const v=d.alt;const sim=d.mode==="SIM";const K=0.5;
   s.push('<defs><clipPath id="ckAlt"><rect x="'+(x0-4)+'" y="'+y0+'" width="'+(x1-x0+8)+'" height="'+(y1-y0)+'"/></clipPath><clipPath id="ckAdr"><rect x="955" y="'+(cy-46)+'" width="46" height="92"/></clipPath></defs>');
   s.push('<rect x="'+x0+'" y="'+y0+'" width="'+(x1-x0)+'" height="'+(y1-y0)+'" fill="'+TG+'"/><line x1="'+(x0+4)+'" y1="'+y0+'" x2="'+(x0+4)+'" y2="'+y1+'" stroke="'+CR+'" stroke-width="4"/>');
   if(v!=null){let t='';const lo=Math.floor((v-800)/100)*100,hi=v+800;const Y=k=>cy-(k-v)*K;
@@ -7937,11 +7939,17 @@ function vsi(d,s){const x0=752,x1=850,y0=110,y1=640,cy=ACY,PX=620;
       if(vgpArm&&!lpv)s.push(bug(d.vdev||0,75,300,-1,C.c,'P'))}}}
 // 電波高度・DH・MIN（パイロットガイド 5 章）
 function raDh(d,s){if(d.mode!=='SIM')return;const dc=d.dc||{};
-  if(d.ra!=null||dc.raTest){const t=dc.raTest?'TEST':String(d.ra);s.push('<rect x="425" y="592" width="130" height="40" fill="#000" stroke="#555" stroke-width="2"/>'+T(490,623,t,{c:C.g,s:30,a:'middle'}))}
   if(dc.dh!=null)s.push(T(560,680,'DH '+dc.dh,{c:C.c,s:26}));
   if(dc.dh!=null&&d.ra!=null&&d.ra<=dc.dh+100&&d.vs<=0){s.push('<rect x="650" y="96" width="100" height="44" fill="#000" stroke="'+C.a+'" stroke-width="3"/>');if(d.ra<=dc.dh)s.push(T(700,129,'MIN',{c:C.a,s:30,a:'middle'}))}}
-function rose(cx,cy,R,hd,arc){let g='<g transform="rotate('+(-hd).toFixed(2)+' '+cx+' '+cy+')">';for(let a=0;a<360;a+=5){const r=a*Math.PI/180,l=a%10?14:26;g+='<line x1="'+(cx+R*Math.sin(r)).toFixed(1)+'" y1="'+(cy-R*Math.cos(r)).toFixed(1)+'" x2="'+(cx+(R-l)*Math.sin(r)).toFixed(1)+'" y2="'+(cy-(R-l)*Math.cos(r)).toFixed(1)+'" stroke="#fff" stroke-width="3"/>';
-    if(a%30===0||(arc&&a%10===0)){const lb={0:'N',90:'E',180:'S',270:'W'}[a]||String(a/10);g+='<text x="'+cx+'" y="'+(cy-R+(arc?56:62))+'" fill="#fff" font-size="'+(arc?30:32)+'" text-anchor="middle" transform="rotate('+a+' '+cx+' '+cy+')">'+lb+'</text>'}}return g+'</g>'}
+// 電波高度のテープ（PFD の右下。実機の写真から）：灰色、左に目盛り（50ft、100ft ごとに数字）、今の値は左に尖った箱。0ft より下は茶色（推定）
+function raTape(d,s){if(d.mode!=='SIM')return;const dc=d.dc||{};if(d.ra==null&&!dc.raTest)return;const x0=872,x1=988,y0=1062,y1=1328,cy=1195,K=0.64;const v=dc.raTest?50:d.ra;
+  s.push('<defs><clipPath id="ckRa"><rect x="'+x0+'" y="'+y0+'" width="'+(x1-x0)+'" height="'+(y1-y0)+'"/></clipPath></defs><g clip-path="url(#ckRa)"><rect x="'+x0+'" y="'+y0+'" width="'+(x1-x0)+'" height="'+(y1-y0)+'" fill="'+TG+'"/>');
+  const yG=cy+v*K;if(yG<y1)s.push('<rect x="'+x0+'" y="'+yG.toFixed(1)+'" width="'+(x1-x0)+'" height="'+(y1-yG+2).toFixed(1)+'" fill="#6b4a2a"/>');
+  s.push('<line x1="'+(x0+10)+'" y1="'+y0+'" x2="'+(x0+10)+'" y2="'+Math.min(y1,yG).toFixed(1)+'" stroke="'+CR+'" stroke-width="3"/>');
+  for(let a=Math.max(0,Math.floor((v-260)/50)*50);a<=v+260;a+=50){const y=cy-(a-v)*K;s.push('<line x1="'+(x0+10)+'" y1="'+y.toFixed(1)+'" x2="'+(x0+(a%100?24:30))+'" y2="'+y.toFixed(1)+'" stroke="'+CR+'" stroke-width="3"/>');if(a%100===0)s.push(T(x1-8,(y+10).toFixed(1),a,{c:CR,s:28,a:'end'}))}
+  s.push('</g><path d="M'+(x0+12)+' '+cy+'l18 -22h'+(x1-x0-26)+'v44h-'+(x1-x0-26)+'z" fill="#000" stroke="'+CR+'" stroke-width="3"/>'+T(x1-10,cy+11,dc.raTest?'TEST':v,{c:C.g,s:dc.raTest?24:30,a:'end'}))}
+function rose(cx,cy,R,hd,arc){let g='<g transform="rotate('+(-hd).toFixed(2)+' '+cx+' '+cy+')">';for(let a=0;a<360;a+=5){const r=a*Math.PI/180,l=a%10?14:26;g+='<line x1="'+(cx+R*Math.sin(r)).toFixed(1)+'" y1="'+(cy-R*Math.cos(r)).toFixed(1)+'" x2="'+(cx+(R-l)*Math.sin(r)).toFixed(1)+'" y2="'+(cy-(R-l)*Math.cos(r)).toFixed(1)+'" stroke="'+CR+'" stroke-width="3"/>';
+    if(a%30===0||(arc&&a%10===0)){const lb={0:'N',90:'E',180:'S',270:'W'}[a]||String(a/10);g+='<text x="'+cx+'" y="'+(cy-R+(arc?56:62))+'" fill="'+CR+'" font-size="'+(arc?30:32)+'" text-anchor="middle" transform="rotate('+a+' '+cx+' '+cy+')">'+lb+'</text>'}}return g+'</g>'}
 function hsi(d,s){const dc=d.dc||{};const arc=dc.hsi==='ARC';const cx=490,cy=arc?1190:930,R=arc?330:215;const hd=d.mode==='SIM'?d.hdg:d.trk;const sim=d.mode==='SIM';
   s.push('<rect x="0" y="700" width="'+W+'" height="520" fill="#000"/><defs><clipPath id="ckHsi"><rect x="'+(arc?225:140)+'" y="'+(arc?790:700)+'" width="'+(arc?550:720)+'" height="'+(arc?425:520)+'"/></clipPath></defs>');
   // ナビソースの色（表 5-14）：結合していればマゼンタ、していなければシアン、副操縦士と同じソース（FMS1）ならアンバー。GPS はシアン
@@ -7969,35 +7977,40 @@ function hsi(d,s){const dc=d.dc||{};const arc=dc.hsi==='ARC';const cx=490,cy=arc
     if(sim&&dc.prv&&d.prvLbl){g+='<g transform="rotate('+((d.dcCrs!=null?d.dcCrs:cr)-hd).toFixed(2)+' '+cx+' '+cy+')"><path d="M'+cx+' '+(cy-R+40)+'l-14 28h28z" fill="none" stroke="'+C.c+'" stroke-width="3"/></g>'}
     if(sim&&d.hdgB!=null){g+='<g transform="rotate('+(d.hdgB-hd)+' '+cx+' '+cy+')"><path d="M'+(cx-18)+' '+(cy-R-2)+'h10l8 12 8-12h10v-16h-36z" fill="'+hc+'"/></g>'}
     g+='</g>';s.push(g);
-    s.push('<path d="M'+cx+' '+(cy-R+4)+'l-16 -26h32z" fill="#fff"/>');
-    s.push('<path d="M'+cx+' '+(cy-26)+'l-8 24h-18v10h18l4 20h8l4-20h18v-10h-18z" fill="none" stroke="'+C.y+'" stroke-width="3" transform="translate(0 6)"/>');
+    s.push('<path d="M'+cx+' '+(cy-R+4)+'l-16 -26h32z" fill="none" stroke="'+CR+'" stroke-width="3"/>');
+    s.push('<path d="M'+(cx-26)+' '+(cy-26)+'L'+(cx+26)+' '+(cy+26)+'M'+(cx+26)+' '+(cy-26)+'L'+(cx-26)+' '+(cy+26)+'" stroke="#000" stroke-width="9"/><path d="M'+(cx-26)+' '+(cy-26)+'L'+(cx+26)+' '+(cy+26)+'M'+(cx+26)+' '+(cy-26)+'L'+(cx-26)+' '+(cy+26)+'" stroke="'+CR+'" stroke-width="4"/>');
     if(arc&&dc.map)s.push('<g data-k="n:RNG:1"><rect x="150" y="1160" width="110" height="44" fill="#111" stroke="#666"/>'+T(205,1191,(dc.mapR||10)+' NM',{s:24,a:'middle'})+'</g>')}
   // 左下：TO 地点（結合していればマゼンタ、していなければシアン：表 3-1・5 章）
   if(d.wpt){const wc=sim&&d.coupled===false?C.c:C.m;s.push(T(70,1060,d.wpt,{c:wc,s:30})+T(70,1095,(d.dist!=null?d.dist.toFixed(d.dist<100?1:0):'---')+' NM',{c:wc,s:28})+(d.ete!=null||d.src2&&d.src2.startsWith('FMS')?T(70,1128,(d.ete!=null?pad(Math.min(99,d.ete),2):'--')+' ETE',{c:wc,s:28}):'')+(d.rnp&&d.src2&&d.src2.startsWith('FMS')?T(70,1160,'RNP'+d.rnp.toFixed(2)+'NM',{c:wc,s:26}):''))}
   // FMS の表示（PI の下・TO 地点の上。色は推定：白、DGR はアンバー）
-  if(sim&&d.fmsAnn){const f=d.fmsAnn;if(f.app||f.ofst)s.push(T(70,1032,f.app?'APP':'OFST',{c:'#fff',s:26}));
+  if(sim&&d.fmsAnn){const f=d.fmsAnn;if(f.app||f.ofst)s.push(T(200,1060,f.app?'APP':'OFST',{c:f.app?C.g:'#fff',s:28}));
     if(f.msg)s.push(f.msgNew?'<rect x="150" y="1008" width="66" height="32" fill="#fff"/>'+T(183,1032,'MSG',{c:'#000',s:24,a:'middle'}):T(183,1032,'MSG',{c:'#fff',s:24,a:'middle'}));
     if(f.dgr)s.push(T(300,1160,'DGR',{c:C.a,s:26}))}
   // 方位ポインターの名前（下）
   if(sim){if(d.brg1)s.push(T(300,1205,d.brg1.l+' ○',{c:'#fff',s:24}));if(d.brg2)s.push(T(600,1205,d.brg2.l+' ◇',{c:C.g,s:24}))}
   // 右下：風・外気温
-  if(sim){if(d.wind&&hd!=null){const rel=d.wind.d-hd+180;s.push('<g transform="translate(745 1090) rotate('+rel.toFixed(1)+')"><path d="M0 -24v48M0 24l-9-14M0 24l9-14" stroke="#fff" stroke-width="4" fill="none"/></g>'+T(775,1100,d.wind.s,{s:30}))}
-    if(d.oat!=null)s.push(T(700,1150,'OAT  '+d.oat+'°C',{s:28}))}
+  if(sim){if(d.wind&&hd!=null){const rel=d.wind.d-hd+180;s.push('<circle cx="770" cy="1140" r="24" fill="none" stroke="'+CR+'" stroke-width="3"/><g transform="translate(770 1140) rotate('+rel.toFixed(1)+')"><path d="M0 -20v40" stroke="'+CR+'" stroke-width="4"/><path d="M0 24l-10 -16h20z" fill="'+CR+'"/></g>'+T(800,1152,d.wind.s,{c:CR,s:30}))}
+    if(d.oat!=null)s.push(T(712,1200,'OAT '+d.oat+'°C',{c:CR,s:26}))}
+  // DME（左下：1 側は白、2 側は緑）
+  if(sim&&d.dme)d.dme.forEach((q,i)=>{if(!q)return;const y=1262+i*32,c=i?C.g:CR;s.push(T(30,y,q.id,{c,s:26})+T(196,y,q.d.toFixed(q.d<100?1:0),{c,s:26,a:'end'})+T(202,y,'NM',{c,s:17}))});
   if(sim&&dc.note)s.push('<rect x="290" y="800" width="400" height="44" fill="#000" stroke="#fff"/>'+T(490,831,dc.note,{s:26,a:'middle'}))}
 function eng(d,s){const on=d.mode==='SIM';const ph=on?(d.ver==='GA'?'ga':d.vs>200?'clb':d.vs<-200?'des':'crz'):'';const tq=on?{ga:85,clb:78,crz:68,des:46}[ph]:null;
   // 左：PI（TQ）
   s.push(T(150,760,'PI',{s:26,a:'middle'})+'<rect x="88" y="772" width="56" height="38" fill="#000" stroke="#ccc" stroke-width="2"/><rect x="152" y="772" width="56" height="38" fill="#000" stroke="#ccc" stroke-width="2"/>'+T(116,801,tq!=null?tq:'--',{c:C.g,s:28,a:'middle'})+T(180,801,tq!=null?tq:'--',{c:C.g,s:28,a:'middle'}));
-  s.push('<rect x="120" y="840" width="60" height="180" fill="none" stroke="'+C.g+'" stroke-width="3"/>');
-  if(tq!=null){const h=180*tq/110;s.push('<rect x="132" y="'+(1020-h).toFixed(0)+'" width="36" height="'+h.toFixed(0)+'" fill="'+C.g+'"/>')}
-  s.push('<line x1="95" y1="852" x2="205" y2="852" stroke="'+C.r+'" stroke-width="4"/>');
+  // 細い柱（クリームの枠）に緑の量、上限の赤線（両端に内向きの三角）、その下にアンバーの帯、下に緑の台（実機の写真から）
+  const red=(xa,xb,y)=>'<line x1="'+xa+'" y1="'+y+'" x2="'+xb+'" y2="'+y+'" stroke="'+C.r+'" stroke-width="4"/><path d="M'+xa+' '+(y-9)+'l14 9-14 9z M'+xb+' '+(y-9)+'l-14 9 14 9z" fill="'+C.r+'"/>';
+  s.push(T(96,880,'TQ',{c:CR,s:22})+T(204,880,'TQ',{c:CR,s:22,a:'end'})+'<rect x="138" y="852" width="24" height="158" fill="#000" stroke="'+CR+'" stroke-width="2"/>');
+  if(tq!=null){const h=150*tq/110;s.push('<rect x="141" y="'+(1008-h).toFixed(0)+'" width="18" height="'+h.toFixed(0)+'" fill="'+C.g+'"/>')}
+  s.push('<rect x="141" y="866" width="18" height="16" fill="'+C.y+'" opacity=".9"/>'+red(98,202,852)+'<path d="M118 990v22h64v-22" fill="none" stroke="'+C.g+'" stroke-width="4"/>');
   // 右：NR・NF
   s.push(T(840,760,'NR',{s:26,a:'middle'})+'<rect x="805" y="772" width="70" height="38" fill="#000" stroke="#ccc" stroke-width="2"/>'+T(840,801,on?'100':'---',{c:C.g,s:28,a:'middle'}));
   s.push(T(780,795,'NF',{s:22,a:'end'})+T(900,795,'NF',{s:22}));
-  s.push('<rect x="790" y="840" width="100" height="180" fill="none" stroke="'+C.g+'" stroke-width="3"/>');
-  if(on){s.push('<rect x="808" y="858" width="12" height="162" fill="#fff"/><rect x="860" y="858" width="12" height="162" fill="#fff"/>')}
-  s.push('<line x1="775" y1="852" x2="905" y2="852" stroke="'+C.r+'" stroke-width="4"/>')}
-function radio(d,s){const r=d.radio||{};const bx=(x,l,v)=>'<rect x="'+x+'" y="1240" width="160" height="78" rx="6" fill="#111" stroke="#555" stroke-width="2"/>'+T(x+80,1272,l,{c:C.g,s:26,a:'middle'})+T(x+80,1306,v||'---',{c:C.g,s:28,a:'middle'});
-  s.push('<rect x="140" y="1228" width="720" height="102" rx="8" fill="#3b3e42"/>'+bx(150,'COM1',r.com1)+bx(325,'COM2',r.com2)+bx(500,'NAV1',r.nav1)+bx(675,'XPDR',r.xpdr))}
+  // NF 2 本・NR の針（クリーム）を緑の枠で、上に赤線 2 本（両端に内向きの三角）（実機の写真から）
+  s.push('<rect x="796" y="842" width="44" height="178" fill="none" stroke="'+C.g+'" stroke-width="3"/><rect x="840" y="842" width="44" height="178" fill="none" stroke="'+C.g+'" stroke-width="3"/>');
+  if(on){s.push('<rect x="810" y="822" width="10" height="198" fill="'+CR+'"/><rect x="860" y="822" width="10" height="198" fill="'+CR+'"/><rect x="806" y="866" width="18" height="10" fill="'+C.g+'"/><rect x="856" y="866" width="18" height="10" fill="'+C.g+'"/>')}
+  s.push(red(778,902,830)+red(778,902,880))}
+function radio(d,s){const r=d.radio||{};const bx=(x,l,v)=>'<rect x="'+x+'" y="1240" width="140" height="78" rx="6" fill="#111" stroke="#555" stroke-width="2"/>'+T(x+70,1272,l,{c:C.g,s:24,a:'middle'})+T(x+70,1306,v||'---',{c:C.g,s:26,a:'middle'});
+  s.push('<rect x="250" y="1228" width="600" height="102" rx="8" fill="#3b3e42"/>'+bx(258,'COM1',r.com1)+bx(405,'COM2',r.com2)+bx(552,'NAV1',r.nav1)+bx(699,'XPDR',r.xpdr))}
 /* コントローラー：ガイダンスパネル（GC）・ディスプレイコントローラー（DC）・リモートインスツルメントコントローラー（RIC）。下のタブで切り替え */
 const PB=[['STBY',0,0],['HDG',0,1],['NAV',0,2],['VNAV',0,3],['IAS',1,1],['APP',1,2],['VS',2,1],['DCL',2,2],['TD/H',2,3],['ALT',3,1],['ALTA',3,2],['MOT',3,3],['PFD',4,0],['RHT',4,1],['HOV',4,2],['WTR',4,3]];
 const PY=1400;
@@ -8026,7 +8039,7 @@ function draw(){if(!CK.on||!window.FM||!window.FM.on||document.documentElement.c
   if(d.mode==='SIM'){const tb=d.bank||0;CK.bank=CK.bank+(tb-CK.bank)*0.35}else CK.bank=0;
   const s=['<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect width="'+W+'" height="'+H+'" fill="#000"/>'];
   s.push('<defs><clipPath id="ckAtt2"><rect x="20" y="85" width="115" height="550"/></clipPath></defs>');
-  att(d,s);raDh(d,s);spdTape(d,s);altTape(d,s);vsi(d,s);fma(d,s);hsi(d,s);eng(d,s);radio(d,s);tabs(d,s);panel(d,s);
+  att(d,s);raDh(d,s);spdTape(d,s);altTape(d,s);vsi(d,s);fma(d,s);hsi(d,s);eng(d,s);radio(d,s);raTape(d,s);tabs(d,s);panel(d,s);
   s.push(T(20,1335,d.mode==='SIM'?'SIM ×'+(d.x||1):d.mode==='GPS'?'GPS':'NO DATA',{c:d.mode==='NONE'?C.a:C.c,s:26}));
   s.push('</svg>');$('fmCkS').innerHTML=s.join('');
   $('fmCkNote').textContent=d.mode==='SIM'?'参考表示（FMS の練習用）：高度・昇降率・姿勢・モード表示・エンジン計器は計算した目安です':d.mode==='GPS'?'参考表示：iPad の GPS（対地速度・GPS 高度・航跡）だけ。IAS・姿勢・計器の値は出ません。計器飛行には使わないでください':'GPS の位置がありません。FMS の練習は FMS エミュレーターで SIM を START してから「飛行モードで見る」'}
@@ -8072,7 +8085,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 <!--/CKPIT-->
 <script>
-window.APPV='20261229044458';
+window.APPV='20261229050826';
 (function(){const a=document.querySelector('.airac');if(a){const s=document.createElement('span');s.className='appv';const v=window.APPV;s.textContent=' · アプリ版 '+v.slice(4,6)+'/'+v.slice(6,8)+' '+v.slice(8,10)+':'+v.slice(10,12);a.appendChild(s);const k=document.createElement('a');k.href='./check.html';k.className='appv';k.textContent=' · 方式線の照合';k.style.color='inherit';a.appendChild(k)}})();
 if('serviceWorker' in navigator&&window.isSecureContext){const had=!!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!window.__swr){window.__swr=1;location.reload()}});

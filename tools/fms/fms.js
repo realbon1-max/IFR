@@ -1818,6 +1818,8 @@ function dcFill(o,L,pl){const d0=DC();const d=F.ap?d0:Object.assign({},d0,{nav:o
       if(st==='act'&&c.k==='LPV'){const f=fasOf(pl);const g=f&&+f.gpa?+f.gpa:3;const dft=Math.max(0.03,(o._endD!=null?o._endD-o._d:1))*6076;
         const fs=Math.max(49,Math.min(492,Math.tan(g/4*Math.PI/180)*dft));lp.dots=Math.max(-2.4,Math.min(2.4,(o._gpDev!=null?o._gpDev:(o.vdev||0))/(fs/2)))}
       o.lpv=lp}else F._lpvAct=null}
+  // DME の距離（PFD の左下：1 側は白、2 側は緑。実機の写真から）。手で合わせていなければ近くの局（自動同調）。DME の有無は区別しない（推定）
+  {const c=closestNav(F.pos,1)[0];o.dme=[F.nav1||(c&&c.id),F.nav2||(c&&c.id)].map(id=>{const st=id&&(NAV.F[id]||(navaids().find(q=>q[0]===id)||[])[1]);if(!st||!F.pos)return null;const dd=gc(F.pos,[st[0],st[1]]);return dd<=199.9?{id,d:dd}:null})}
   // 方位ポインター
   const brg=s=>{if(s==='OFF')return null;if(/^VOR/.test(s)){const st=NAV.F[F['nav'+s.slice(-1)]];return st&&F.pos?{l:s,b:(crs(F.pos,[st[0],st[1]])-v+360)%360}:{l:s,b:null}}
     if(/^FMS/.test(s)){const t=L[F.act];return t&&t.pos&&F.pos?{l:s,b:(crs(F.pos,t.pos)-v+360)%360}:{l:s,b:null}}return {l:s,b:null}};
