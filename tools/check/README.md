@@ -27,4 +27,5 @@ hoistops/ifr にも check.html と uncertain.js をコピーする。
 - `node fms_origin.js`：ORIGIN の行は空港だけ（RJSF）。アプリが風から自動で選んだ滑走路は入らず、滑走路を選ぶと「RW01 RJSF」になる。
 - `node fms_cockpit.js`：飛行モードのコックピット表示と AFCS パネル・DC・RIC（PRV で ILS、NAV・LNAV のソース切り替えと色、ALT SEL・DH・BARO・HDG つまみ、WX/TERR）、下のバーの PFD・FMS（押すとその画面、もう一度で地図。FMS もバーの上に開く）（ALT 保持・VS＋ALTA 捕捉・HDG 旋回・NAV 復帰・VNAV 上昇・APP で VGP 捕捉→FAF 1700→降下・SAR モードは未対応）。シミュレーターの高度（上昇→ステップダウン→FAF 手前 ALT・VGP ARM→VGP で降下）、TEMP COMP で FAF 1870、「飛行モードで見る」でシミュレーターが止まらない、PFD と地図の切り替え、GPS だけのときは ATT の旗。
 - `node fms_simctl.js`：エミュレーター操作の倍速（×1〜×256）、「◀ 前の地点」「次の地点 ▶」、地図の MAP（入／切）。
+- `node fms_lpv.js`：LP/LPV の PFD 表示（ARMED→ACTIVE→使えない、FMA の NGS/NLOC、針の L、LPV の枠）。
 - `node input_fit.js`：入力欄の例（placeholder）と ICAO 4 文字がスマホ幅（360・390・412px）で欄に収まるか。

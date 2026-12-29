@@ -1742,6 +1742,7 @@ function apFill(o,L,P,d,ils,inFin){const a=F.ap;o.alt=Math.round(a.alt);o.vs=Mat
   if(a.dcl===1)o.verA=(o.verA?o.verA+' ':'')+'DCL';o.altSel=a.altSel;o.hdgB=a.hdgB;o.vsSel=a.ver==='VS'?a.vsSel:null;o.spdRef=a.pit==='IAS'?(a.dcl===2&&a.dclT?a.dclT:a.iasSel):null;o.side=a.side;o.ap=1;
   o.panel={lat:a.lat==='LOC'?'APP':a.lat,ver:a.ver==='VGP'||a.ver==='GS'?'APP':a.ver,app:!!(a.verA==='VGP'||a.verA==='GS'||a.ver==='VGP'||a.ver==='GS'||a.latA==='LOC'||a.lat==='LOC'),ias:a.pit==='IAS',dcl:!!a.dcl,altaA:a.verA==='ALTA'};
   if(P&&(a.ver==='VGP'||a.ver==='GS'||((a.verA==='VGP'&&a.lat==='NAV')||(a.verA==='GS'&&a.lat==='LOC')))){{const L2=legs();const fi2=L2.findIndex(l=>l.role==='FAF');const dF2=fi2>0?P.legD(fi2):null;const pf2=dF2!=null&&d<dF2?P.altAt(dF2)+(dF2-d)*P.k2:P.altAt(d);o.vdev=Math.round(a.alt-pf2)}}else if(a.verA==='VGP'||a.verA==='GS')o.vdevNo=1
+  if(P){const L2=legs();const fi2=L2.findIndex(l=>l.role==='FAF');const dF2=fi2>0?P.legD(fi2):null;const pf2=dF2!=null&&d<dF2?P.altAt(dF2)+(dF2-d)*P.k2:P.altAt(d);o._gpDev=Math.round(a.alt-pf2)}
   if(a.ver==='ALT'||a.ver==='VS'||a.ver==='ALTA'||a.ver===''){/* VNAV 以外：計画の縦断面からの高さの差は出さない */}}
 /* ---------- DC（ディスプレイコントローラー）・RIC（リモートインスツルメントコントローラー）：PRIMUS EPIC AW139 パイロットガイド 4 章 ----------
    この席は 2 番側（FMS の地図が FMS2）。オンサイド＝2、クロスサイド＝1。副操縦士側の PFD は FMS1 を選んでいるものとする（推定。同じソースならアンバー：表 5-14）。
@@ -1806,6 +1807,17 @@ function dcFill(o,L,pl){const d0=DC();const d=F.ap?d0:Object.assign({},d0,{nav:o
   // FMS の表示（PI の下：パイロットガイド 5 章）：APP（FMS がナビソース・非精密進入・FAF の 2NM 手前から MAP・DGR なし）、OFST（オフセット。APP が優先）、MSG（CDU のメッセージ。最初の 6 秒は反転）、DGR（位置のセンサーなし）
   {const dgr=flying()&&!gpsMode();const app=isF&&!!pl.proc.app&&!o._locApp&&o._dF!=null&&o._d>=o._dF-2&&(o._endD==null||o._d<=o._endD+0.05)&&!dgr;
     o.fmsAnn={app,ofst:!app&&!!F.ofs,msg:!!F.flash,msgNew:!!(F.flash&&F.msgs[0]&&Date.now()-F.msgs[0].at<6000),dgr}}
+  // LP/LPV の GNSS 進入モード（PFD の右上。「進入方式飛行中の手順」4-8 の図）：進入を入れたら ARMED（黒地に白）、FAF の 2NM 手前からで、かつインバウンドコースの ±10° 以内で ACTIVE（緑の枠）、
+  //  SBAS が使えない（PREDICT LPV UNAVAIL・位置のセンサーなし）ときはアンバー（LPV なら縦のずれの目盛りにアンバーの ×：FMS マニュアル 7-6）。ACTIVE になったら MAPt まで続く
+  //  ACTIVE の縦のずれは角度（FMS マニュアル 7-6）：フルスケール（2 ドット）＝GPA の 1/4 の角度。ただし 150m〜15m に収める（推定：ICAO の LPV の感度）。針の中の文字は L
+  {const c=isF&&pl.proc.app&&!o._locApp?minSel(pl):null;const appSeg=L.some((l,i)=>i<=F.act&&l.seg==='APP')||(o._dF!=null&&o._d>=o._dF-2);
+    if(c&&(c.k==='LPV'||c.k==='LP')&&o._dF!=null&&appSeg&&(o._endD==null||o._d<=o._endD+0.05)){
+      const fail=!!F._lpvMsg||(flying()&&!gpsMode());const near=o._d>=o._dF-2;const fc=finalCrs();const tk=o.hdg!=null?o.hdg:fc;const dc=Math.abs(((tk-fc)%360+540)%360-180);
+      if(near&&(dc<=10||F._lpvAct===activePlan().proc.app))F._lpvAct=activePlan().proc.app;else if(!near)F._lpvAct=null;
+      const st=fail?'fail':F._lpvAct?'act':'arm';const lp={k:c.k,st};
+      if(st==='act'&&c.k==='LPV'){const f=fasOf(pl);const g=f&&+f.gpa?+f.gpa:3;const dft=Math.max(0.03,(o._endD!=null?o._endD-o._d:1))*6076;
+        const fs=Math.max(49,Math.min(492,Math.tan(g/4*Math.PI/180)*dft));lp.dots=Math.max(-2.4,Math.min(2.4,(o._gpDev!=null?o._gpDev:(o.vdev||0))/(fs/2)))}
+      o.lpv=lp}else F._lpvAct=null}
   // 方位ポインター
   const brg=s=>{if(s==='OFF')return null;if(/^VOR/.test(s)){const st=NAV.F[F['nav'+s.slice(-1)]];return st&&F.pos?{l:s,b:(crs(F.pos,[st[0],st[1]])-v+360)%360}:{l:s,b:null}}
     if(/^FMS/.test(s)){const t=L[F.act];return t&&t.pos&&F.pos?{l:s,b:(crs(F.pos,t.pos)-v+360)%360}:{l:s,b:null}}return {l:s,b:null}};

@@ -46,6 +46,8 @@ function data(){const fs=window.fmsCockpit?window.fmsCockpit():null;const FMS=wi
 /* ---- 描画 ---- */
 const W=1000,H=1790,ACX=490,ACY=420,PPD=13;
 function fma(d,s){s.push('<rect x="0" y="0" width="'+W+'" height="70" fill="#000"/>');if(d.mode!=='SIM')return;
+  // LP/LPV が ACTIVE（進入エリアの中）：FD のモードは LNAV→NLOC、VGP→NGS（FMS マニュアル 7-3）
+  if(d.lpv&&d.lpv.st==='act'){const m=x=>x==='VGP'?'NGS':x==='LNAV'?'NLOC':x;d=Object.assign({},d,{ver:m(d.ver),verA:(d.verA||'').replace('VGP','NGS'),lat:m(d.lat),latA:m(d.latA)})}
   if(d.spdRef!=null)s.push(T(20,52,pad(d.spdRef,3),{c:C.m,s:40}));s.push('<rect data-k="e:ias" x="0" y="0" width="130" height="70" fill="transparent"/><rect data-k="e:alt" x="840" y="0" width="160" height="70" fill="transparent"/>');
   s.push(T(150,52,d.ver||'',{c:C.g,s:38}));s.push(T(282,52,d.verA||'',{c:C.w,s:d.verA&&d.verA.length>5?22:30}));
   s.push(T(400,52,d.pit||'',{c:C.g,s:38}));
@@ -89,6 +91,10 @@ function att(d,s){const X0=140,X1=850,Y0=80,Y1=640;
   if(d.cue!=null){const cx2=196,yc=ACY-Math.max(-1,Math.min(1,d.cue))*150;s.push('<path d="M'+(cx2+6)+' '+(ACY-58)+'h32l-16 28z M'+(cx2+6)+' '+(ACY+58)+'h32l-16 -28z" fill="none" stroke="'+C.m+'" stroke-width="4"/>'+
     '<path d="M'+(cx2-22)+' '+(yc-4).toFixed(1)+'h26v-12h40v34h-40v-8h-26z" fill="'+CR+'" stroke="#000" stroke-width="2"/>')}}
 // 回るドラムの数字：v を step 刻みで、上に大きい値・下に小さい値（窓の中で連続して動く）
+// 大きい数字の桁上がり：下の桁がドラムで桁を変える直前（fr 0→1）に、変わる桁だけ次の数字が上から下りてくる（等幅の文字で 1 桁ずつ）
+function rollBig(xe,y,n,fr,fs,H){const cw=fs*0.6;let a=String(n),b=String(n+1);while(a.length<b.length)a=' '+a;let t='',roll=fr>0;
+  for(let i=b.length-1;i>=0;i--){const x=(xe-(b.length-1-i)*cw-cw/2).toFixed(1);if(roll)t+=T(x,(y+fr*H).toFixed(1),a[i].trim(),{c:C.g,s:fs,a:'middle'})+T(x,(y+fr*H-H).toFixed(1),b[i],{c:C.g,s:fs,a:'middle'});
+    else t+=T(x,y,a[i].trim(),{c:C.g,s:fs,a:'middle'});roll=roll&&a[i]==='9'}return t}
 function drum(x,y,h,v,step,wd,fs){const base=Math.floor(v/step)*step,fr=(v-base)/step;let t='';for(let k=-2;k<=2;k++){const val=base+k*step;if(val<0)continue;const yy=y+(fr-k)*h;const M=step===1?10:100;t+=T(x,yy.toFixed(1),pad(((val%M)+M)%M,wd),{c:C.g,s:fs,a:'middle'})}return t}
 function spdTape(d,s){const x0=20,x1=135,y0=80,y1=640,cy=ACY;const v=d.mode==='SIM'?d.ias:d.mode==='GPS'?d.gs:null;const K=7;
   s.push('<defs><clipPath id="ckSpd"><rect x="'+x0+'" y="'+y0+'" width="'+(x1-x0+4)+'" height="'+(y1-y0)+'"/></clipPath><clipPath id="ckSdr"><rect x="86" y="'+(cy-50)+'" width="40" height="100"/></clipPath></defs>');
@@ -99,7 +105,7 @@ function spdTape(d,s){const x0=20,x1=135,y0=80,y1=640,cy=ACY;const v=d.mode==='S
     if(d.mode==='SIM'&&d.spdRef!=null){const y=Math.max(y0+20,Math.min(y1-20,cy-(d.spdRef-v)*K));s.push('<path d="M'+(x1-16)+' '+(y-22)+'h16v44h-16v-14l8-8-8-8z" fill="'+C.m+'"/>')}}
   // 今の速度：十字形の箱（十の位まで大きく、一の位はドラム）
   s.push('<path d="M'+(x0-8)+' '+(cy-30)+'h92v-22h42v32l14 20-14 20v32h-42v-22h-92z" fill="#000" stroke="'+CR+'" stroke-width="3"/>');
-  if(v!=null){const vv=Math.max(0,v);s.push(T(82,cy+16,Math.floor(vv/10),{c:C.g,s:46,a:'end'})+'<g clip-path="url(#ckSdr)">'+drum(106,cy+16,48,vv,1,1,46)+'</g>')}
+  if(v!=null){const vv=Math.max(0,v);s.push('<defs><clipPath id="ckSbg"><rect x="0" y="'+(cy-28)+'" width="86" height="56"/></clipPath></defs><g clip-path="url(#ckSbg)">'+rollBig(82,cy+16,Math.floor(vv/10),Math.max(0,vv%10-9),46,48)+'</g>'+'<g clip-path="url(#ckSdr)">'+drum(106,cy+16,48,vv,1,1,46)+'</g>')}
   else s.push(T(70,cy+16,'---',{c:C.r,s:40,a:'middle'}));
   s.push('<rect x="'+x0+'" y="648" width="140" height="40" fill="#000" stroke="'+CR+'" stroke-width="2"/>'+T(x0+8,679,'GS '+(d.gs!=null?pad(d.gs,3):'---'),{c:C.g,s:28}));
   if(d.mode==='GPS')s.push(T((x0+x1)/2,y0+30,'GS',{c:C.c,s:26,a:'middle'}))}
@@ -118,7 +124,7 @@ function altTape(d,s){const x0=870,x1=995,y0=80,y1=640,cy=ACY;const v=d.alt;cons
     if(sim&&d.altRef!=null){const y=Y(d.altRef);if(y>y0&&y<y1)s.push('<rect x="'+(x0-30)+'" y="'+(y-10).toFixed(1)+'" width="14" height="20" fill="'+C.m+'"/>')}}
   // 今の高度：左に尖った箱（百の位まで大きく）、下二桁は 20ft 刻みのドラム（縦長の窓）
   s.push('<path d="M'+(x0-22)+' '+cy+'l26 -30h80v-18h48v96h-48v-18h-80z" fill="#000" stroke="'+CR+'" stroke-width="3"/>');
-  if(v!=null){const av=Math.abs(v);s.push(T(952,cy+18,(v<0?'-':'')+Math.floor(av/100),{c:C.g,s:50,a:'end'})+'<g clip-path="url(#ckAdr)">'+drum(978,cy+12,42,av,20,2,30)+'</g>')}
+  if(v!=null){const av=Math.abs(v);s.push(v<0?T(952,cy+18,'-'+Math.floor(av/100),{c:C.g,s:50,a:'end'}):'<defs><clipPath id="ckAbg"><rect x="840" y="'+(cy-28)+'" width="115" height="56"/></clipPath></defs><g clip-path="url(#ckAbg)">'+rollBig(952,cy+18,Math.floor(av/100),Math.max(0,(av%100-80)/20),50,52)+'</g>');s.push('<g clip-path="url(#ckAdr)">'+drum(978,cy+12,42,av,20,2,30)+'</g>')}
   else s.push(T(x0+60,cy+16,'----',{c:C.r,s:40,a:'middle'}));
   const baro=d.mode==='GPS'?'GPS ALT':(d.baro!=null?d.baro.toFixed(2)+' IN':(d.qnh||'29.92 IN'));s.push('<rect x="840" y="648" width="155" height="40" fill="#000" stroke="'+CR+'" stroke-width="2"/>'+T(918,679,baro,{c:d.mode==='GPS'?C.c:CR,s:26,a:'middle'}));
   if(sim&&d.dc&&d.dc.baroChg&&(Date.now()/500|0)%2)s.push('<rect x="880" y="604" width="90" height="32" fill="#fff"/>'+T(925,629,'BARO',{c:'#000',s:24,a:'middle'}))}
@@ -140,16 +146,21 @@ function vsi(d,s){const x0=752,x1=850,y0=110,y1=640,cy=ACY,PX=620;
   // 縦のずれの目盛りと針（パイロットガイド 5 章）：真ん中の四角が自機、ドット 2 つずつ。針は先を切った三角で中に種類の文字（V＝VNAV のパス、P＝VGP、I＝ILS の GS）
   //  右側＝今のナビソースのずれ（FD と結合：コレクティブ軸が VPATH・VGP・GS ならマゼンタ、それ以外シアン）、左側＝予告（VGP を ARM 中。いつもシアン）
   //  1 ドット：VNAV のパスは 250ft（±1000ft で止まる）、VGP（進入）は 75ft（±300ft）、GS は 75（表 5-8：2 ドット＝0.175DDM。ここではフィートの目安）
-  if(d.mode==='SIM'){const x=718;const gsK=d.ver==='GS'||d.verA==='GS';const vgpA=d.ver==='VGP',vgpArm=d.verA==='VGP'&&!d.vdevNo;const vp=d.vpDev!=null&&!gsK&&!vgpA;
-    if(gsK||vgpA||vgpArm||vp){[-2,-1,1,2].forEach(k=>s.push('<circle cx="'+x+'" cy="'+(cy+k*60)+'" r="10" fill="none" stroke="'+CR+'" stroke-width="4"/>'));s.push('<rect x="'+(x-14)+'" y="'+(cy-8)+'" width="28" height="16" fill="'+CR+'"/>');
+  if(d.mode==='SIM'){const x=718;const lpv=d.lpv&&d.lpv.k==='LPV'&&d.lpv.st!=='arm'?d.lpv:null;const gsK=d.ver==='GS'||d.verA==='GS';const vgpA=d.ver==='VGP',vgpArm=d.verA==='VGP'&&!d.vdevNo;const vp=d.vpDev!=null&&!gsK&&!vgpA;
+    // LP/LPV の表示（PFD 右上、MIN と同じ場所。MIN が優先）：ARMED＝黒地に白、ACTIVE＝緑の枠、使えない＝アンバーの枠
+    if(d.lpv&&!(d.dc&&d.dc.dh!=null&&d.ra!=null&&d.ra<=d.dc.dh+100&&d.vs<=0)){const L=d.lpv,c=L.st==='act'?C.g:L.st==='fail'?C.a:'#fff';
+      s.push('<rect x="650" y="96" width="'+(L.k==='LP'?80:100)+'" height="44" fill="#000"'+(L.st==='arm'?'':' stroke="'+c+'" stroke-width="3"')+'/>'+T(L.k==='LP'?690:700,130,L.k,{c,s:32,a:'middle'}))}
+    if(lpv||gsK||vgpA||vgpArm||vp){[-2,-1,1,2].forEach(k=>s.push('<circle cx="'+x+'" cy="'+(cy+k*60)+'" r="10" fill="none" stroke="'+CR+'" stroke-width="4"/>'));s.push('<rect x="'+(x-14)+'" y="'+(cy-8)+'" width="28" height="16" fill="'+CR+'"/>');
       const bug=(dev,ft,park,side,col,lt)=>{const pk=Math.abs(dev)>=park;
         const yy=Math.max(cy-150,Math.min(cy+150,cy+(Math.max(-park,Math.min(park,dev))/ft)*60));const dir=side>0?1:-1;const bx=x+side*26;
         return '<g'+(pk?' opacity=".55"':'')+'><path d="M'+(bx-dir*6)+' '+yy.toFixed(1)+'l'+(dir*14)+' -16h'+(dir*22)+'v32h'+(-dir*22)+'z" fill="'+col+'" stroke="#000" stroke-width="1.5"/>'+T(bx+dir*20,yy+8,lt,{c:'#000',s:20,a:'middle'})+'</g>'};
       // ずれは「自機がパスより上なら針は下」：dev＝自機の高さ−パス
-      if(gsK)s.push(bug(d.vdevDots!=null?d.vdevDots*75:(d.vdev||0),75,300,1,d.ver==='GS'?C.m:C.c,'I'));
+      if(lpv){if(lpv.st==='fail')s.push('<path d="M'+(x-12)+' '+(cy-130)+'L'+(x+12)+' '+(cy+130)+'M'+(x+12)+' '+(cy-130)+'L'+(x-12)+' '+(cy+130)+'" stroke="'+C.a+'" stroke-width="5"/>');
+        else{s.push(bug((lpv.dots||0)*75,75,300,1,d.ver==='VGP'?C.m:C.c,'L'));if(vgpArm)s.push(bug((lpv.dots||0)*75,75,300,-1,C.c,'L'))}}
+      else if(gsK)s.push(bug(d.vdevDots!=null?d.vdevDots*75:(d.vdev||0),75,300,1,d.ver==='GS'?C.m:C.c,'I'));
       else if(vgpA)s.push(bug(d.vdev||0,75,300,1,C.m,'P'));
       else if(vp)s.push(bug(d.vpDev,250,1000,1,(d.ver==='VPATH'||d.ver==='VALT'||d.ver==='VFLCH')?C.m:C.c,'V'));
-      if(vgpArm)s.push(bug(d.vdev||0,75,300,-1,C.c,'P'))}}}
+      if(vgpArm&&!lpv)s.push(bug(d.vdev||0,75,300,-1,C.c,'P'))}}}
 // 電波高度・DH・MIN（パイロットガイド 5 章）
 function raDh(d,s){if(d.mode!=='SIM')return;const dc=d.dc||{};
   if(d.ra!=null||dc.raTest){const t=dc.raTest?'TEST':String(d.ra);s.push('<rect x="425" y="592" width="130" height="40" fill="#000" stroke="#555" stroke-width="2"/>'+T(490,623,t,{c:C.g,s:30,a:'middle'}))}
